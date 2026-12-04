@@ -1,0 +1,152 @@
+export interface AtlasMeta {
+  generated_at_utc: string;
+  discover_tree_version: string;
+  discover_clades_loaded: number;
+  discover_max_complete_depth: number;
+  global_bigy_testers: number;
+  global_known_origin_testers: number;
+  project_total_ydna_kits: number;
+  project_in_s1194_kits: number;
+  project_bigy_kits: number;
+  project_holding_kits: number;
+  project_excluded_kits: number;
+  ancient_total: number;
+  ancient_geocoded: number;
+  ancient_pending_coords: number;
+}
+
+export interface LttSeries {
+  key: string;
+  label: string;
+  color: string;
+  clade_count: number;
+  raw_per_century: number[];
+  ci_smoothed_per_century: number[];
+  cumulative_clades: number[];
+}
+
+export interface AncientSample {
+  code: string;
+  name: string;
+  haplogroup: string;
+  major_clade: string;
+  major_clade_label: string;
+  color: string;
+  year_mean: number | null;
+  year_upper: number | null;
+  year_lower: number | null;
+  country: string | null;
+  site: string | null;
+  culture: string | null;
+  lat: number | null;
+  lon: number | null;
+  uncertain_placement: boolean;
+  discover_url: string;
+  ancestors: string[];
+}
+
+export interface ErrataEntry {
+  code: string;
+  name: string;
+  reported_date: string;
+  paper_citation: string;
+  erroneous_call: string;
+  verified_status: string;
+  credited_to: string;
+}
+
+export interface CountryStat {
+  country: string;
+  count: number;
+  share_of_known_pct: number;
+  ftdna_denominator: number | null;
+  prevalence_pct: number | null;
+  enrichment_vs_s1194: number | null;
+}
+
+export interface MajorClade {
+  clade: string;
+  parent: string | null;
+  depth: number;
+  bucket: string;
+  color: string;
+  tmrca_mean: number | null;
+  tmrca_oldest: number | null;
+  tmrca_youngest: number | null;
+  global_bigy_testers: number;
+  global_known_origin: number;
+  project_all_kits: number;
+  project_bigy_kits: number;
+  missing_bigy_estimate: number;
+  project_coverage_pct: number;
+  discover_url: string;
+  countries: CountryStat[];
+}
+
+export interface PalindromeFlag {
+  marker: string;
+  observed_copies: number;
+  expected_copies: number;
+  value: string;
+}
+
+export interface CladeModal {
+  clade: string;
+  label: string;
+  color: string;
+  n_bigy_kits: number;
+  modal_y37: Record<string, string>;
+}
+
+export interface HoldingKit {
+  kit: string;
+  surname: string;
+  country: string;
+  haplogroup: string;
+  test_level: string;
+  subgroup: string;
+  y37_count: number;
+  y37: Record<string, string>;
+  palindrome_flags: PalindromeFlag[];
+  closest_clades: {
+    clade: string;
+    label: string;
+    gd_raw: number;
+    gd_adj: number;
+    compared: number;
+  }[];
+}
+
+export interface PalindromeAnomaly {
+  kit: string;
+  surname: string;
+  country: string;
+  haplogroup: string;
+  test_level: string;
+  subgroup: string;
+  flags: PalindromeFlag[];
+}
+
+export interface AtlasData {
+  meta: AtlasMeta;
+  ltt: {
+    bins: number[];
+    series: Record<string, LttSeries>;
+    detected_peaks: { year: number; smoothed_splits: number; raw_splits: number }[];
+    clades_plotted: number;
+  };
+  ancient: {
+    geocoded: AncientSample[];
+    pending_coords: AncientSample[];
+    errata: ErrataEntry[];
+    buckets: { key: string; label: string; color: string }[];
+  };
+  major_clades: MajorClade[];
+  str_triage: {
+    y37_markers: string[];
+    clade_modals: CladeModal[];
+    holding_kits: HoldingKit[];
+    palindrome_anomalies: PalindromeAnomaly[];
+    total_y37_plus_kits: number;
+  };
+}

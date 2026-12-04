@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>R-S1194 Global Phylogeny, Diversification &amp; Ancient DNA Atlas</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Cpath d='M9 24V8h7.5a5 5 0 0 1 0 10H13v6H9zm4-9h3.2a2 2 0 1 0 0-4H13v4zm6 3l5 6h-4.4l-4.6-6h4z' fill='%2393c5fd'/%3E%3C/svg%3E" />
+    <meta
+      name="description"
+      content="Cross-clade Lineage-Through-Time diversification, SNP-colored European ancient DNA atlas, global FTDNA Discover normalized prevalence vs. project coverage, and STR palindrome triage for Y-DNA haplogroup R-S1194."
+    />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div>
+          <p class="eyebrow">Y-DNA Haplogroup R1b-L151 &gt; R-S1194 &bull; Live FTDNA Discover + Project Companion</p>
+          <h1>R-S1194 Global Phylogeny, Diversification &amp; Ancient DNA Atlas</h1>
+          <p class="subtitle">
+            Four cross-clade quantitative analyses built from all <strong id="hdr-global-testers">2,610</strong> global
+            FTDNA Public Haplotree testers (Discover <span id="hdr-tree-ver">v2026.11.29</span>) joined against the live
+            R-S1194 group project chart — complementing, not duplicating, FTDNA Discover.
+          </p>
+        </div>
+        <div class="header-actions">
+          <a class="btn-secondary" href="./poster.html" target="_blank" rel="noopener">Print / 1-Page Poster View</a>
+          <a class="btn-ghost" href="https://discover.familytreedna.com/y-dna/R-S1194/story" target="_blank" rel="noopener">FTDNA Discover &nearr;</a>
+        </div>
+      </div>
+
+      <div class="container kpi-strip" id="kpi-strip" aria-label="Key dataset metrics">
+        <div class="kpi-card">
+          <span class="kpi-label">Global Big Y Testers</span>
+          <span class="kpi-val" id="kpi-global">—</span>
+          <span class="kpi-sub" id="kpi-global-sub">Public Haplotree</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Project Big Y Coverage</span>
+          <span class="kpi-val" id="kpi-cov">—</span>
+          <span class="kpi-sub" id="kpi-cov-sub">In-project vs. global</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Clades Analyzed (LTT)</span>
+          <span class="kpi-val" id="kpi-clades">—</span>
+          <span class="kpi-sub">100% complete depths 0–10</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Verified Ancient DNA</span>
+          <span class="kpi-val" id="kpi-ancient">—</span>
+          <span class="kpi-sub" id="kpi-ancient-sub">Geocoded + pending coords</span>
+        </div>
+        <div class="kpi-card kpi-highlight">
+          <span class="kpi-label">#1 Normalized Hotspot</span>
+          <span class="kpi-val" id="kpi-hotspot">Netherlands</span>
+          <span class="kpi-sub" id="kpi-hotspot-sub">1.58% of FTDNA testers</span>
+        </div>
+      </div>
+
+      <div class="container nav-wrap">
+        <div class="tablist" role="tablist" aria-label="R-S1194 Atlas modules">
+          <button type="button" role="tab" id="tab-ltt" aria-selected="true" data-panel="panel-ltt">
+            1. Expansion &amp; Bottlenecks (LTT)
+          </button>
+          <button type="button" role="tab" id="tab-ancient" aria-selected="false" data-panel="panel-ancient">
+            2. Ancient DNA Atlas &amp; Errata
+          </button>
+          <button type="button" role="tab" id="tab-global" aria-selected="false" data-panel="panel-global">
+            3. Global Prevalence &amp; Project Gap
+          </button>
+          <button type="button" role="tab" id="tab-str" aria-selected="false" data-panel="panel-str">
+            4. STR Palindrome &amp; Triage Lab
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <!-- PANEL 1: LTT -->
+      <section role="tabpanel" id="panel-ltt" aria-labelledby="tab-ltt" tabindex="0">
+        <div class="panel-inner">
+          <div class="section-head">
+            <div>
+              <h2>Lineage-Through-Time (LTT) Expansion &amp; Bottleneck Analysis</h2>
+              <p class="lead">
+                Aggregating Discover TMRCAs and 68% confidence intervals across all <strong id="ltt-n-clades">349</strong>
+                R-S1194 branches (depths 0–10) reveals two major prehistoric/early-medieval diversification waves separated by
+                a clear Late Bronze Age trough (1400–900 BCE) and a 1300 CE dip.
+              </p>
+            </div>
+            <div class="controls-inline">
+              <label class="toggle-chip">
+                <input type="checkbox" id="ltt-show-raw" checked />
+                <span>Show raw century bars</span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="ltt-show-ancient" checked />
+                <span>Overlay ancient burials</span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="ltt-cap-1500" checked />
+                <span>Focus 2900 BCE – 1500 CE</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="clade-pills" id="ltt-pills" aria-label="Filter LTT by major subclade"></div>
+
+          <div class="card chart-card">
+            <div class="chart-title-row">
+              <h3>CI-Smoothed Clade Splits per Century (FTDNA Discover v2026.11.29)</h3>
+              <span class="badge-neutral">Gaussian kernel weighted by each clade's 68% CI</span>
+            </div>
+            <div id="ltt-chart" class="chart-stage"></div>
+            <p class="footnote">
+              <strong>Methodological note:</strong> Each clade's point-estimate TMRCA is spread smoothly across centuries using its
+              FTDNA Discover 68% confidence interval (&sigma; = (youngest<sub>68</sub> &minus; oldest<sub>68</sub>)/2, min 80 yr) so
+              no single century is over-interpreted. Post-1500 CE splits (toggleable above) combine true demographic growth with
+              modern surname-project Big Y ascertainment bias.
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>Cumulative Lineages Through Time</h3>
+              <div id="ltt-cum-chart" class="chart-stage-sm"></div>
+            </div>
+            <div class="card">
+              <h3>Key Historical Signals in the R-S1194 Tree</h3>
+              <ul class="insight-list" id="ltt-insights"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: ANCIENT DNA MAP & ERRATA -->
+      <section role="tabpanel" id="panel-ancient" aria-labelledby="tab-ancient" hidden>
+        <div class="panel-inner">
+          <div class="section-head">
+            <div>
+              <h2>European Ancient DNA Atlas &amp; BAM-Verified Errata</h2>
+              <p class="lead">
+                Every verified R-S1194 ancient genome from FTDNA Discover plotted at its real archaeological coordinates and
+                colored <strong>strictly by SNP clade</strong> — zero arbitrary geographic groupings. Scrub the time slider
+                to watch verified lineages emerge across Europe from 1950 BCE to 1600 CE.
+              </p>
+            </div>
+            <div class="controls-inline">
+              <label class="toggle-chip">
+                <input type="checkbox" id="anc-show-uncertain" checked />
+                <span>Include basal / uncertain SNP placements</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card slider-card">
+            <div class="slider-row">
+              <button type="button" id="anc-play-btn" class="btn-primary">▶ Play Timeline</button>
+              <div class="slider-wrap">
+                <label for="anc-slider" class="sr-only">Maximum burial year</label>
+                <input type="range" id="anc-slider" min="-2000" max="1650" step="25" value="1650" />
+                <div class="slider-ticks">
+                  <span>2000 BCE</span>
+                  <span>1000 BCE</span>
+                  <span>1 CE</span>
+                  <span>600 CE</span>
+                  <span>1650 CE</span>
+                </div>
+              </div>
+              <div class="slider-readout">
+                <span class="readout-label">Showing up to</span>
+                <strong id="anc-year-label">1650 CE</strong>
+                <span id="anc-count-label" class="readout-sub">29 / 29 geocoded</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-layout">
+            <div class="card map-card">
+              <div class="map-legend" id="anc-legend"></div>
+              <div id="anc-map" class="map-stage"></div>
+              <p class="footnote">
+                Solid circles = confirmed terminal SNP placement in Discover; dashed rings = <code>uncertain_placement</code>
+                (low-coverage / basal clade assignment). Click any burial marker for full details and Discover link.
+              </p>
+            </div>
+            <div class="side-stack">
+              <div class="card detail-card" id="anc-detail">
+                <h3>Selected Ancient Burial</h3>
+                <p class="muted">Click any circle on the map or row in the table below to inspect site, radiocarbon window, SNP branch, and Discover link.</p>
+              </div>
+              <div class="card errata-card">
+                <div class="card-head-row">
+                  <h3>BAM-Verified Errata &amp; Exclusions</h3>
+                  <span class="badge-warn">Excluded from positive counts</span>
+                </div>
+                <div id="anc-errata"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>Geocoded Ancient Burials (<span id="anc-geo-count">29</span>)</h3>
+              <div class="table-scroll">
+                <table class="data-table" id="anc-geo-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Sample</th>
+                      <th scope="col">Date</th>
+                      <th scope="col">SNP Clade</th>
+                      <th scope="col">Site / Country</th>
+                      <th scope="col">Culture</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head-row">
+                <h3>Awaiting Site Coordinates (<span id="anc-pend-count">11</span>)</h3>
+                <span class="badge-neutral">2026 Discover Placements</span>
+              </div>
+              <p class="small-note">
+                These 11 recently placed genomes (including 2026 Akbari / Reich Lab samples such as <code>I41748</code> on
+                <code>R-FTD73181</code> and <code>I45279</code> on <code>R-FTA95427</code>) carry confirmed dates and SNP
+                branches in Discover, but exact archaeological site coordinates have not yet been published. Listed
+                transparently here rather than plotted at guessed locations.
+              </p>
+              <div class="table-scroll">
+                <table class="data-table" id="anc-pend-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Sample</th>
+                      <th scope="col">Date</th>
+                      <th scope="col">SNP Clade</th>
+                      <th scope="col">Major Branch</th>
+                      <th scope="col">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 3: GLOBAL PREVALENCE & PROJECT COVERAGE GAP -->
+      <section role="tabpanel" id="panel-global" aria-labelledby="tab-global" hidden>
+        <div class="panel-inner">
+          <div class="section-head">
+            <div>
+              <h2>Global Normalized Prevalence &amp; Project Recruitment Gap</h2>
+              <p class="lead">
+                FTDNA Discover is blind to Group Projects, while Group Projects only see their own 504 members. Joining both
+                live datasets reveals: (1) each branch's true continental vs. insular prevalence <strong>normalized by FTDNA's
+                country testing denominators</strong>, and (2) exactly where the <strong>~2,294 unrecruited Big Y testers</strong> sit.
+              </p>
+            </div>
+            <div class="controls-inline">
+              <div class="seg-control" role="group" aria-label="Country metric mode">
+                <button type="button" id="mode-prev" class="seg-btn active">Normalized Prevalence (%)</button>
+                <button type="button" id="mode-raw" class="seg-btn">Raw Tester Counts</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head-row">
+                <h3 id="geo-chart-title">R-S1194 Normalized Prevalence by Country (All 2,610 Global Kits)</h3>
+                <select id="geo-clade-select" aria-label="Select clade for country breakdown" class="select-input"></select>
+              </div>
+              <p class="small-note" id="geo-chart-sub">
+                Prevalence = (clade testers reporting country) &divide; (total FTDNA Y-DNA testers reporting that country).
+                Eliminates US/UK testing-volume skew.
+              </p>
+              <div id="geo-bar-chart" class="chart-stage-md"></div>
+            </div>
+
+            <div class="card">
+              <h3>Where Are the Missing ~2,294 Big Y Testers? (Global vs. Project)</h3>
+              <p class="small-note">
+                Only <strong>12.1%</strong> of global R-S1194 Big Y testers are currently in the R-S1194 project. Branches
+                like <code>R-S15363</code> (9.3% coverage; 243 missing) and <code>R-BY755</code> (9.1%; 189 missing) represent
+                the largest untapped recruitment opportunities.
+              </p>
+              <div id="gap-chart" class="chart-stage-md"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Cross-Clade Global Coverage &amp; Top Normalized Countries Matrix</h3>
+            <div class="table-scroll">
+              <table class="data-table" id="global-matrix-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Clade</th>
+                    <th scope="col">TMRCA (95% CI)</th>
+                    <th scope="col">Global Big Y</th>
+                    <th scope="col">In-Project Big Y</th>
+                    <th scope="col">Coverage %</th>
+                    <th scope="col">Missing Big Y</th>
+                    <th scope="col">Top 3 Countries (Normalized Prevalence)</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 4: STR PALINDROME & HOLDING-BUCKET TRIAGE LAB -->
+      <section role="tabpanel" id="panel-str" aria-labelledby="tab-str" hidden>
+        <div class="panel-inner">
+          <div class="method-banner">
+            <strong>Methodology Boundary:</strong> SNPs define the phylogeny. Y-STRs never override Big Y placements — this
+            tool exists strictly to (1) detect <strong>AZFc palindromic copy-number expansions</strong> that artificially
+            inflate FTDNA genetic distance and hide cousins, and (2) triage <strong>un-upgraded STR-only holding-bucket kits</strong>
+            for Holiday Sale Big Y-700 sponsorship.
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head-row">
+                <h3>AZFc Triple-Locus Palindromic Duplications in R-S1194</h3>
+                <span class="badge-accent" id="pal-count-badge">3 of 464 kits (0.6%)</span>
+              </div>
+              <p class="small-note">
+                Scanning all 464 live in-clade R-S1194 project kits (excluding the 12 R-A8053 brother-clade kits and 6 non-S1194 rows)
+                uncovers <strong>exactly three independent kits</strong>
+                carrying the classic AZFc b2/b4 duplication signature (<code>DYS459</code> 3 copies + <code>DYS464</code> 6
+                copies + <code>CDY</code> 3 copies) on three unrelated branches. Because FTDNA counts extra copies as multiple
+                independent steps, a single structural mutation inflates apparent GD by 5–9 steps and hides real cousins.
+              </p>
+              <div class="table-scroll">
+                <table class="data-table" id="pal-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Kit</th>
+                      <th scope="col">Surname</th>
+                      <th scope="col">SNP Branch</th>
+                      <th scope="col">DYS459</th>
+                      <th scope="col">DYS464</th>
+                      <th scope="col">CDY</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Custom Kit / Palindrome Diagnostic Calculator</h3>
+              <p class="small-note">
+                Pick any live holding-bucket kit below or inspect how palindrome-adjusted distance compares to raw FTDNA
+                distance against the 7 placed Big Y clade modals in the R-S1194 project.
+              </p>
+              <div class="triage-controls">
+                <label for="str-subgroup-filter">Filter holding bucket:</label>
+                <select id="str-subgroup-filter" class="select-input"></select>
+                <input type="search" id="str-kit-search" class="text-input" placeholder="Search kit # or surname (e.g. Iocco, Ponton, Wheeler)..." />
+              </div>
+              <div id="str-kit-inspector" class="inspector-box">
+                <p class="muted">Click any holding-bucket kit in the table below to view its full marker comparison against all 7 placed Big Y clade modals.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Live Holding-Bucket Triage Table (<span id="str-holding-count">131</span> kits with &ge;25 Y-37 markers)</h3>
+            <div class="table-scroll">
+              <table class="data-table" id="str-holding-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Kit</th>
+                    <th scope="col">Surname</th>
+                    <th scope="col">Origin</th>
+                    <th scope="col">Holding Subgroup</th>
+                    <th scope="col">Test</th>
+                    <th scope="col">Closest Big Y Modal (#1)</th>
+                    <th scope="col">Runner-Up (#2)</th>
+                    <th scope="col">Palindrome?</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          <strong>Data Provenance:</strong> Public FTDNA Discover haplogroup data (<span id="ftr-ver">v2026.11.29</span>, compiled
+          <span id="ftr-date">2026-12-04</span>) &amp; FTDNA R-S1194 Public Y-DNA Overview (public fields only). Built as an
+          open analytical companion for the R1b-S1194 &amp; Subclades community.
+        </p>
+        <p class="muted">
+          Errata &amp; BAM verifications welcome on the
+          <a href="https://www.familytreedna.com/groups/r-s1194/activity-feed" target="_blank" rel="noopener">R-S1194 Activity Feed</a>.
+        </p>
+      </div>
+    </footer>
+
+    <div id="tooltip" class="tooltip" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

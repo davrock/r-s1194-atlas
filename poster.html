@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>R-S1194 Global Phylogeny, Diversification &amp; Ancient DNA Atlas — 1-Page Poster</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Cpath d='M9 24V8h7.5a5 5 0 0 1 0 10H13v6H9zm4-9h3.2a2 2 0 1 0 0-4H13v4zm6 3l5 6h-4.4l-4.6-6h4z' fill='%2393c5fd'/%3E%3C/svg%3E" />
+    <style>
+      @page {
+        size: 1600px 1120px;
+        margin: 0;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #e2e8f0;
+        color: #0f172a;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .poster-canvas {
+        width: 1600px;
+        height: 1120px;
+        margin: 0 auto;
+        background: #f8fafc;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        overflow: hidden;
+      }
+      .poster-header {
+        background: #0f172a;
+        color: #f8fafc;
+        padding: 18px 28px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+        border-bottom: 4px solid #1d4ed8;
+      }
+      .eyebrow {
+        margin: 0 0 3px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #93c5fd;
+      }
+      .poster-header h1 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 27px;
+        line-height: 1.15;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .poster-sub {
+        margin: 4px 0 0;
+        font-size: 12.5px;
+        color: #cbd5e1;
+      }
+      .kpi-row {
+        display: flex;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+      .kpi-box {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(148, 163, 184, 0.28);
+        border-radius: 7px;
+        padding: 7px 12px;
+        min-width: 118px;
+      }
+      .kpi-box.accent {
+        background: rgba(29, 78, 216, 0.32);
+        border-color: rgba(147, 197, 253, 0.5);
+      }
+      .kpi-k {
+        display: block;
+        font-size: 9.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #94a3b8;
+        font-weight: 700;
+      }
+      .kpi-v {
+        display: block;
+        font-size: 19px;
+        font-weight: 800;
+        color: #ffffff;
+        line-height: 1.2;
+      }
+      .kpi-s {
+        display: block;
+        font-size: 10px;
+        color: #cbd5e1;
+      }
+
+      .poster-grid {
+        display: grid;
+        grid-template-columns: 1.04fr 0.96fr;
+        grid-template-rows: 1.05fr 0.95fr;
+        gap: 14px;
+        padding: 14px 20px;
+        min-height: 0;
+      }
+      .panel {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 12px 15px 10px;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        overflow: hidden;
+      }
+      .panel-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 6px;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 5px;
+      }
+      .panel-title {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 14.8px;
+        font-weight: 700;
+        color: #0f172a;
+        white-space: nowrap;
+      }
+      .panel-tag {
+        font-size: 10.5px;
+        font-weight: 700;
+        color: #475569;
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        border-radius: 999px;
+        padding: 2px 8px;
+        white-space: nowrap;
+      }
+      .panel-body {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .panel-note {
+        margin: 4px 0 0;
+        font-size: 10.3px;
+        color: #475569;
+        line-height: 1.35;
+      }
+
+      /* Panel B map + errata */
+      .map-legend-inline {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+        font-size: 10.2px;
+        color: #334155;
+        margin-bottom: 5px;
+      }
+      .lg-item { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+      .lg-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+      .map-wrap-p {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        overflow: hidden;
+        background: #f1f5f9;
+      }
+      .errata-pill {
+        margin-top: 6px;
+        background: #fffbeb;
+        border: 1px solid #fcd34d;
+        border-left: 3px solid #d97706;
+        border-radius: 5px;
+        padding: 5px 8px;
+        font-size: 10.3px;
+        line-height: 1.35;
+        color: #78350f;
+      }
+
+      /* Panel C split */
+      .split-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        flex: 1;
+        min-height: 0;
+      }
+      .sub-col {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+      .sub-col h3 {
+        margin: 0 0 4px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #1e293b;
+      }
+
+      /* Panel D tables */
+      .method-strip {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-left: 3px solid #1d4ed8;
+        border-radius: 5px;
+        padding: 5px 9px;
+        font-size: 10.6px;
+        color: #1e3a8a;
+        margin-bottom: 8px;
+      }
+      .mini-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11px;
+        margin-bottom: 8px;
+      }
+      .mini-table th {
+        background: #f1f5f9;
+        color: #475569;
+        font-size: 9.8px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 4px 7px;
+        text-align: left;
+        border-bottom: 1px solid #cbd5e1;
+      }
+      .mini-table td {
+        padding: 4px 7px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.92em;
+      }
+
+      .poster-footer {
+        background: #ffffff;
+        border-top: 1px solid #cbd5e1;
+        padding: 8px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        color: #475569;
+      }
+      .poster-footer strong { color: #0f172a; }
+      .url-pill {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        color: #1d4ed8;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 11.2px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      @media print {
+        body { background: #ffffff; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="poster-canvas" id="poster-root">
+      <header class="poster-header">
+        <div>
+          <p class="eyebrow">Y-DNA Haplogroup R1b-L151 &gt; R-S1194 &bull; Live FTDNA Discover + R-S1194 Project Companion</p>
+          <h1>R-S1194 Global Phylogeny, Diversification &amp; Ancient DNA Atlas</h1>
+          <p class="poster-sub">
+            Cross-clade quantitative synthesis of all <strong id="p-global-n">2,610</strong> global FTDNA Public Haplotree Big Y kits
+            (<span id="p-ver">v2026.11.29</span>) joined against the live R-S1194 project overview — complementing FTDNA Discover.
+          </p>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi-box">
+            <span class="kpi-k">Global Big Y</span>
+            <span class="kpi-v" id="pk-global">—</span>
+            <span class="kpi-s">Public Haplotree</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-k">Project Coverage</span>
+            <span class="kpi-v" id="pk-cov">—</span>
+            <span class="kpi-s" id="pk-cov-sub">—</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-k">Clades (LTT)</span>
+            <span class="kpi-v" id="pk-clades">—</span>
+            <span class="kpi-s">100% depths 0–10</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-k">Ancient DNA</span>
+            <span class="kpi-v" id="pk-anc">—</span>
+            <span class="kpi-s" id="pk-anc-sub">—</span>
+          </div>
+          <div class="kpi-box accent">
+            <span class="kpi-k">#1 Normalized</span>
+            <span class="kpi-v" id="pk-hot">Netherlands</span>
+            <span class="kpi-s" id="pk-hot-sub">1.58% of FTDNA</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="poster-grid">
+        <!-- PANEL A -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">A. Lineage-Through-Time Expansion &amp; Bottlenecks (2900 BCE–1500 CE)</h2>
+            <span class="panel-tag">349 clades &bull; 68% CI Gaussian</span>
+          </div>
+          <div class="panel-body">
+            <div id="p-ltt" style="flex:1;min-height:0;"></div>
+            <p class="panel-note">
+              <strong>Signal:</strong> Wave 1 Early Bronze Age burst peaks at <strong>2000 BCE (4.03 splits/century)</strong>; sharp
+              <strong>Late Bronze Age bottleneck (1400–900 BCE, trough 2.80 at 1200 BCE)</strong>; Wave 2 Iron Age &rarr; Early Medieval surge peaks
+              at <strong>700–800 CE (8.60/c)</strong> before a <strong>1300 CE dip</strong>. Capped at 1500 CE to exclude modern Big Y surname-project ascertainment bias.
+            </p>
+          </div>
+        </section>
+
+        <!-- PANEL B -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">B. European Ancient DNA Atlas (Colored Strictly by SNP Clade)</h2>
+            <span class="panel-tag">29 geocoded &bull; 11 awaiting coords</span>
+          </div>
+          <div class="panel-body">
+            <div class="map-legend-inline" id="p-map-legend"></div>
+            <div class="map-wrap-p" id="p-map"></div>
+            <div class="errata-pill" id="p-errata"></div>
+          </div>
+        </section>
+
+        <!-- PANEL C -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">C. Normalized European Epicenter &amp; Project Recruitment Gap</h2>
+            <span class="panel-tag">FTDNA country denominators &bull; 2,294 missing Big Y</span>
+          </div>
+          <div class="panel-body">
+            <div class="split-2">
+              <div class="sub-col">
+                <h3>Top 10 Countries — Normalized Prevalence (% of FTDNA)</h3>
+                <div id="p-prev" style="flex:1;min-height:0;"></div>
+              </div>
+              <div class="sub-col">
+                <h3>Global vs. Project Big Y Coverage by Major Branch</h3>
+                <div id="p-gap" style="flex:1;min-height:0;"></div>
+              </div>
+            </div>
+            <p class="panel-note">
+              Normalizing raw tester counts by FTDNA country denominators shifts the apparent peak from US/UK to the
+              <strong>North Sea / Rhine–Alpine corridor (Netherlands 1.58%, Belgium 1.29%, Denmark 1.08%, Switzerland 0.80%, Germany 0.66%, UK 0.51%)</strong>.
+              Major untapped project recruitment targets: <code>R-S15363</code> (9.3%, 243 missing) &amp; <code>R-BY755</code> (9.1%, 189 missing).
+            </p>
+          </div>
+        </section>
+
+        <!-- PANEL D -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">D. AZFc Palindrome Duplications &amp; Holding-Bucket Triage</h2>
+            <span class="panel-tag">464 R-S1194 kits &bull; 131 holding kits</span>
+          </div>
+          <div class="panel-body">
+            <div class="method-strip">
+              <strong>Methodology Boundary:</strong> SNPs define phylogeny; Y-STRs never override Big Y placements. Used strictly to flag
+              AZFc structural copy-number bursts (which inflate FTDNA GD by 5–9 steps) and prioritize un-upgraded STR holding kits for Big Y-700.
+            </div>
+            <h3 style="margin:0 0 4px;font-size:11.8px;color:#0f172a;">AZFc b2/b4 Triple-Locus Duplications — 3 of 464 Live R-S1194 Kits (0.6%) on 3 Unrelated Branches</h3>
+            <table class="mini-table" id="p-pal-table">
+              <thead>
+                <tr>
+                  <th>Kit</th>
+                  <th>Surname</th>
+                  <th>Confirmed SNP Branch</th>
+                  <th>DYS459 (3 copies)</th>
+                  <th>DYS464 (6 copies)</th>
+                  <th>CDY (3 copies)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <h3 style="margin:2px 0 4px;font-size:11.8px;color:#0f172a;">131 Holding-Bucket STR Kits — Closest Placed Big Y Clade Modal (Palindrome-Adjusted GD)</h3>
+            <div id="p-triage" style="flex:1;min-height:0;"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="poster-footer">
+        <div>
+          <strong>Data Provenance:</strong> Public FTDNA Discover haplogroup data (<span id="pf-ver">v2026.11.29</span>) &amp; Live FTDNA R-S1194 Public Y-DNA Overview
+          (<span id="pf-date">2026-12-04</span>, public fields only). 11 newest 2026 ancient placements without published coordinates listed transparently in web atlas.
+        </div>
+        <div class="url-pill">Interactive Atlas: https://davrock.github.io/r-s1194-atlas/</div>
+      </footer>
+    </div>
+    <script type="module" src="./src/poster.ts"></script>
+  </body>
+</html>
