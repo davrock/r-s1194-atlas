@@ -30,46 +30,114 @@
       </div>
 
       <div class="container kpi-strip" id="kpi-strip" aria-label="Key dataset metrics">
-        <div class="kpi-card">
-          <span class="kpi-label">Global Big Y Testers</span>
+        <div
+          class="kpi-card has-tip"
+          tabindex="0"
+          data-tip="Worldwide, 2,610 men on FTDNA's Public Y-DNA Haplotree are confirmed R-S1194. Only 881 (34%) entered an Earliest Known Ancestor country; the other 1,729 (66%) left it blank ('Unknown Origin')."
+        >
+          <span class="kpi-label">Global R-S1194 Testers <span class="kpi-q" aria-hidden="true">?</span></span>
           <span class="kpi-val" id="kpi-global">—</span>
-          <span class="kpi-sub" id="kpi-global-sub">Public Haplotree</span>
+          <span class="kpi-sub" id="kpi-global-sub">881 (34%) listed a country · 1,729 blank</span>
         </div>
-        <div class="kpi-card">
-          <span class="kpi-label">Project Big Y Coverage</span>
+        <div
+          class="kpi-card has-tip"
+          tabindex="0"
+          data-tip="Out of all 2,610 R-S1194 Big Y testers at FTDNA, only 316 (~1 in 8) have joined the R-S1194 Group Project. The other 2,294 tested Big Y globally but haven't joined the project yet."
+        >
+          <span class="kpi-label">Joined R-S1194 Project <span class="kpi-q" aria-hidden="true">?</span></span>
           <span class="kpi-val" id="kpi-cov">—</span>
-          <span class="kpi-sub" id="kpi-cov-sub">In-project vs. global</span>
+          <span class="kpi-sub" id="kpi-cov-sub">316 of 2,610 (~1 in 8) · 2,294 missing</span>
         </div>
-        <div class="kpi-card">
-          <span class="kpi-label">Clades Analyzed (LTT)</span>
+        <div
+          class="kpi-card has-tip"
+          tabindex="0"
+          data-tip="Those 2,610 testers sit inside 349 confirmed SNP branches (subclades) below R-S1194 (100% complete down 10 branch levels). Plotting when those 349 branches split reveals historical booms and bottlenecks."
+        >
+          <span class="kpi-label">Dated SNP Branches <span class="kpi-q" aria-hidden="true">?</span></span>
           <span class="kpi-val" id="kpi-clades">—</span>
-          <span class="kpi-sub">100% complete depths 0–10</span>
+          <span class="kpi-sub">Subclades dated across 4,500 yrs</span>
         </div>
-        <div class="kpi-card">
-          <span class="kpi-label">Verified Ancient DNA</span>
+        <div
+          class="kpi-card has-tip"
+          tabindex="0"
+          data-tip="40 ancient archaeological skeletons (1950 BCE–1600 CE) are confirmed R-S1194. 29 have published dig coordinates plotted on the map; 11 newer 2026 placements are listed in a table until coordinates publish."
+        >
+          <span class="kpi-label">Ancient DNA Skeletons <span class="kpi-q" aria-hidden="true">?</span></span>
           <span class="kpi-val" id="kpi-ancient">—</span>
-          <span class="kpi-sub" id="kpi-ancient-sub">Geocoded + pending coords</span>
+          <span class="kpi-sub" id="kpi-ancient-sub">29 mapped · 11 awaiting site coords</span>
         </div>
-        <div class="kpi-card kpi-highlight">
-          <span class="kpi-label">#1 Normalized Hotspot</span>
+        <div
+          class="kpi-card kpi-highlight has-tip"
+          tabindex="0"
+          data-tip="Raw tester counts favor the UK (295) and US (182) only because more people test there. Adjusting for each country's FTDNA testing volume reveals R-S1194 is ~3× more concentrated in the Netherlands (1.58%), Belgium (1.29%), and Denmark (1.08%)."
+        >
+          <span class="kpi-label">Top Concentration <span class="kpi-q" aria-hidden="true">?</span></span>
           <span class="kpi-val" id="kpi-hotspot">Netherlands</span>
-          <span class="kpi-sub" id="kpi-hotspot-sub">1.58% of FTDNA testers</span>
+          <span class="kpi-sub" id="kpi-hotspot-sub">1.58% of Dutch testers (~3× UK/US)</span>
         </div>
+      </div>
+
+      <div class="container">
+        <details class="overview-drawer" id="overview-drawer" open>
+          <summary class="overview-summary">
+            <span>
+              <strong>At a Glance:</strong> How all <strong id="ov-total">2,610</strong> R-S1194 testers divide across the tree — and what each tab shows
+            </span>
+            <span class="overview-toggle-hint">Click to collapse / expand</span>
+          </summary>
+          <div class="overview-body">
+            <div class="root-split-block">
+              <div class="root-split-head">
+                <span class="mini-kicker">Primary Split of All 2,610 Global Testers (100%)</span>
+                <span class="muted" id="ov-origin-note">Hover any KPI card above for plain-English definitions &bull; Click any branch below to inspect its countries</span>
+              </div>
+              <div class="root-split-bar" id="overview-root-bar" aria-label="Proportional split between R-CTS4528 and R-A8039"></div>
+            </div>
+
+            <div>
+              <div class="mini-kicker" style="margin-bottom:0.4rem;">Major Branches Inside R-S1194 (% of all 2,610 global testers &bull; nested branches overlap parents)</div>
+              <div class="branch-mini-grid" id="overview-branches"></div>
+            </div>
+
+            <div class="guide-grid" aria-label="Quick guide to the four tabs">
+              <button type="button" class="guide-card" data-jump-tab="0">
+                <span class="guide-num">Tab 1</span>
+                <strong>When did branches boom or stall?</strong>
+                <span>Timeline of when the 349 branches split (2900 BCE–1500 CE)</span>
+              </button>
+              <button type="button" class="guide-card" data-jump-tab="1">
+                <span class="guide-num">Tab 2</span>
+                <strong>Where were ancient R-S1194 men buried?</strong>
+                <span>Interactive 40-burial European map + BAM errata</span>
+              </button>
+              <button type="button" class="guide-card" data-jump-tab="2">
+                <span class="guide-num">Tab 3</span>
+                <strong>Where do the 2,610 live — &amp; who's missing?</strong>
+                <span>True country concentration + 2,294 unrecruited Big Y kits</span>
+              </button>
+              <button type="button" class="guide-card" data-jump-tab="3">
+                <span class="guide-num">Tab 4</span>
+                <strong>Which STR kits need Big Y or have duplications?</strong>
+                <span>3 AZFc palindrome kits + 131 holding-bucket kits scored</span>
+              </button>
+            </div>
+          </div>
+        </details>
       </div>
 
       <div class="container nav-wrap">
         <div class="tablist" role="tablist" aria-label="R-S1194 Atlas modules">
           <button type="button" role="tab" id="tab-ltt" aria-selected="true" data-panel="panel-ltt">
-            1. Expansion &amp; Bottlenecks (LTT)
+            1. Branch Boom &amp; Bottlenecks
           </button>
           <button type="button" role="tab" id="tab-ancient" aria-selected="false" data-panel="panel-ancient">
-            2. Ancient DNA Atlas &amp; Errata
+            2. Ancient DNA Map &amp; Errata
           </button>
           <button type="button" role="tab" id="tab-global" aria-selected="false" data-panel="panel-global">
-            3. Global Prevalence &amp; Project Gap
+            3. Countries &amp; Missing Testers
           </button>
           <button type="button" role="tab" id="tab-str" aria-selected="false" data-panel="panel-str">
-            4. STR Palindrome &amp; Triage Lab
+            4. STR Triage &amp; Duplications
           </button>
         </div>
       </div>

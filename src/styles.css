@@ -178,6 +178,202 @@ h1 {
   font-size: 0.78rem;
   color: var(--ink-muted);
   margin-top: 0.1rem;
+  line-height: 1.35;
+}
+
+.kpi-card.has-tip {
+  cursor: help;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.kpi-card.has-tip:hover,
+.kpi-card.has-tip:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 2px 10px rgba(29, 78, 216, 0.08);
+  outline: none;
+}
+
+.kpi-q {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--border);
+  color: var(--ink-muted);
+  font-size: 0.66rem;
+  font-weight: 800;
+  margin-left: 0.2rem;
+  vertical-align: middle;
+}
+
+/* At-a-Glance 2,610 Overview Drawer */
+.overview-drawer {
+  margin-top: 0.9rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.overview-summary {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.65rem 0.95rem;
+  font-size: 0.86rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+.overview-summary::-webkit-details-marker { display: none; }
+.overview-toggle-hint {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.overview-body {
+  border-top: 1px solid var(--border);
+  padding: 0.85rem 0.95rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.mini-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+}
+
+.root-split-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.root-split-bar {
+  display: flex;
+  width: 100%;
+  height: 30px;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.root-seg {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.65rem;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+  border: 0;
+  font: inherit;
+  transition: filter 0.15s ease;
+}
+.root-seg:hover { filter: brightness(1.08); }
+
+.branch-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+@media (max-width: 960px) {
+  .branch-mini-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+}
+
+.branch-mini-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0.48rem 0.6rem;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.branch-mini-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.branch-mini-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.branch-mini-nums {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.branch-mini-bar {
+  height: 4px;
+  background: var(--surface-alt);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.branch-mini-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.55rem;
+}
+
+.guide-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0.55rem 0.7rem;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.guide-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.guide-num {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+.guide-card strong {
+  font-size: 0.81rem;
+  color: var(--ink);
+}
+.guide-card span:last-child {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
 }
 
 /* Accessible Single-Row Tabs (modern-web-guidance) */

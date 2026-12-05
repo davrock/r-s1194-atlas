@@ -1,4 +1,4 @@
-import type { AtlasData } from './types';
+import type { AtlasData, MajorClade } from './types';
 import { initLttModule } from './charts/ltt';
 import { initAncientMapModule } from './charts/ancientMap';
 import { initGlobalGapModule } from './charts/globalGap';
@@ -18,10 +18,20 @@ function createTooltip() {
     tip.style.left = `${Math.max(8, x)}px`;
     tip.style.top = `${Math.max(8, y)}px`;
   }
+  function showTipAtEl(el: HTMLElement, html: string) {
+    tip.innerHTML = html;
+    tip.hidden = false;
+    const r = el.getBoundingClientRect();
+    const tr = tip.getBoundingClientRect();
+    const x = Math.min(Math.max(8, r.left), window.innerWidth - tr.width - 10);
+    const y = r.bottom + 8 + tr.height < window.innerHeight ? r.bottom + 8 : Math.max(8, r.top - tr.height - 8);
+    tip.style.left = `${x}px`;
+    tip.style.top = `${y}px`;
+  }
   function hideTip() {
     tip.hidden = true;
   }
-  return { showTip, hideTip };
+  return { showTip, showTipAtEl, hideTip };
 }
 
 function hydrateSummary(data: AtlasData) {
@@ -33,34 +43,140 @@ function hydrateSummary(data: AtlasData) {
 
   const covPct = ((meta.project_bigy_kits / Math.max(1, meta.global_bigy_testers)) * 100).toFixed(1);
   const missing = meta.global_bigy_testers - meta.project_bigy_kits;
+  const knownPct = Math.round((meta.global_known_origin_testers / Math.max(1, meta.global_bigy_testers)) * 100);
+  const blankOrigin = meta.global_bigy_testers - meta.global_known_origin_testers;
 
   set('hdr-global-testers', meta.global_bigy_testers.toLocaleString());
   set('hdr-tree-ver', `v${meta.discover_tree_version}`);
+  set('ov-total', meta.global_bigy_testers.toLocaleString());
+
   set('kpi-global', meta.global_bigy_testers.toLocaleString());
-  set('kpi-global-sub', `${meta.global_known_origin_testers.toLocaleString()} with known country`);
+  set(
+    'kpi-global-sub',
+    `${meta.global_known_origin_testers.toLocaleString()} (${knownPct}%) listed a country · ${blankOrigin.toLocaleString()} blank`,
+  );
   set('kpi-cov', `${covPct}%`);
-  set('kpi-cov-sub', `${meta.project_bigy_kits} in project · ${missing.toLocaleString()} missing`);
+  set('kpi-cov-sub', `${meta.project_bigy_kits} of ${meta.global_bigy_testers.toLocaleString()} (~1 in 8) · ${missing.toLocaleString()} missing`);
   set('kpi-clades', String(meta.discover_clades_loaded));
   set('kpi-ancient', String(meta.ancient_total));
-  set('kpi-ancient-sub', `${meta.ancient_geocoded} geocoded · ${meta.ancient_pending_coords} pending`);
+  set('kpi-ancient-sub', `${meta.ancient_geocoded} mapped · ${meta.ancient_pending_coords} awaiting coords`);
 
-  // #1 Normalized hotspot from live R-S1194 root
   const rootClade = data.major_clades.find((c) => c.clade === 'R-S1194');
   const topCountry = rootClade?.countries
     .filter((c) => c.prevalence_pct !== null && c.count >= 5)
     .sort((a, b) => (b.prevalence_pct ?? 0) - (a.prevalence_pct ?? 0))[0];
   if (topCountry) {
     set('kpi-hotspot', topCountry.country);
-    set('kpi-hotspot-sub', `${topCountry.prevalence_pct!.toFixed(2)}% of FTDNA testers`);
+    set('kpi-hotspot-sub', `${topCountry.prevalence_pct!.toFixed(2)}% of Dutch testers (~3× UK/US)`);
   }
 
   set('ftr-ver', `v${meta.discover_tree_version}`);
   set('ftr-date', meta.generated_at_utc.slice(0, 10));
 }
 
+function hydrateKpiTips(
+  showTip: (ev: MouseEvent, html: string) => void,
+  showTipAtEl: (el: HTMLElement, html: string) => void,
+  hideTip: () => void,
+) {
+  document.querySelectorAll<HTMLElement>('.kpi-card.has-tip').forEach((card) => {
+    const text = card.dataset.tip;
+    if (!text) return;
+    card.addEventListener('mousemove', (ev) => showTip(ev, text));
+    card.addEventListener('mouseleave', hideTip);
+    card.addEventListener('focus', () => showTipAtEl(card, text));
+    card.addEventListener('blur', hideTip);
+  });
+}
+
+function hydrateOverview(
+  data: AtlasData,
+  onJumpBranch: (cladeKey: string) => void,
+  onJumpTab: (tabIdx: number) => void,
+) {
+  const total = data.meta.global_bigy_testers;
+  const cladeMap = new Map<string, MajorClade>(data.major_clades.map((c) => [c.clade, c]));
+
+  // 1. Primary 100% root split bar (R-CTS4528 vs R-A8039)
+  const cts = cladeMap.get('R-CTS4528');
+  const a80 = cladeMap.get('R-A8039');
+  const rootBar = document.getElementById('overview-root-bar');
+  if (rootBar && cts && a80) {
+    const ctsPct = (cts.global_bigy_testers / total) * 100;
+    const a80Pct = (a80.global_bigy_testers / total) * 100;
+    rootBar.innerHTML = `
+      <button type="button" class="root-seg" data-clade="R-CTS4528" style="flex:1 1 auto;background:#1e3a8a;">
+        <span>R-CTS4528 / DF100 — ${cts.global_bigy_testers.toLocaleString()} testers</span>
+        <span>${ctsPct.toFixed(1)}%</span>
+      </button>
+      <button type="button" class="root-seg" data-clade="R-A8039" style="flex:0 0 auto;min-width:175px;background:#6d28d9;" title="R-A8039: ${a80.global_bigy_testers} testers (${a80Pct.toFixed(1)}%)">
+        <span>R-A8039 · ${a80.global_bigy_testers} (${a80Pct.toFixed(1)}%)</span>
+      </button>
+    `;
+    rootBar.querySelectorAll<HTMLElement>('.root-seg').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.clade) onJumpBranch(btn.dataset.clade);
+      });
+    });
+  }
+
+  // 2. Major branch mini-cards
+  const grid = document.getElementById('overview-branches');
+  const spotlightKeys = [
+    'R-S14328',
+    'R-A8469',
+    'R-S1211',
+    'R-S6868',
+    'R-S15363',
+    'R-BY755',
+    'R-A8039',
+    'R-A8472',
+    'R-Y126578',
+    'R-FGC71677',
+  ];
+  if (grid) {
+    grid.innerHTML = spotlightKeys
+      .map((k) => cladeMap.get(k))
+      .filter((c): c is MajorClade => Boolean(c))
+      .map((c) => {
+        const share = (c.global_bigy_testers / total) * 100;
+        return `
+          <button type="button" class="branch-mini-card" data-clade="${c.clade}">
+            <div class="branch-mini-top">
+              <span><span class="legend-dot" style="background:${c.color};width:8px;height:8px;margin-right:4px;"></span>${c.clade}</span>
+              <span>${share.toFixed(1)}%</span>
+            </div>
+            <div class="branch-mini-nums">
+              <strong>${c.global_bigy_testers.toLocaleString()}</strong> global &middot; ${c.project_coverage_pct.toFixed(0)}% in project
+            </div>
+            <div class="branch-mini-bar">
+              <div class="branch-mini-fill" style="width:${Math.max(4, share).toFixed(1)}%;background:${c.color};"></div>
+            </div>
+          </button>
+        `;
+      })
+      .join('');
+
+    grid.querySelectorAll<HTMLElement>('.branch-mini-card').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.clade) onJumpBranch(btn.dataset.clade);
+      });
+    });
+  }
+
+  // 3. Quick 4-tab guide buttons
+  document.querySelectorAll<HTMLElement>('.guide-card[data-jump-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.jumpTab);
+      onJumpTab(idx);
+      document.querySelector('.main-content')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+}
+
 function initTabs(onPanelShown: (panelId: string) => void) {
   const tablist = document.querySelector<HTMLElement>('[role="tablist"]');
-  if (!tablist) return;
+  if (!tablist) return { activate: () => {} };
   const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
   const panels = tabs.map((t) => document.getElementById(t.dataset.panel!)!);
 
@@ -108,6 +224,7 @@ function initTabs(onPanelShown: (panelId: string) => void) {
 
   const initial = hashToIdx[window.location.hash] ?? 0;
   activate(initial, false, false);
+  return { activate };
 }
 
 async function boot() {
@@ -116,14 +233,15 @@ async function boot() {
   const data = (await res.json()) as AtlasData;
 
   hydrateSummary(data);
-  const { showTip, hideTip } = createTooltip();
+  const { showTip, showTipAtEl, hideTip } = createTooltip();
+  hydrateKpiTips(showTip, showTipAtEl, hideTip);
 
   initLttModule(data, showTip, hideTip);
   initAncientMapModule(data, showTip, hideTip);
   const globalApi = initGlobalGapModule(data, showTip, hideTip);
   initStrTriageModule(data);
 
-  initTabs((panelId) => {
+  const tabCtrl = initTabs((panelId) => {
     hideTip();
     if (panelId === 'panel-global') {
       requestAnimationFrame(() => globalApi.render());
@@ -131,6 +249,18 @@ async function boot() {
       requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
     }
   });
+
+  hydrateOverview(
+    data,
+    (cladeKey) => {
+      tabCtrl.activate(2, false, true);
+      requestAnimationFrame(() => {
+        globalApi.selectClade(cladeKey);
+        document.getElementById('geo-bar-chart')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    },
+    (tabIdx) => tabCtrl.activate(tabIdx, false, true),
+  );
 }
 
 boot().catch((err) => {

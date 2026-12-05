@@ -393,9 +393,16 @@ export function initGlobalGapModule(
     renderGeoChart();
   });
 
+  function selectClade(cladeKey: string) {
+    if (!cladeMap.has(cladeKey)) return;
+    selectedCladeKey = cladeKey;
+    selectEl.value = cladeKey;
+    renderGeoChart();
+  }
+
   window.addEventListener('resize', render);
   renderMatrix();
   render();
 
-  return { render };
+  return { render, selectClade };
 }
