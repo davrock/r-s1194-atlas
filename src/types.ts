@@ -125,6 +125,37 @@ export interface PalindromeAnomaly {
   test_level: string;
   subgroup: string;
   flags: PalindromeFlag[];
+  y37?: Record<string, string>;
+}
+
+export interface LookupKit {
+  kit: string;
+  surname: string;
+  country: string;
+  haplogroup: string;
+  test_level: string;
+  subgroup: string;
+  major_clade: string;
+  ancestors: string[];
+  is_holding: boolean;
+  is_bigy: boolean;
+  pal_count: number;
+  top_modal: {
+    clade: string;
+    label: string;
+    gd_raw: number;
+    gd_adj: number;
+    compared: number;
+  } | null;
+}
+
+export interface LookupClade {
+  clade: string;
+  parent: string | null;
+  tmrca_mean: number | null;
+  testers: number;
+  major_clade: string;
+  ancestors: string[];
 }
 
 export interface AtlasData {
@@ -148,5 +179,9 @@ export interface AtlasData {
     holding_kits: HoldingKit[];
     palindrome_anomalies: PalindromeAnomaly[];
     total_y37_plus_kits: number;
+  };
+  lookup: {
+    kits: LookupKit[];
+    clades: LookupClade[];
   };
 }

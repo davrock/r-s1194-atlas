@@ -21,15 +21,33 @@ export function initAncientMapModule(
   document.getElementById('anc-geo-count')!.textContent = String(data.ancient.geocoded.length);
   document.getElementById('anc-pend-count')!.textContent = String(data.ancient.pending_coords.length);
 
-  // Legend (only buckets present in ancient samples)
-  const presentBuckets = new Set(data.ancient.geocoded.map((a) => a.major_clade));
-  legendEl.innerHTML = data.ancient.buckets
-    .filter((b) => presentBuckets.has(b.key))
-    .map(
-      (b) =>
-        `<span class="legend-item"><span class="legend-dot" style="background:${b.color}"></span>${b.label}</span>`,
-    )
-    .join('');
+  // Clickable SNP clade legend filters
+  const bucketCounts = new Map<string, number>();
+  for (const a of data.ancient.geocoded) {
+    bucketCounts.set(a.major_clade, (bucketCounts.get(a.major_clade) || 0) + 1);
+  }
+  let selectedBucket: string | null = null;
+
+  function renderLegend() {
+    const presentBuckets = data.ancient.buckets.filter((b) => bucketCounts.has(b.key));
+    legendEl.innerHTML = [
+      `<button type="button" class="legend-btn ${selectedBucket === null ? 'active' : ''}" data-bucket="__ALL__">All SNP clades (${data.ancient.geocoded.length})</button>`,
+      ...presentBuckets.map(
+        (b) =>
+          `<button type="button" class="legend-btn ${selectedBucket === b.key ? 'active' : ''}" data-bucket="${b.key}"><span class="legend-dot" style="background:${b.color}"></span>${b.label} (${bucketCounts.get(b.key)})</button>`,
+      ),
+    ].join('');
+
+    legendEl.querySelectorAll<HTMLButtonElement>('.legend-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.bucket!;
+        selectedBucket = key === '__ALL__' || selectedBucket === key ? null : key;
+        renderLegend();
+        updateMap();
+      });
+    });
+  }
+  renderLegend();
 
   // Render BAM-verified errata
   errataEl.innerHTML = data.ancient.errata
@@ -174,9 +192,20 @@ export function initAncientMapModule(
     const visible = jittered.filter(
       (a) =>
         (a.year_mean === null || a.year_mean <= maxYear) &&
-        (includeUnc || !a.uncertain_placement),
+        (includeUnc || !a.uncertain_placement) &&
+        (selectedBucket === null || a.major_clade === selectedBucket),
     );
-    countLabelEl.textContent = `${visible.length} / ${jittered.length} geocoded`;
+    countLabelEl.textContent = selectedBucket
+      ? `${visible.length} matching ${selectedBucket}`
+      : `${visible.length} / ${jittered.length} geocoded`;
+
+    // Highlight matching rows in geocoded table
+    const visCodes = new Set(visible.map((v) => v.code));
+    geoBody.querySelectorAll<HTMLTableRowElement>('tr').forEach((tr) => {
+      const idx = Number(tr.dataset.idx);
+      const item = data.ancient.geocoded[idx];
+      tr.style.display = !selectedBucket || (item && visCodes.has(item.code)) ? '' : 'none';
+    });
 
     pinsLayer
       .selectAll<SVGCircleElement, (typeof jittered)[number]>('circle')
@@ -250,4 +279,18 @@ export function initAncientMapModule(
   sliderEl.addEventListener('input', updateMap);
   uncToggle.addEventListener('change', updateMap);
   updateMap();
+
+  return {
+    filterByClade(bucketKey: string | null) {
+      selectedBucket = bucketKey && bucketCounts.has(bucketKey) ? bucketKey : null;
+      sliderEl.value = '1650';
+      uncToggle.checked = true;
+      renderLegend();
+      updateMap();
+    },
+    selectSampleByCode(code: string) {
+      const found = data.ancient.geocoded.find((a) => a.code === code);
+      if (found) showDetail(found);
+    },
+  };
 }

@@ -369,9 +369,171 @@ export function initGlobalGapModule(
     });
   }
 
+  function renderHeatmap() {
+    const container = document.getElementById('geo-heatmap');
+    if (!container) return;
+    container.innerHTML = '';
+
+    const branchKeys = [
+      'R-A8039',
+      'R-A8472',
+      'R-Y126578',
+      'R-S6868',
+      'R-S1211',
+      'R-FGC71677',
+      'R-S15363',
+      'R-BY755',
+      'R-BY155305',
+      'R-BY38950',
+    ];
+    const branches = branchKeys.map((k) => cladeMap.get(k)).filter((c): c is MajorClade => Boolean(c));
+    const cols = [
+      'Netherlands',
+      'Belgium',
+      'Denmark',
+      'Switzerland',
+      'Germany',
+      'France',
+      'United Kingdom',
+      'Ireland',
+      'Norway',
+      'United States',
+    ];
+
+    const W = Math.max(container.clientWidth || 920, 680);
+    const cellH = 30;
+    const m = { top: 52, right: 20, bottom: 18, left: 108 };
+    const H = branches.length * cellH + m.top + m.bottom;
+
+    const svg = d3
+      .select(container)
+      .append('svg')
+      .attr('viewBox', `0 0 ${W} ${H}`)
+      .style('width', '100%')
+      .style('height', 'auto');
+
+    const x = d3.scaleBand<string>().domain(cols).range([m.left, W - m.right]).padding(0.08);
+    const y = d3.scaleBand<string>().domain(branches.map((b) => b.clade)).range([m.top, H - m.bottom]).padding(0.12);
+
+    const colorScale = (enr: number | null, cnt: number) => {
+      if (cnt === 0 || enr === null) return '#f8fafc';
+      if (enr >= 3.0) return '#1d4ed8';
+      if (enr >= 2.0) return '#3b82f6';
+      if (enr >= 1.35) return '#93c5fd';
+      if (enr >= 0.75) return '#e2e8f0';
+      return '#f1f5f9';
+    };
+
+    const textColor = (enr: number | null, cnt: number) => {
+      if (cnt === 0 || enr === null) return '#cbd5e1';
+      return enr >= 2.0 ? '#ffffff' : '#0f172a';
+    };
+
+    // Column headers
+    svg
+      .selectAll('text.col-hdr')
+      .data(cols)
+      .join('text')
+      .attr('class', 'col-hdr')
+      .attr('x', (c) => x(c)! + x.bandwidth() / 2)
+      .attr('y', m.top - 12)
+      .attr('text-anchor', 'middle')
+      .attr('font-size', 10.8)
+      .attr('font-weight', 700)
+      .attr('fill', '#334155')
+      .text((c) => (c === 'United Kingdom' ? 'UK' : c === 'United States' ? 'USA' : c === 'Switzerland' ? 'Switz.' : c === 'Netherlands' ? 'Neth.' : c));
+
+    // Row labels
+    svg
+      .selectAll('text.row-hdr')
+      .data(branches)
+      .join('text')
+      .attr('class', 'row-hdr')
+      .attr('x', m.left - 10)
+      .attr('y', (b) => y(b.clade)! + y.bandwidth() / 2)
+      .attr('text-anchor', 'end')
+      .attr('dominant-baseline', 'middle')
+      .attr('font-size', 11)
+      .attr('font-family', 'ui-monospace, SFMono-Regular, Menlo, monospace')
+      .attr('font-weight', 700)
+      .attr('fill', '#0f172a')
+      .style('cursor', 'pointer')
+      .text((b) => b.clade)
+      .on('click', (_ev, b) => {
+        selectClade(b.clade);
+        document.getElementById('geo-bar-chart')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+    // Cells
+    const cells: { branch: MajorClade; country: string; stat: CountryStat | undefined }[] = [];
+    for (const b of branches) {
+      const byC = new Map(b.countries.map((c) => [c.country, c]));
+      for (const col of cols) {
+        cells.push({ branch: b, country: col, stat: byC.get(col) });
+      }
+    }
+
+    const gCells = svg.append('g');
+    gCells
+      .selectAll('rect.hm-cell')
+      .data(cells)
+      .join('rect')
+      .attr('class', 'hm-cell')
+      .attr('x', (d) => x(d.country)!)
+      .attr('y', (d) => y(d.branch.clade)!)
+      .attr('width', x.bandwidth())
+      .attr('height', y.bandwidth())
+      .attr('rx', 4)
+      .attr('fill', (d) => colorScale(d.stat?.enrichment_vs_s1194 ?? null, d.stat?.count ?? 0))
+      .attr('stroke', '#e2e8f0')
+      .attr('stroke-width', 0.8)
+      .style('cursor', 'pointer')
+      .on('click', (_ev, d) => {
+        selectClade(d.branch.clade);
+        document.getElementById('geo-bar-chart')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      })
+      .on('mousemove', (ev, d) => {
+        const cnt = d.stat?.count ?? 0;
+        const enr = d.stat?.enrichment_vs_s1194;
+        const prev = d.stat?.prevalence_pct;
+        const denom = d.stat?.ftdna_denominator;
+        const msg =
+          cnt === 0
+            ? `<strong>${d.branch.clade} in ${d.country}</strong><br/>No testers reporting this country yet (of ${d.branch.global_bigy_testers} global Big Y kits).`
+            : `<strong>${d.branch.clade} in ${d.country}</strong><br/>
+               Enrichment vs. R-S1194 average: <strong>${enr !== null && enr !== undefined ? enr.toFixed(2) + '&times;' : '—'}</strong><br/>
+               Testers: <strong>${cnt}</strong> (prevalence ${prev !== null && prev !== undefined ? prev.toFixed(3) + '%' : '—'}${denom ? ` of ${denom.toLocaleString()}` : ''})<br/>
+               <em>Click to inspect ${d.branch.clade} bar chart</em>`;
+        showTip(ev, msg);
+      })
+      .on('mouseleave', hideTip);
+
+    gCells
+      .selectAll('text.hm-val')
+      .data(cells)
+      .join('text')
+      .attr('class', 'hm-val')
+      .attr('x', (d) => x(d.country)! + x.bandwidth() / 2)
+      .attr('y', (d) => y(d.branch.clade)! + y.bandwidth() / 2)
+      .attr('text-anchor', 'middle')
+      .attr('dominant-baseline', 'middle')
+      .attr('font-size', 10.5)
+      .attr('font-family', 'ui-monospace, SFMono-Regular, Menlo, monospace')
+      .attr('font-weight', (d) => ((d.stat?.enrichment_vs_s1194 ?? 0) >= 1.35 ? 700 : 500))
+      .attr('fill', (d) => textColor(d.stat?.enrichment_vs_s1194 ?? null, d.stat?.count ?? 0))
+      .style('pointer-events', 'none')
+      .text((d) => {
+        const cnt = d.stat?.count ?? 0;
+        const enr = d.stat?.enrichment_vs_s1194;
+        if (cnt === 0 || enr === null || enr === undefined) return '—';
+        return `${enr.toFixed(1)}×`;
+      });
+  }
+
   function render() {
     renderGeoChart();
     renderGapChart();
+    renderHeatmap();
   }
 
   selectEl.addEventListener('change', () => {

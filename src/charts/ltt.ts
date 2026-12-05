@@ -196,6 +196,44 @@ export function initLttModule(
         .attr('opacity', s.key === 'ALL' ? 1 : 0.9);
     }
 
+    // Crisp on-chart peak & bottleneck callouts when ALL is shown
+    if (activeKeys.has('ALL')) {
+      const allS = data.ltt.series['ALL'];
+      const callouts = [
+        { yr: -2000, dx: 0, dy: -22, text: `Wave 1: 2000 BCE (${allS.ci_smoothed_per_century[bins.indexOf(-2000)]?.toFixed(1)}/c)` },
+        { yr: -1200, dx: 0, dy: -20, text: `LBA Trough (${allS.ci_smoothed_per_century[bins.indexOf(-1200)]?.toFixed(1)}/c)` },
+        { yr: 800, dx: -16, dy: -18, text: `Wave 2 Peak: 700–800 CE (${allS.ci_smoothed_per_century[bins.indexOf(800)]?.toFixed(1)}/c)` },
+        { yr: 1300, dx: -22, dy: 28, text: `1300 CE dip (raw ${allS.raw_per_century[bins.indexOf(1300)]})` },
+      ];
+      const gCall = svg.append('g').style('pointer-events', 'none');
+      for (const c of callouts) {
+        const idx = bins.indexOf(c.yr);
+        if (idx < 0) continue;
+        const cx = x(c.yr);
+        const cy = y(allS.ci_smoothed_per_century[idx]);
+        gCall
+          .append('circle')
+          .attr('cx', cx)
+          .attr('cy', cy)
+          .attr('r', 4.2)
+          .attr('fill', '#dc2626')
+          .attr('stroke', '#ffffff')
+          .attr('stroke-width', 1.5);
+        gCall
+          .append('text')
+          .attr('x', cx + c.dx)
+          .attr('y', cy + c.dy)
+          .attr('text-anchor', 'middle')
+          .attr('font-size', 10.5)
+          .attr('font-weight', 700)
+          .attr('fill', '#0f172a')
+          .attr('stroke', '#ffffff')
+          .attr('stroke-width', 3)
+          .attr('paint-order', 'stroke')
+          .text(c.text);
+      }
+    }
+
     // Ancient DNA diamond pins along top rail
     if (showAnc) {
       const ancs = [...data.ancient.geocoded, ...data.ancient.pending_coords].filter(
@@ -257,7 +295,7 @@ export function initLttModule(
       .attr('font-size', 11)
       .attr('font-weight', 600)
       .attr('fill', '#475569')
-      .text('New Clade Splits / Century');
+      .text('New SNP Branches Formed / Century');
   }
 
   function renderCumChart(bins: number[], n: number) {

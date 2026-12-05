@@ -217,13 +217,43 @@ def main():
                 out.write_bytes(base64.b64decode(shot["data"]))
                 print(f"Captured {out}")
 
-            # Verify interactive controls
-            app.eval("document.getElementById('tab-global').click()")
-            time.sleep(0.2)
-            app.eval("document.getElementById('geo-clade-select').value = 'R-FGC71677'; document.getElementById('geo-clade-select').dispatchEvent(new Event('change'));")
-            time.sleep(0.2)
+            # Verify interactive controls & 5 new features
+            # A. Find My Kit lookup (IN155661)
+            app.eval("document.getElementById('tab-ltt').click(); window.scrollTo(0, 0); document.querySelector('.example-chip[data-try=\"IN155661\"]').click();")
+            time.sleep(0.3)
+            lookup_txt = app.eval("document.getElementById('atlas-lookup-results').innerText")
+            assert "IN155661" in lookup_txt and "Closest Ancient DNA Cousins" in lookup_txt, f"Lookup failed: {lookup_txt}"
+            shot = app.send("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False})
+            (VERIFY_DIR / "06-lookup-in155661.png").write_bytes(base64.b64decode(shot["data"]))
+
+            # B. Tab 2 clickable clade filter
+            app.eval("document.getElementById('tab-ancient').click(); document.querySelector('.legend-btn[data-bucket=\"R-A8472\"]').click(); document.getElementById('anc-map').scrollIntoView({block:'center'});")
+            time.sleep(0.3)
+            anc_cnt = app.eval("document.getElementById('anc-count-label').textContent")
+            assert "R-A8472" in anc_cnt, f"Map filter failed: {anc_cnt}"
+            shot = app.send("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False})
+            (VERIFY_DIR / "07-ancient-filtered.png").write_bytes(base64.b64decode(shot["data"]))
+
+            # C. Tab 3 heatmap + clade switch
+            app.eval("document.getElementById('tab-global').click(); document.getElementById('geo-clade-select').value = 'R-FGC71677'; document.getElementById('geo-clade-select').dispatchEvent(new Event('change'));")
+            time.sleep(0.25)
             fgc_title = app.eval("document.getElementById('geo-chart-title').textContent")
             print(f"Global clade switch check: {fgc_title}")
+            app.eval("document.getElementById('geo-heatmap').scrollIntoView({block:'center'});")
+            time.sleep(0.25)
+            hm_cells = app.eval("document.querySelectorAll('#geo-heatmap rect.hm-cell').length")
+            assert hm_cells == 100, f"Expected 100 heatmap cells, got {hm_cells}"
+            shot = app.send("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False})
+            (VERIFY_DIR / "08-global-heatmap.png").write_bytes(base64.b64decode(shot["data"]))
+
+            # D. Tab 4 Paste Your Own Y-37 demo
+            app.eval("document.getElementById('tab-str').click(); document.getElementById('str-mode-paste').click(); document.getElementById('str-paste-demo').click(); document.getElementById('str-paste-output').scrollIntoView({block:'center'});")
+            time.sleep(0.3)
+            paste_txt = app.eval("document.getElementById('str-paste-output').innerText")
+            assert "AZFc b2/b4 Triple-Locus Duplication Detected" in paste_txt, f"Paste demo failed: {paste_txt}"
+            shot = app.send("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False})
+            (VERIFY_DIR / "09-str-paste.png").write_bytes(base64.b64decode(shot["data"]))
+            print("All 5 new interactive features verified!")
 
             # Mobile viewport check (390x844)
             app.send(

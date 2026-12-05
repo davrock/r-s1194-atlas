@@ -1,5 +1,5 @@
-import type { AtlasData, MajorClade } from './types';
-import { initLttModule } from './charts/ltt';
+import type { AncientSample, AtlasData, LookupClade, LookupKit, MajorClade } from './types';
+import { fmtYear, initLttModule } from './charts/ltt';
 import { initAncientMapModule } from './charts/ancientMap';
 import { initGlobalGapModule } from './charts/globalGap';
 import { initStrTriageModule } from './charts/strTriage';
@@ -89,6 +89,257 @@ function hydrateKpiTips(
   });
 }
 
+function toRootFirst(ancestors: string[]): string[] {
+  if (ancestors.length > 1 && ancestors[ancestors.length - 1] === 'R-S1194') {
+    return [...ancestors].reverse();
+  }
+  return [...ancestors];
+}
+
+function findNearestAncient(ancestors: string[], data: AtlasData): { sharedSnp: string; samples: AncientSample[] } {
+  const allAnc = [...data.ancient.geocoded, ...data.ancient.pending_coords];
+  const ancSet = new Set(ancestors);
+  let bestDepth = -1;
+  let bestSnp = 'R-S1194';
+  const scored: { sample: AncientSample; shared: string; depth: number }[] = [];
+
+  for (const s of allAnc) {
+    const chain = toRootFirst(s.ancestors);
+    let deepestIdx = -1;
+    let deepestSnp = 'R-S1194';
+    for (let i = 0; i < chain.length; i++) {
+      if (ancSet.has(chain[i])) {
+        deepestIdx = i;
+        deepestSnp = chain[i];
+      }
+    }
+    if (deepestIdx >= 0) {
+      scored.push({ sample: s, shared: deepestSnp, depth: deepestIdx });
+      if (deepestIdx > bestDepth) {
+        bestDepth = deepestIdx;
+        bestSnp = deepestSnp;
+      }
+    }
+  }
+
+  const topSamples = scored
+    .filter((x) => x.depth === bestDepth)
+    .map((x) => x.sample)
+    .sort((a, b) => (a.year_mean ?? 9999) - (b.year_mean ?? 9999))
+    .slice(0, 4);
+
+  return { sharedSnp: bestSnp, samples: topSamples };
+}
+
+function hydrateLookup(
+  data: AtlasData,
+  actions: {
+    jumpGlobalClade: (cladeKey: string) => void;
+    jumpAncientClade: (bucketKey: string | null, sampleCode?: string) => void;
+    jumpHoldingKit: (kitId: string) => void;
+    jumpPalindromeDemo: (kitId: string) => void;
+  },
+) {
+  const input = document.getElementById('atlas-lookup-input') as HTMLInputElement | null;
+  const resultsEl = document.getElementById('atlas-lookup-results');
+  if (!input || !resultsEl) return;
+
+  const cladeMap = new Map<string, MajorClade>(data.major_clades.map((c) => [c.clade, c]));
+  const lookupCladeMap = new Map<string, LookupClade>(data.lookup.clades.map((c) => [c.clade, c]));
+
+  type MatchItem = { type: 'kit'; item: LookupKit; label: string } | { type: 'clade'; item: LookupClade; label: string };
+
+  let currentMatches: MatchItem[] = [];
+  let activeIdx = 0;
+
+  function findDeepestFeatured(ancestors: string[]): MajorClade {
+    const chain = toRootFirst(ancestors);
+    for (let i = chain.length - 1; i >= 0; i--) {
+      const f = cladeMap.get(chain[i]);
+      if (f && f.global_bigy_testers >= 5) return f;
+    }
+    for (let i = chain.length - 1; i >= 0; i--) {
+      const f = cladeMap.get(chain[i]);
+      if (f) return f;
+    }
+    return cladeMap.get('R-S1194')!;
+  }
+
+  function renderSelected() {
+    if (currentMatches.length === 0) {
+      resultsEl!.innerHTML = '<p class="muted" style="margin:0;">No matching kit, surname, or R-S1194 SNP found. Try a kit number, surname, or clade like <code>R-FGC71677</code>, <code>R-BY755</code>, or <code>S11899</code>.</p>';
+      return;
+    }
+
+    const picksHtml =
+      currentMatches.length > 1
+        ? `<div class="lookup-picks">${currentMatches
+            .map(
+              (m, i) =>
+                `<button type="button" class="lookup-pick-btn ${i === activeIdx ? 'active' : ''}" data-pick="${i}">${m.label}</button>`,
+            )
+            .join('')}</div>`
+        : '';
+
+    const sel = currentMatches[activeIdx];
+    let cardHtml = '';
+
+    if (sel.type === 'kit') {
+      const k = sel.item;
+      const cladeInfo = lookupCladeMap.get(k.haplogroup);
+      const orderedPath = toRootFirst(cladeInfo?.ancestors?.length ? cladeInfo.ancestors : k.ancestors);
+      const featured = findDeepestFeatured(orderedPath);
+      const nearest = findNearestAncient(orderedPath, data);
+      const ancList = nearest.samples
+        .map((s) => `<strong>${s.name}</strong> (${fmtYear(s.year_mean)}, ${s.country || 'coords pending'})`)
+        .join(' · ');
+
+      const statusBadge = k.is_holding
+        ? '<span class="badge-warn">Holding Bucket (STR-only)</span>'
+        : k.pal_count >= 3
+          ? '<span class="badge-accent">AZFc 3-Locus Palindrome Kit</span>'
+          : `<span class="badge-neutral">${k.test_level || 'Confirmed SNP'}</span>`;
+
+      cardHtml = `
+        <div class="lookup-card">
+          <div class="card-head-row" style="margin:0;">
+            <div>
+              <strong>Kit <code>${k.kit}</code> — ${k.surname || 'Unknown'}</strong>
+              <span class="muted">(${k.country || 'Origin unlisted'})</span>
+              &rarr; <code>${k.haplogroup}</code>
+            </div>
+            ${statusBadge}
+          </div>
+          <div class="lookup-path"><strong>Subgroup / Path:</strong> ${cladeInfo ? orderedPath.join(' › ') : k.subgroup}</div>
+          <div class="lookup-metrics">
+            <span><strong>Nearest Major Branch:</strong> <code>${featured.clade}</code> (${featured.global_bigy_testers.toLocaleString()} global Big Y = ${((featured.global_bigy_testers / data.meta.global_bigy_testers) * 100).toFixed(1)}% of R-S1194 · ${featured.project_coverage_pct.toFixed(1)}% in project)</span>
+            ${k.top_modal ? `<span><strong>Closest Big Y STR Modal:</strong> <code>${k.top_modal.label}</code> (Adj. GD ${k.top_modal.gd_adj}/${k.top_modal.compared})</span>` : ''}
+          </div>
+          <div class="small-note" style="margin:0;">
+            <strong>Closest Ancient DNA Cousins</strong> (sharing <code>${nearest.sharedSnp}</code>): ${ancList || '—'}
+          </div>
+          <div class="lookup-actions">
+            <button type="button" class="btn-secondary" data-act="global" data-val="${featured.clade}">Inspect ${featured.clade} Countries &rarr;</button>
+            <button type="button" class="btn-secondary" data-act="ancient" data-val="${k.major_clade}" data-sample="${nearest.samples[0]?.code || ''}">View Ancient Cousins &rarr;</button>
+            ${k.is_holding ? `<button type="button" class="btn-primary" data-act="holding" data-val="${k.kit}">Open in STR Triage Lab &rarr;</button>` : ''}
+            ${k.pal_count >= 3 ? `<button type="button" class="btn-primary" data-act="pal" data-val="${k.kit}">Inspect AZFc Palindrome Impact &rarr;</button>` : ''}
+          </div>
+        </div>
+      `;
+    } else {
+      const c = sel.item;
+      const orderedPath = toRootFirst(c.ancestors);
+      const featured = findDeepestFeatured(orderedPath);
+      const nearest = findNearestAncient(orderedPath, data);
+      const ancList = nearest.samples
+        .map((s) => `<strong>${s.name}</strong> (${fmtYear(s.year_mean)}, ${s.country || 'coords pending'})`)
+        .join(' · ');
+
+      cardHtml = `
+        <div class="lookup-card">
+          <div class="card-head-row" style="margin:0;">
+            <div>
+              <strong>SNP Clade <code>${c.clade}</code></strong>
+              <span class="muted">TMRCA ${fmtYear(c.tmrca_mean)}</span>
+            </div>
+            <span class="badge-neutral">${c.testers.toLocaleString()} global Big Y testers (${((c.testers / data.meta.global_bigy_testers) * 100).toFixed(1)}% of R-S1194)</span>
+          </div>
+          <div class="lookup-path"><strong>Full Path:</strong> ${orderedPath.join(' › ')}</div>
+          <div class="lookup-metrics">
+            <span><strong>Coverage Benchmark (${featured.clade}):</strong> ${featured.project_bigy_kits}/${featured.global_bigy_testers} in project (${featured.project_coverage_pct.toFixed(1)}%, ${featured.missing_bigy_estimate.toLocaleString()} unrecruited)</span>
+          </div>
+          <div class="small-note" style="margin:0;">
+            <strong>Closest Ancient DNA Cousins</strong> (sharing <code>${nearest.sharedSnp}</code>): ${ancList || '—'}
+          </div>
+          <div class="lookup-actions">
+            <button type="button" class="btn-primary" data-act="global" data-val="${featured.clade}">Inspect ${featured.clade} Countries &amp; Gap &rarr;</button>
+            <button type="button" class="btn-secondary" data-act="ancient" data-val="${c.major_clade}" data-sample="${nearest.samples[0]?.code || ''}">View Ancient Cousins on Map &rarr;</button>
+            <a class="btn-ghost" href="https://discover.familytreedna.com/y-dna/${c.clade}/story" target="_blank" rel="noopener">FTDNA Discover &nearr;</a>
+          </div>
+        </div>
+      `;
+    }
+
+    resultsEl!.innerHTML = picksHtml + cardHtml;
+
+    resultsEl!.querySelectorAll<HTMLButtonElement>('.lookup-pick-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeIdx = Number(btn.dataset.pick);
+        renderSelected();
+      });
+    });
+
+    resultsEl!.querySelectorAll<HTMLButtonElement>('[data-act]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const act = btn.dataset.act;
+        const val = btn.dataset.val || '';
+        if (act === 'global') actions.jumpGlobalClade(val);
+        else if (act === 'ancient') actions.jumpAncientClade(val, btn.dataset.sample || undefined);
+        else if (act === 'holding') actions.jumpHoldingKit(val);
+        else if (act === 'pal') actions.jumpPalindromeDemo(val);
+      });
+    });
+  }
+
+  function runSearch(rawQ: string) {
+    const q = rawQ.trim();
+    if (!q) {
+      resultsEl!.hidden = true;
+      currentMatches = [];
+      return;
+    }
+    const ql = q.toLowerCase();
+    const normClade = ql.startsWith('r-') ? ql : `r-${ql}`;
+
+    const matches: MatchItem[] = [];
+
+    // 1. Exact kit match first
+    for (const k of data.lookup.kits) {
+      if (k.kit.toLowerCase() === ql) {
+        matches.push({ type: 'kit', item: k, label: `Kit ${k.kit} (${k.surname || '—'}, ${k.haplogroup})` });
+      }
+    }
+    // 2. Exact clade match
+    for (const c of data.lookup.clades) {
+      if (c.clade.toLowerCase() === ql || c.clade.toLowerCase() === normClade) {
+        matches.push({ type: 'clade', item: c, label: `Clade ${c.clade} (${c.testers})` });
+      }
+    }
+    // 3. Partial clade matches
+    for (const c of data.lookup.clades) {
+      if (matches.length >= 6) break;
+      if ((c.clade.toLowerCase().includes(ql) || c.clade.toLowerCase().includes(normClade)) && !matches.some((m) => m.type === 'clade' && m.item.clade === c.clade)) {
+        matches.push({ type: 'clade', item: c, label: `Clade ${c.clade} (${c.testers})` });
+      }
+    }
+    // 4. Partial kit / surname / haplogroup matches
+    for (const k of data.lookup.kits) {
+      if (matches.length >= 6) break;
+      if (
+        (k.kit.toLowerCase().includes(ql) ||
+          k.surname.toLowerCase().includes(ql) ||
+          k.haplogroup.toLowerCase().includes(ql)) &&
+        !matches.some((m) => m.type === 'kit' && m.item.kit === k.kit)
+      ) {
+        matches.push({ type: 'kit', item: k, label: `Kit ${k.kit} (${k.surname || '—'}, ${k.haplogroup})` });
+      }
+    }
+
+    currentMatches = matches;
+    activeIdx = 0;
+    resultsEl!.hidden = false;
+    renderSelected();
+  }
+
+  input.addEventListener('input', () => runSearch(input.value));
+  document.querySelectorAll<HTMLButtonElement>('.example-chip[data-try]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      input.value = btn.dataset.try || '';
+      runSearch(input.value);
+    });
+  });
+}
+
 function hydrateOverview(
   data: AtlasData,
   onJumpBranch: (cladeKey: string) => void,
@@ -97,7 +348,6 @@ function hydrateOverview(
   const total = data.meta.global_bigy_testers;
   const cladeMap = new Map<string, MajorClade>(data.major_clades.map((c) => [c.clade, c]));
 
-  // 1. Primary 100% root split bar (R-CTS4528 vs R-A8039)
   const cts = cladeMap.get('R-CTS4528');
   const a80 = cladeMap.get('R-A8039');
   const rootBar = document.getElementById('overview-root-bar');
@@ -120,7 +370,6 @@ function hydrateOverview(
     });
   }
 
-  // 2. Major branch mini-cards
   const grid = document.getElementById('overview-branches');
   const spotlightKeys = [
     'R-S14328',
@@ -164,7 +413,6 @@ function hydrateOverview(
     });
   }
 
-  // 3. Quick 4-tab guide buttons
   document.querySelectorAll<HTMLElement>('.guide-card[data-jump-tab]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const idx = Number(btn.dataset.jumpTab);
@@ -237,9 +485,9 @@ async function boot() {
   hydrateKpiTips(showTip, showTipAtEl, hideTip);
 
   initLttModule(data, showTip, hideTip);
-  initAncientMapModule(data, showTip, hideTip);
+  const ancientApi = initAncientMapModule(data, showTip, hideTip);
   const globalApi = initGlobalGapModule(data, showTip, hideTip);
-  initStrTriageModule(data);
+  const strApi = initStrTriageModule(data);
 
   const tabCtrl = initTabs((panelId) => {
     hideTip();
@@ -250,17 +498,41 @@ async function boot() {
     }
   });
 
-  hydrateOverview(
-    data,
-    (cladeKey) => {
-      tabCtrl.activate(2, false, true);
+  const jumpGlobalClade = (cladeKey: string) => {
+    tabCtrl.activate(2, false, true);
+    requestAnimationFrame(() => {
+      globalApi.selectClade(cladeKey);
+      document.getElementById('geo-bar-chart')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  };
+
+  hydrateOverview(data, jumpGlobalClade, (tabIdx) => tabCtrl.activate(tabIdx, false, true));
+
+  hydrateLookup(data, {
+    jumpGlobalClade,
+    jumpAncientClade: (bucketKey, sampleCode) => {
+      tabCtrl.activate(1, false, true);
       requestAnimationFrame(() => {
-        globalApi.selectClade(cladeKey);
-        document.getElementById('geo-bar-chart')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        ancientApi.filterByClade(bucketKey);
+        if (sampleCode) ancientApi.selectSampleByCode(sampleCode);
+        document.getElementById('anc-map')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
     },
-    (tabIdx) => tabCtrl.activate(tabIdx, false, true),
-  );
+    jumpHoldingKit: (kitId) => {
+      tabCtrl.activate(3, false, true);
+      requestAnimationFrame(() => {
+        strApi.inspectHoldingKit(kitId);
+        document.getElementById('str-kit-inspector')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    },
+    jumpPalindromeDemo: (kitId) => {
+      tabCtrl.activate(3, false, true);
+      requestAnimationFrame(() => {
+        strApi.openPalindromeDemo(kitId);
+        document.getElementById('str-paste-output')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    },
+  });
 }
 
 boot().catch((err) => {

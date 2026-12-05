@@ -86,6 +86,26 @@
             <span class="overview-toggle-hint">Click to collapse / expand</span>
           </summary>
           <div class="overview-body">
+            <div class="lookup-block">
+              <div class="lookup-row">
+                <label for="atlas-lookup-input" class="lookup-label">Find My Kit, Surname, or SNP:</label>
+                <input
+                  type="search"
+                  id="atlas-lookup-input"
+                  class="text-input lookup-input"
+                  placeholder="Try kit # (e.g. IN155661), surname (e.g. Wheeler), or SNP (e.g. S11899, FGC71677, BY755)..."
+                />
+                <div class="lookup-examples" aria-label="Example searches">
+                  <span class="muted" style="font-size:0.75rem;">Try:</span>
+                  <button type="button" class="example-chip" data-try="IN155661">IN155661</button>
+                  <button type="button" class="example-chip" data-try="R-FGC71677">R-FGC71677</button>
+                  <button type="button" class="example-chip" data-try="R-BY755">R-BY755</button>
+                  <button type="button" class="example-chip" data-try="R-A8472">R-A8472</button>
+                </div>
+              </div>
+              <div id="atlas-lookup-results" class="lookup-results" hidden></div>
+            </div>
+
             <div class="root-split-block">
               <div class="root-split-head">
                 <span class="mini-kicker">Primary Split of All 2,610 Global Testers (100%)</span>
@@ -360,6 +380,19 @@
           </div>
 
           <div class="card">
+            <div class="card-head-row">
+              <h3>Branch &times; Country Enrichment Heatmap (Continental vs. Insular Signatures)</h3>
+              <span class="badge-neutral">1.0&times; = R-S1194 baseline &bull; &gt;1.5&times; = regional hotspot</span>
+            </div>
+            <p class="small-note">
+              Compares all 10 major branches side-by-side across key countries. Values show how enriched each branch is in a country
+              relative to R-S1194 overall (e.g. <strong>2.0&times;</strong> means twice the expected share after adjusting for FTDNA testing volume).
+              Click any cell or branch row to load that clade in the bar chart above.
+            </p>
+            <div id="geo-heatmap" class="chart-stage-md"></div>
+          </div>
+
+          <div class="card">
             <h3>Cross-Clade Global Coverage &amp; Top Normalized Countries Matrix</h3>
             <div class="table-scroll">
               <table class="data-table" id="global-matrix-table">
@@ -422,18 +455,40 @@
             </div>
 
             <div class="card">
-              <h3>Custom Kit / Palindrome Diagnostic Calculator</h3>
-              <p class="small-note">
-                Pick any live holding-bucket kit below or inspect how palindrome-adjusted distance compares to raw FTDNA
-                distance against the 7 placed Big Y clade modals in the R-S1194 project.
-              </p>
-              <div class="triage-controls">
-                <label for="str-subgroup-filter">Filter holding bucket:</label>
-                <select id="str-subgroup-filter" class="select-input"></select>
-                <input type="search" id="str-kit-search" class="text-input" placeholder="Search kit # or surname (e.g. Iocco, Ponton, Wheeler)..." />
+              <div class="card-head-row">
+                <h3>Custom Kit / Palindrome Diagnostic Calculator</h3>
+                <div class="seg-control" role="group" aria-label="Calculator mode">
+                  <button type="button" id="str-mode-holding" class="seg-btn active">Inspect Holding Kit</button>
+                  <button type="button" id="str-mode-paste" class="seg-btn">Paste Your Own Y-37</button>
+                </div>
               </div>
-              <div id="str-kit-inspector" class="inspector-box">
-                <p class="muted">Click any holding-bucket kit in the table below to view its full marker comparison against all 7 placed Big Y clade modals.</p>
+              <div id="str-pane-holding">
+                <p class="small-note">
+                  Pick any live holding-bucket kit below or inspect how palindrome-adjusted distance compares to raw FTDNA
+                  distance against the 7 placed Big Y clade modals in the R-S1194 project.
+                </p>
+                <div class="triage-controls">
+                  <label for="str-subgroup-filter">Filter holding bucket:</label>
+                  <select id="str-subgroup-filter" class="select-input"></select>
+                  <input type="search" id="str-kit-search" class="text-input" placeholder="Search kit # or surname (e.g. Iocco, Ponton, Wheeler)..." />
+                </div>
+                <div id="str-kit-inspector" class="inspector-box">
+                  <p class="muted">Click any holding-bucket kit in the table below to view its full marker comparison against all 7 placed Big Y clade modals.</p>
+                </div>
+              </div>
+              <div id="str-pane-paste" hidden>
+                <p class="small-note">
+                  Paste your Y-37 marker values in standard FTDNA order (tab-, comma-, or space-separated, keeping hyphenated multi-copy markers like <code>9-10-10</code> or <code>14-15-17-17-17-17</code>), or <code>MARKER=VALUE</code> pairs. Runs 100% locally in your browser — nothing is uploaded.
+                </p>
+                <textarea id="str-paste-input" class="paste-input" rows="3" placeholder="e.g. 13 24 14 10 11-14 12 12 12 13 13 29 18 9-10-10 11 11 25 15 19 29 14-15-17-17-17-17 11 11 19-23 16 15 18 18 36-38-38 12 12"></textarea>
+                <div class="triage-controls" style="margin-top:0.5rem;">
+                  <button type="button" id="str-paste-run" class="btn-primary">Analyze Y-37 Markers</button>
+                  <button type="button" id="str-paste-demo" class="btn-secondary">Try Palindrome Example (IN155661)</button>
+                  <button type="button" id="str-paste-clear" class="btn-ghost">Clear</button>
+                </div>
+                <div id="str-paste-output" class="inspector-box">
+                  <p class="muted">Paste Y-37 values above or click <strong>Try Palindrome Example</strong> to see raw vs. palindrome-adjusted distance across all 7 placed Big Y clade modals.</p>
+                </div>
               </div>
             </div>
           </div>
