@@ -1008,3 +1008,19 @@ code {
 }
 .site-footer p { margin: 0; }
 .site-footer a { color: var(--accent); }
+.footer-right {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.hits-badge {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+.hits-badge img {
+  display: block;
+  height: 20px;
+  border-radius: 3px;
+}
