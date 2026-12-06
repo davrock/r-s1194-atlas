@@ -10132,6 +10132,14 @@
           "share_of_known_pct": 4.2,
           "ftdna_denominator": 2346,
           "prevalence_pct": 1.5772,
+          "prevalence_ci95_low": 1.1464,
+          "prevalence_ci95_high": 2.1662,
+          "pop_millions": 17.9,
+          "tests_per_million": 131.1,
+          "est_living_men": 141155,
+          "est_living_men_low": 102603,
+          "est_living_men_high": 193875,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.0
         },
         {
@@ -10140,6 +10148,14 @@
           "share_of_known_pct": 1.2,
           "ftdna_denominator": 851,
           "prevalence_pct": 1.2926,
+          "prevalence_ci95_low": 0.7233,
+          "prevalence_ci95_high": 2.2997,
+          "pop_millions": 11.7,
+          "tests_per_million": 72.7,
+          "est_living_men": 75617,
+          "est_living_men_low": 42313,
+          "est_living_men_high": 134532,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.0
         },
         {
@@ -10148,6 +10164,14 @@
           "share_of_known_pct": 2.0,
           "ftdna_denominator": 1661,
           "prevalence_pct": 1.0837,
+          "prevalence_ci95_low": 0.6866,
+          "prevalence_ci95_high": 1.7065,
+          "pop_millions": 5.9,
+          "tests_per_million": 281.5,
+          "est_living_men": 31969,
+          "est_living_men_low": 20255,
+          "est_living_men_high": 50342,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.0
         },
         {
@@ -10156,6 +10180,14 @@
           "share_of_known_pct": 2.7,
           "ftdna_denominator": 2994,
           "prevalence_pct": 0.8016,
+          "prevalence_ci95_low": 0.5393,
+          "prevalence_ci95_high": 1.19,
+          "pop_millions": 8.9,
+          "tests_per_million": 336.4,
+          "est_living_men": 35671,
+          "est_living_men_low": 23999,
+          "est_living_men_high": 52955,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.0
         },
         {
@@ -10164,6 +10196,14 @@
           "share_of_known_pct": 13.2,
           "ftdna_denominator": 17685,
           "prevalence_pct": 0.6559,
+          "prevalence_ci95_low": 0.5472,
+          "prevalence_ci95_high": 0.7861,
+          "pop_millions": 84.0,
+          "tests_per_million": 210.5,
+          "est_living_men": 275488,
+          "est_living_men_low": 229824,
+          "est_living_men_high": 330162,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.0
         },
         {
@@ -10172,6 +10212,14 @@
           "share_of_known_pct": 20.7,
           "ftdna_denominator": 33301,
           "prevalence_pct": 0.5465,
+          "prevalence_ci95_low": 0.4728,
+          "prevalence_ci95_high": 0.6316,
+          "pop_millions": 335.0,
+          "tests_per_million": 99.4,
+          "est_living_men": 915438,
+          "est_living_men_low": 791940,
+          "est_living_men_high": 1057930,
+          "is_diaspora": true,
           "enrichment_vs_s1194": 1.0
         },
         {
@@ -10180,6 +10228,14 @@
           "share_of_known_pct": 33.5,
           "ftdna_denominator": 57810,
           "prevalence_pct": 0.5103,
+          "prevalence_ci95_low": 0.4554,
+          "prevalence_ci95_high": 0.5718,
+          "pop_millions": 68.0,
+          "tests_per_million": 850.1,
+          "est_living_men": 173499,
+          "est_living_men_low": 154836,
+          "est_living_men_high": 194412,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.0
         },
         {
@@ -10188,6 +10244,14 @@
           "share_of_known_pct": 3.6,
           "ftdna_denominator": 6613,
           "prevalence_pct": 0.4839,
+          "prevalence_ci95_low": 0.343,
+          "prevalence_ci95_high": 0.6823,
+          "pop_millions": 68.0,
+          "tests_per_million": 97.2,
+          "est_living_men": 164524,
+          "est_living_men_low": 116620,
+          "est_living_men_high": 231982,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.0
         },
         {
@@ -10196,6 +10260,14 @@
           "share_of_known_pct": 0.5,
           "ftdna_denominator": 1104,
           "prevalence_pct": 0.3623,
+          "prevalence_ci95_low": 0.141,
+          "prevalence_ci95_high": 0.9279,
+          "pop_millions": 9.1,
+          "tests_per_million": 121.3,
+          "est_living_men": 16486,
+          "est_living_men_low": 6415,
+          "est_living_men_high": 42219,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.0
         },
         {
@@ -10204,6 +10276,14 @@
           "share_of_known_pct": 1.8,
           "ftdna_denominator": 4645,
           "prevalence_pct": 0.3445,
+          "prevalence_ci95_low": 0.2121,
+          "prevalence_ci95_high": 0.5588,
+          "pop_millions": 5.5,
+          "tests_per_million": 844.5,
+          "est_living_men": 9473,
+          "est_living_men_low": 5833,
+          "est_living_men_high": 15367,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.0
         },
         {
@@ -10212,6 +10292,14 @@
           "share_of_known_pct": 3.5,
           "ftdna_denominator": 12255,
           "prevalence_pct": 0.253,
+          "prevalence_ci95_low": 0.1783,
+          "prevalence_ci95_high": 0.3588,
+          "pop_millions": 10.5,
+          "tests_per_million": 1167.1,
+          "est_living_men": 13280,
+          "est_living_men_low": 9361,
+          "est_living_men_high": 18837,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.0
         },
         {
@@ -10220,6 +10308,14 @@
           "share_of_known_pct": 5.9,
           "ftdna_denominator": 22459,
           "prevalence_pct": 0.2315,
+          "prevalence_ci95_low": 0.1766,
+          "prevalence_ci95_high": 0.3035,
+          "pop_millions": 5.3,
+          "tests_per_million": 4237.5,
+          "est_living_men": 6136,
+          "est_living_men_low": 4680,
+          "est_living_men_high": 8043,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.0
         },
         {
@@ -10228,6 +10324,14 @@
           "share_of_known_pct": 1.0,
           "ftdna_denominator": 7447,
           "prevalence_pct": 0.1209,
+          "prevalence_ci95_low": 0.0636,
+          "prevalence_ci95_high": 0.2295,
+          "pop_millions": 37.0,
+          "tests_per_million": 201.3,
+          "est_living_men": 22358,
+          "est_living_men_low": 11766,
+          "est_living_men_high": 42458,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.0
         },
         {
@@ -10236,6 +10340,14 @@
           "share_of_known_pct": 1.0,
           "ftdna_denominator": 7714,
           "prevalence_pct": 0.1167,
+          "prevalence_ci95_low": 0.0614,
+          "prevalence_ci95_high": 0.2216,
+          "pop_millions": 59.0,
+          "tests_per_million": 130.7,
+          "est_living_men": 34418,
+          "est_living_men_low": 18113,
+          "est_living_men_high": 65372,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.0
         },
         {
@@ -10244,6 +10356,14 @@
           "share_of_known_pct": 19.0,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         },
         {
@@ -10252,6 +10372,14 @@
           "share_of_known_pct": 5.8,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         }
       ]
@@ -10279,6 +10407,14 @@
           "share_of_known_pct": 4.3,
           "ftdna_denominator": 2346,
           "prevalence_pct": 1.4493,
+          "prevalence_ci95_low": 1.039,
+          "prevalence_ci95_high": 2.0183,
+          "pop_millions": 17.9,
+          "tests_per_million": 131.1,
+          "est_living_men": 129710,
+          "est_living_men_low": 92990,
+          "est_living_men_high": 180638,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.97
         },
         {
@@ -10287,6 +10423,14 @@
           "share_of_known_pct": 2.3,
           "ftdna_denominator": 1661,
           "prevalence_pct": 1.0837,
+          "prevalence_ci95_low": 0.6866,
+          "prevalence_ci95_high": 1.7065,
+          "pop_millions": 5.9,
+          "tests_per_million": 281.5,
+          "est_living_men": 31969,
+          "est_living_men_low": 20255,
+          "est_living_men_high": 50342,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.05
         },
         {
@@ -10295,6 +10439,14 @@
           "share_of_known_pct": 1.0,
           "ftdna_denominator": 851,
           "prevalence_pct": 0.9401,
+          "prevalence_ci95_low": 0.4771,
+          "prevalence_ci95_high": 1.844,
+          "pop_millions": 11.7,
+          "tests_per_million": 72.7,
+          "est_living_men": 54994,
+          "est_living_men_low": 27910,
+          "est_living_men_high": 107874,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.76
         },
         {
@@ -10303,6 +10455,14 @@
           "share_of_known_pct": 2.9,
           "ftdna_denominator": 2994,
           "prevalence_pct": 0.7682,
+          "prevalence_ci95_low": 0.5124,
+          "prevalence_ci95_high": 1.1501,
+          "pop_millions": 8.9,
+          "tests_per_million": 336.4,
+          "est_living_men": 34185,
+          "est_living_men_low": 22802,
+          "est_living_men_high": 51179,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.01
         },
         {
@@ -10311,6 +10471,14 @@
           "share_of_known_pct": 14.6,
           "ftdna_denominator": 17685,
           "prevalence_pct": 0.6503,
+          "prevalence_ci95_low": 0.5421,
+          "prevalence_ci95_high": 0.7799,
+          "pop_millions": 84.0,
+          "tests_per_million": 210.5,
+          "est_living_men": 273113,
+          "est_living_men_low": 227682,
+          "est_living_men_high": 327558,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.04
         },
         {
@@ -10319,6 +10487,14 @@
           "share_of_known_pct": 20.0,
           "ftdna_denominator": 33301,
           "prevalence_pct": 0.4745,
+          "prevalence_ci95_low": 0.4062,
+          "prevalence_ci95_high": 0.5542,
+          "pop_millions": 335.0,
+          "tests_per_million": 99.4,
+          "est_living_men": 794721,
+          "est_living_men_low": 680385,
+          "est_living_men_high": 928285,
+          "is_diaspora": true,
           "enrichment_vs_s1194": 0.91
         },
         {
@@ -10327,6 +10503,14 @@
           "share_of_known_pct": 33.2,
           "ftdna_denominator": 57810,
           "prevalence_pct": 0.4532,
+          "prevalence_ci95_low": 0.4017,
+          "prevalence_ci95_high": 0.5114,
+          "pop_millions": 68.0,
+          "tests_per_million": 850.1,
+          "est_living_men": 154091,
+          "est_living_men_low": 136578,
+          "est_living_men_high": 173876,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.93
         },
         {
@@ -10335,6 +10519,14 @@
           "share_of_known_pct": 0.5,
           "ftdna_denominator": 1104,
           "prevalence_pct": 0.3623,
+          "prevalence_ci95_low": 0.141,
+          "prevalence_ci95_high": 0.9279,
+          "pop_millions": 9.1,
+          "tests_per_million": 121.3,
+          "est_living_men": 16486,
+          "est_living_men_low": 6415,
+          "est_living_men_high": 42219,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.05
         },
         {
@@ -10343,6 +10535,14 @@
           "share_of_known_pct": 2.9,
           "ftdna_denominator": 6613,
           "prevalence_pct": 0.3478,
+          "prevalence_ci95_low": 0.2319,
+          "prevalence_ci95_high": 0.5214,
+          "pop_millions": 68.0,
+          "tests_per_million": 97.2,
+          "est_living_men": 118252,
+          "est_living_men_low": 78846,
+          "est_living_men_high": 177276,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.75
         },
         {
@@ -10351,6 +10551,14 @@
           "share_of_known_pct": 1.9,
           "ftdna_denominator": 4645,
           "prevalence_pct": 0.3229,
+          "prevalence_ci95_low": 0.1958,
+          "prevalence_ci95_high": 0.5322,
+          "pop_millions": 5.5,
+          "tests_per_million": 844.5,
+          "est_living_men": 8881,
+          "est_living_men_low": 5384,
+          "est_living_men_high": 14636,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.99
         },
         {
@@ -10359,6 +10567,14 @@
           "share_of_known_pct": 3.9,
           "ftdna_denominator": 12255,
           "prevalence_pct": 0.253,
+          "prevalence_ci95_low": 0.1783,
+          "prevalence_ci95_high": 0.3588,
+          "pop_millions": 10.5,
+          "tests_per_million": 1167.1,
+          "est_living_men": 13280,
+          "est_living_men_low": 9361,
+          "est_living_men_high": 18837,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.05
         },
         {
@@ -10367,6 +10583,14 @@
           "share_of_known_pct": 4.9,
           "ftdna_denominator": 22459,
           "prevalence_pct": 0.1736,
+          "prevalence_ci95_low": 0.1271,
+          "prevalence_ci95_high": 0.2373,
+          "pop_millions": 5.3,
+          "tests_per_million": 4237.5,
+          "est_living_men": 4602,
+          "est_living_men_low": 3368,
+          "est_living_men_high": 6288,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.79
         },
         {
@@ -10375,6 +10599,14 @@
           "share_of_known_pct": 1.1,
           "ftdna_denominator": 7447,
           "prevalence_pct": 0.1209,
+          "prevalence_ci95_low": 0.0636,
+          "prevalence_ci95_high": 0.2295,
+          "pop_millions": 37.0,
+          "tests_per_million": 201.3,
+          "est_living_men": 22358,
+          "est_living_men_low": 11766,
+          "est_living_men_high": 42458,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.05
         },
         {
@@ -10383,6 +10615,14 @@
           "share_of_known_pct": 1.1,
           "ftdna_denominator": 7714,
           "prevalence_pct": 0.1167,
+          "prevalence_ci95_low": 0.0614,
+          "prevalence_ci95_high": 0.2216,
+          "pop_millions": 59.0,
+          "tests_per_million": 130.7,
+          "est_living_men": 34418,
+          "est_living_men_low": 18113,
+          "est_living_men_high": 65372,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.05
         },
         {
@@ -10391,6 +10631,14 @@
           "share_of_known_pct": 19.2,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         },
         {
@@ -10399,6 +10647,14 @@
           "share_of_known_pct": 5.4,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         }
       ]
@@ -10426,6 +10682,14 @@
           "share_of_known_pct": 3.3,
           "ftdna_denominator": 851,
           "prevalence_pct": 0.3525,
+          "prevalence_ci95_low": 0.12,
+          "prevalence_ci95_high": 1.0313,
+          "pop_millions": 11.7,
+          "tests_per_million": 72.7,
+          "est_living_men": 20623,
+          "est_living_men_low": 7020,
+          "est_living_men_high": 60331,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 5.69
         },
         {
@@ -10434,6 +10698,14 @@
           "share_of_known_pct": 9.9,
           "ftdna_denominator": 6613,
           "prevalence_pct": 0.1361,
+          "prevalence_ci95_low": 0.0716,
+          "prevalence_ci95_high": 0.2585,
+          "pop_millions": 68.0,
+          "tests_per_million": 97.2,
+          "est_living_men": 46272,
+          "est_living_men_low": 24344,
+          "est_living_men_high": 87890,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 5.87
         },
         {
@@ -10442,6 +10714,14 @@
           "share_of_known_pct": 3.3,
           "ftdna_denominator": 2346,
           "prevalence_pct": 0.1279,
+          "prevalence_ci95_low": 0.0435,
+          "prevalence_ci95_high": 0.3753,
+          "pop_millions": 17.9,
+          "tests_per_million": 131.1,
+          "est_living_men": 11445,
+          "est_living_men_low": 3893,
+          "est_living_men_high": 33589,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.69
         },
         {
@@ -10450,6 +10730,14 @@
           "share_of_known_pct": 26.4,
           "ftdna_denominator": 33301,
           "prevalence_pct": 0.0721,
+          "prevalence_ci95_low": 0.0484,
+          "prevalence_ci95_high": 0.1072,
+          "pop_millions": 335.0,
+          "tests_per_million": 99.4,
+          "est_living_men": 120717,
+          "est_living_men_low": 81070,
+          "est_living_men_high": 179560,
+          "is_diaspora": true,
           "enrichment_vs_s1194": 2.75
         },
         {
@@ -10458,6 +10746,14 @@
           "share_of_known_pct": 14.3,
           "ftdna_denominator": 22459,
           "prevalence_pct": 0.0579,
+          "prevalence_ci95_low": 0.0338,
+          "prevalence_ci95_high": 0.099,
+          "pop_millions": 5.3,
+          "tests_per_million": 4237.5,
+          "est_living_men": 1534,
+          "est_living_men_low": 896,
+          "est_living_men_high": 2624,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 5.21
         },
         {
@@ -10466,6 +10762,14 @@
           "share_of_known_pct": 36.3,
           "ftdna_denominator": 57810,
           "prevalence_pct": 0.0571,
+          "prevalence_ci95_low": 0.0407,
+          "prevalence_ci95_high": 0.0802,
+          "pop_millions": 68.0,
+          "tests_per_million": 850.1,
+          "est_living_men": 19408,
+          "est_living_men_low": 13838,
+          "est_living_men_high": 27268,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 2.34
         },
         {
@@ -10474,6 +10778,14 @@
           "share_of_known_pct": 1.1,
           "ftdna_denominator": 2994,
           "prevalence_pct": 0.0334,
+          "prevalence_ci95_low": 0.0059,
+          "prevalence_ci95_high": 0.189,
+          "pop_millions": 8.9,
+          "tests_per_million": 336.4,
+          "est_living_men": 1486,
+          "est_living_men_low": 263,
+          "est_living_men_high": 8410,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.87
         },
         {
@@ -10482,6 +10794,14 @@
           "share_of_known_pct": 1.1,
           "ftdna_denominator": 4645,
           "prevalence_pct": 0.0215,
+          "prevalence_ci95_low": 0.0038,
+          "prevalence_ci95_high": 0.1219,
+          "pop_millions": 5.5,
+          "tests_per_million": 844.5,
+          "est_living_men": 592,
+          "est_living_men_low": 104,
+          "est_living_men_high": 3352,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.3
         },
         {
@@ -10490,6 +10810,14 @@
           "share_of_known_pct": 1.1,
           "ftdna_denominator": 17685,
           "prevalence_pct": 0.0057,
+          "prevalence_ci95_low": 0.001,
+          "prevalence_ci95_high": 0.032,
+          "pop_millions": 84.0,
+          "tests_per_million": 210.5,
+          "est_living_men": 2375,
+          "est_living_men_low": 420,
+          "est_living_men_high": 13440,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.18
         },
         {
@@ -10498,6 +10826,14 @@
           "share_of_known_pct": 16.5,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         },
         {
@@ -10506,6 +10842,14 @@
           "share_of_known_pct": 8.8,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         }
       ]
@@ -10533,6 +10877,14 @@
           "share_of_known_pct": 2.8,
           "ftdna_denominator": 1661,
           "prevalence_pct": 0.9633,
+          "prevalence_ci95_low": 0.5938,
+          "prevalence_ci95_high": 1.559,
+          "pop_millions": 5.9,
+          "tests_per_million": 281.5,
+          "est_living_men": 28417,
+          "est_living_men_low": 17517,
+          "est_living_men_high": 45990,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.3
         },
         {
@@ -10541,6 +10893,14 @@
           "share_of_known_pct": 3.9,
           "ftdna_denominator": 2346,
           "prevalence_pct": 0.9378,
+          "prevalence_ci95_low": 0.6201,
+          "prevalence_ci95_high": 1.4158,
+          "pop_millions": 17.9,
+          "tests_per_million": 131.1,
+          "est_living_men": 83930,
+          "est_living_men_low": 55499,
+          "est_living_men_high": 126714,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.87
         },
         {
@@ -10549,6 +10909,14 @@
           "share_of_known_pct": 3.9,
           "ftdna_denominator": 2994,
           "prevalence_pct": 0.7348,
+          "prevalence_ci95_low": 0.4858,
+          "prevalence_ci95_high": 1.1101,
+          "pop_millions": 8.9,
+          "tests_per_million": 336.4,
+          "est_living_men": 32699,
+          "est_living_men_low": 21618,
+          "est_living_men_high": 49399,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.34
         },
         {
@@ -10557,6 +10925,14 @@
           "share_of_known_pct": 0.9,
           "ftdna_denominator": 851,
           "prevalence_pct": 0.5875,
+          "prevalence_ci95_low": 0.2512,
+          "prevalence_ci95_high": 1.368,
+          "pop_millions": 11.7,
+          "tests_per_million": 72.7,
+          "est_living_men": 34371,
+          "est_living_men_low": 14695,
+          "est_living_men_high": 80028,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.67
         },
         {
@@ -10565,6 +10941,14 @@
           "share_of_known_pct": 15.8,
           "ftdna_denominator": 17685,
           "prevalence_pct": 0.5089,
+          "prevalence_ci95_low": 0.4142,
+          "prevalence_ci95_high": 0.6251,
+          "pop_millions": 84.0,
+          "tests_per_million": 210.5,
+          "est_living_men": 213740,
+          "est_living_men_low": 173964,
+          "est_living_men_high": 262542,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.14
         },
         {
@@ -10573,6 +10957,14 @@
           "share_of_known_pct": 0.7,
           "ftdna_denominator": 1104,
           "prevalence_pct": 0.3623,
+          "prevalence_ci95_low": 0.141,
+          "prevalence_ci95_high": 0.9279,
+          "pop_millions": 9.1,
+          "tests_per_million": 121.3,
+          "est_living_men": 16486,
+          "est_living_men_low": 6415,
+          "est_living_men_high": 42219,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.47
         },
         {
@@ -10581,6 +10973,14 @@
           "share_of_known_pct": 20.5,
           "ftdna_denominator": 33301,
           "prevalence_pct": 0.3513,
+          "prevalence_ci95_low": 0.2933,
+          "prevalence_ci95_high": 0.4209,
+          "pop_millions": 335.0,
+          "tests_per_million": 99.4,
+          "est_living_men": 588496,
+          "est_living_men_low": 491278,
+          "est_living_men_high": 705008,
+          "is_diaspora": true,
           "enrichment_vs_s1194": 0.94
         },
         {
@@ -10589,6 +10989,14 @@
           "share_of_known_pct": 32.2,
           "ftdna_denominator": 57810,
           "prevalence_pct": 0.3183,
+          "prevalence_ci95_low": 0.2756,
+          "prevalence_ci95_high": 0.3676,
+          "pop_millions": 68.0,
+          "tests_per_million": 850.1,
+          "est_living_men": 108217,
+          "est_living_men_low": 93704,
+          "est_living_men_high": 124984,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.91
         },
         {
@@ -10597,6 +11005,14 @@
           "share_of_known_pct": 3.2,
           "ftdna_denominator": 6613,
           "prevalence_pct": 0.2722,
+          "prevalence_ci95_low": 0.1722,
+          "prevalence_ci95_high": 0.4299,
+          "pop_millions": 68.0,
+          "tests_per_million": 97.2,
+          "est_living_men": 92545,
+          "est_living_men_low": 58548,
+          "est_living_men_high": 146166,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.82
         },
         {
@@ -10605,6 +11021,14 @@
           "share_of_known_pct": 5.8,
           "ftdna_denominator": 22459,
           "prevalence_pct": 0.1469,
+          "prevalence_ci95_low": 0.1046,
+          "prevalence_ci95_high": 0.2063,
+          "pop_millions": 5.3,
+          "tests_per_million": 4237.5,
+          "est_living_men": 3894,
+          "est_living_men_low": 2772,
+          "est_living_men_high": 5467,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.93
         },
         {
@@ -10613,6 +11037,14 @@
           "share_of_known_pct": 3.2,
           "ftdna_denominator": 12255,
           "prevalence_pct": 0.1469,
+          "prevalence_ci95_low": 0.0929,
+          "prevalence_ci95_high": 0.2321,
+          "pop_millions": 10.5,
+          "tests_per_million": 1167.1,
+          "est_living_men": 7711,
+          "est_living_men_low": 4877,
+          "est_living_men_high": 12185,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.85
         },
         {
@@ -10621,6 +11053,14 @@
           "share_of_known_pct": 1.1,
           "ftdna_denominator": 4645,
           "prevalence_pct": 0.1292,
+          "prevalence_ci95_low": 0.0592,
+          "prevalence_ci95_high": 0.2815,
+          "pop_millions": 5.5,
+          "tests_per_million": 844.5,
+          "est_living_men": 3552,
+          "est_living_men_low": 1628,
+          "est_living_men_high": 7741,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.55
         },
         {
@@ -10629,6 +11069,14 @@
           "share_of_known_pct": 1.2,
           "ftdna_denominator": 7447,
           "prevalence_pct": 0.094,
+          "prevalence_ci95_low": 0.0455,
+          "prevalence_ci95_high": 0.1939,
+          "pop_millions": 37.0,
+          "tests_per_million": 201.3,
+          "est_living_men": 17390,
+          "est_living_men_low": 8418,
+          "est_living_men_high": 35872,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.14
         },
         {
@@ -10637,6 +11085,14 @@
           "share_of_known_pct": 0.9,
           "ftdna_denominator": 7714,
           "prevalence_pct": 0.0648,
+          "prevalence_ci95_low": 0.0277,
+          "prevalence_ci95_high": 0.1517,
+          "pop_millions": 59.0,
+          "tests_per_million": 130.7,
+          "est_living_men": 19121,
+          "est_living_men_low": 8172,
+          "est_living_men_high": 44752,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.81
         },
         {
@@ -10645,6 +11101,14 @@
           "share_of_known_pct": 16.3,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         },
         {
@@ -10653,6 +11117,14 @@
           "share_of_known_pct": 5.8,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         }
       ]
@@ -10680,6 +11152,14 @@
           "share_of_known_pct": 2.6,
           "ftdna_denominator": 851,
           "prevalence_pct": 0.235,
+          "prevalence_ci95_low": 0.0645,
+          "prevalence_ci95_high": 0.8528,
+          "pop_millions": 11.7,
+          "tests_per_million": 72.7,
+          "est_living_men": 13749,
+          "est_living_men_low": 3773,
+          "est_living_men_high": 49889,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 4.2
         },
         {
@@ -10688,6 +11168,14 @@
           "share_of_known_pct": 5.2,
           "ftdna_denominator": 2346,
           "prevalence_pct": 0.1705,
+          "prevalence_ci95_low": 0.0663,
+          "prevalence_ci95_high": 0.4376,
+          "pop_millions": 17.9,
+          "tests_per_million": 131.1,
+          "est_living_men": 15260,
+          "est_living_men_low": 5934,
+          "est_living_men_high": 39165,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 2.5
         },
         {
@@ -10696,6 +11184,14 @@
           "share_of_known_pct": 5.2,
           "ftdna_denominator": 6613,
           "prevalence_pct": 0.0605,
+          "prevalence_ci95_low": 0.0235,
+          "prevalence_ci95_high": 0.1554,
+          "pop_millions": 68.0,
+          "tests_per_million": 97.2,
+          "est_living_men": 20566,
+          "est_living_men_low": 7990,
+          "est_living_men_high": 52836,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 2.89
         },
         {
@@ -10704,6 +11200,14 @@
           "share_of_known_pct": 42.9,
           "ftdna_denominator": 57810,
           "prevalence_pct": 0.0571,
+          "prevalence_ci95_low": 0.0407,
+          "prevalence_ci95_high": 0.0802,
+          "pop_millions": 68.0,
+          "tests_per_million": 850.1,
+          "est_living_men": 19408,
+          "est_living_men_low": 13838,
+          "est_living_men_high": 27268,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 2.59
         },
         {
@@ -10712,6 +11216,14 @@
           "share_of_known_pct": 7.8,
           "ftdna_denominator": 12255,
           "prevalence_pct": 0.049,
+          "prevalence_ci95_low": 0.0224,
+          "prevalence_ci95_high": 0.1068,
+          "pop_millions": 10.5,
+          "tests_per_million": 1167.1,
+          "est_living_men": 2570,
+          "est_living_men_low": 1176,
+          "est_living_men_high": 5607,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 4.47
         },
         {
@@ -10720,6 +11232,14 @@
           "share_of_known_pct": 2.6,
           "ftdna_denominator": 4645,
           "prevalence_pct": 0.0431,
+          "prevalence_ci95_low": 0.0118,
+          "prevalence_ci95_high": 0.1569,
+          "pop_millions": 5.5,
+          "tests_per_million": 844.5,
+          "est_living_men": 1184,
+          "est_living_men_low": 324,
+          "est_living_men_high": 4315,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 2.89
         },
         {
@@ -10728,6 +11248,14 @@
           "share_of_known_pct": 18.2,
           "ftdna_denominator": 33301,
           "prevalence_pct": 0.042,
+          "prevalence_ci95_low": 0.025,
+          "prevalence_ci95_high": 0.0706,
+          "pop_millions": 335.0,
+          "tests_per_million": 99.4,
+          "est_living_men": 70418,
+          "est_living_men_low": 41875,
+          "est_living_men_high": 118255,
+          "is_diaspora": true,
           "enrichment_vs_s1194": 1.77
         },
         {
@@ -10736,6 +11264,14 @@
           "share_of_known_pct": 6.5,
           "ftdna_denominator": 17685,
           "prevalence_pct": 0.0283,
+          "prevalence_ci95_low": 0.0121,
+          "prevalence_ci95_high": 0.0662,
+          "pop_millions": 84.0,
+          "tests_per_million": 210.5,
+          "est_living_men": 11874,
+          "est_living_men_low": 5082,
+          "est_living_men_high": 27804,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.0
         },
         {
@@ -10744,6 +11280,14 @@
           "share_of_known_pct": 2.6,
           "ftdna_denominator": 7447,
           "prevalence_pct": 0.0269,
+          "prevalence_ci95_low": 0.0074,
+          "prevalence_ci95_high": 0.0979,
+          "pop_millions": 37.0,
+          "tests_per_million": 201.3,
+          "est_living_men": 4968,
+          "est_living_men_low": 1369,
+          "est_living_men_high": 18112,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 5.13
         },
         {
@@ -10752,6 +11296,14 @@
           "share_of_known_pct": 1.3,
           "ftdna_denominator": 7714,
           "prevalence_pct": 0.013,
+          "prevalence_ci95_low": 0.0023,
+          "prevalence_ci95_high": 0.0734,
+          "pop_millions": 59.0,
+          "tests_per_million": 130.7,
+          "est_living_men": 3824,
+          "est_living_men_low": 678,
+          "est_living_men_high": 21653,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 2.57
         },
         {
@@ -10760,6 +11312,14 @@
           "share_of_known_pct": 35.1,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         },
         {
@@ -10768,6 +11328,14 @@
           "share_of_known_pct": 2.6,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         }
       ]
@@ -10795,6 +11363,14 @@
           "share_of_known_pct": 50.0,
           "ftdna_denominator": 17685,
           "prevalence_pct": 0.0283,
+          "prevalence_ci95_low": 0.0121,
+          "prevalence_ci95_high": 0.0662,
+          "pop_millions": 84.0,
+          "tests_per_million": 210.5,
+          "est_living_men": 11874,
+          "est_living_men_low": 5082,
+          "est_living_men_high": 27804,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 7.51
         },
         {
@@ -10803,6 +11379,14 @@
           "share_of_known_pct": 10.0,
           "ftdna_denominator": 12255,
           "prevalence_pct": 0.0082,
+          "prevalence_ci95_low": 0.0014,
+          "prevalence_ci95_high": 0.0462,
+          "pop_millions": 10.5,
+          "tests_per_million": 1167.1,
+          "est_living_men": 428,
+          "est_living_men_low": 74,
+          "est_living_men_high": 2425,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 5.64
         },
         {
@@ -10811,6 +11395,14 @@
           "share_of_known_pct": 30.0,
           "ftdna_denominator": 57810,
           "prevalence_pct": 0.0052,
+          "prevalence_ci95_low": 0.0018,
+          "prevalence_ci95_high": 0.0153,
+          "pop_millions": 68.0,
+          "tests_per_million": 850.1,
+          "est_living_men": 1764,
+          "est_living_men_low": 612,
+          "est_living_men_high": 5202,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.77
         },
         {
@@ -10819,6 +11411,14 @@
           "share_of_known_pct": 20.0,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         }
       ]
@@ -10846,6 +11446,14 @@
           "share_of_known_pct": 25.0,
           "ftdna_denominator": 4645,
           "prevalence_pct": 0.0215,
+          "prevalence_ci95_low": 0.0038,
+          "prevalence_ci95_high": 0.1219,
+          "pop_millions": 5.5,
+          "tests_per_million": 844.5,
+          "est_living_men": 592,
+          "est_living_men_low": 104,
+          "est_living_men_high": 3352,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 27.19
         },
         {
@@ -10854,6 +11462,14 @@
           "share_of_known_pct": 25.0,
           "ftdna_denominator": 17685,
           "prevalence_pct": 0.0057,
+          "prevalence_ci95_low": 0.001,
+          "prevalence_ci95_high": 0.032,
+          "pop_millions": 84.0,
+          "tests_per_million": 210.5,
+          "est_living_men": 2375,
+          "est_living_men_low": 420,
+          "est_living_men_high": 13440,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 3.78
         },
         {
@@ -10862,6 +11478,14 @@
           "share_of_known_pct": 50.0,
           "ftdna_denominator": 57810,
           "prevalence_pct": 0.0035,
+          "prevalence_ci95_low": 0.0009,
+          "prevalence_ci95_high": 0.0126,
+          "pop_millions": 68.0,
+          "tests_per_million": 850.1,
+          "est_living_men": 1176,
+          "est_living_men_low": 306,
+          "est_living_men_high": 4284,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 2.99
         },
         {
@@ -10870,6 +11494,14 @@
           "share_of_known_pct": 25.0,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         },
         {
@@ -10878,6 +11510,14 @@
           "share_of_known_pct": 25.0,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         }
       ]
@@ -10905,6 +11545,14 @@
           "share_of_known_pct": 4.1,
           "ftdna_denominator": 2346,
           "prevalence_pct": 0.682,
+          "prevalence_ci95_low": 0.4202,
+          "prevalence_ci95_high": 1.105,
+          "pop_millions": 17.9,
+          "tests_per_million": 131.1,
+          "est_living_men": 61040,
+          "est_living_men_low": 37608,
+          "est_living_men_high": 98897,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.01
         },
         {
@@ -10913,6 +11561,14 @@
           "share_of_known_pct": 5.1,
           "ftdna_denominator": 2994,
           "prevalence_pct": 0.668,
+          "prevalence_ci95_low": 0.4329,
+          "prevalence_ci95_high": 1.0296,
+          "pop_millions": 8.9,
+          "tests_per_million": 336.4,
+          "est_living_men": 29726,
+          "est_living_men_low": 19264,
+          "est_living_men_high": 45817,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.94
         },
         {
@@ -10921,6 +11577,14 @@
           "share_of_known_pct": 2.8,
           "ftdna_denominator": 1661,
           "prevalence_pct": 0.6623,
+          "prevalence_ci95_low": 0.3702,
+          "prevalence_ci95_high": 1.182,
+          "pop_millions": 5.9,
+          "tests_per_million": 281.5,
+          "est_living_men": 19536,
+          "est_living_men_low": 10921,
+          "est_living_men_high": 34869,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.42
         },
         {
@@ -10929,6 +11593,14 @@
           "share_of_known_pct": 1.0,
           "ftdna_denominator": 851,
           "prevalence_pct": 0.47,
+          "prevalence_ci95_low": 0.1829,
+          "prevalence_ci95_high": 1.2023,
+          "pop_millions": 11.7,
+          "tests_per_million": 72.7,
+          "est_living_men": 27497,
+          "est_living_men_low": 10700,
+          "est_living_men_high": 70335,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.85
         },
         {
@@ -10937,6 +11609,14 @@
           "share_of_known_pct": 16.6,
           "ftdna_denominator": 17685,
           "prevalence_pct": 0.3675,
+          "prevalence_ci95_low": 0.2885,
+          "prevalence_ci95_high": 0.4681,
+          "pop_millions": 84.0,
+          "tests_per_million": 210.5,
+          "est_living_men": 154368,
+          "est_living_men_low": 121170,
+          "est_living_men_high": 196602,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.31
         },
         {
@@ -10945,6 +11625,14 @@
           "share_of_known_pct": 3.8,
           "ftdna_denominator": 6613,
           "prevalence_pct": 0.2268,
+          "prevalence_ci95_low": 0.1375,
+          "prevalence_ci95_high": 0.3739,
+          "pop_millions": 68.0,
+          "tests_per_million": 97.2,
+          "est_living_men": 77121,
+          "est_living_men_low": 46750,
+          "est_living_men_high": 127126,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.09
         },
         {
@@ -10953,6 +11641,14 @@
           "share_of_known_pct": 18.4,
           "ftdna_denominator": 33301,
           "prevalence_pct": 0.2162,
+          "prevalence_ci95_low": 0.1717,
+          "prevalence_ci95_high": 0.2722,
+          "pop_millions": 335.0,
+          "tests_per_million": 99.4,
+          "est_living_men": 362151,
+          "est_living_men_low": 287598,
+          "est_living_men_high": 455935,
+          "is_diaspora": true,
           "enrichment_vs_s1194": 0.92
         },
         {
@@ -10961,6 +11657,14 @@
           "share_of_known_pct": 31.6,
           "ftdna_denominator": 57810,
           "prevalence_pct": 0.2145,
+          "prevalence_ci95_low": 0.1799,
+          "prevalence_ci95_high": 0.2557,
+          "pop_millions": 68.0,
+          "tests_per_million": 850.1,
+          "est_living_men": 72929,
+          "est_living_men_low": 61166,
+          "est_living_men_high": 86938,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.98
         },
         {
@@ -10969,6 +11673,14 @@
           "share_of_known_pct": 0.5,
           "ftdna_denominator": 1104,
           "prevalence_pct": 0.1812,
+          "prevalence_ci95_low": 0.0497,
+          "prevalence_ci95_high": 0.6581,
+          "pop_millions": 9.1,
+          "tests_per_million": 121.3,
+          "est_living_men": 8243,
+          "est_living_men_low": 2261,
+          "est_living_men_high": 29944,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.17
         },
         {
@@ -10977,6 +11689,14 @@
           "share_of_known_pct": 1.3,
           "ftdna_denominator": 4645,
           "prevalence_pct": 0.1076,
+          "prevalence_ci95_low": 0.046,
+          "prevalence_ci95_high": 0.2518,
+          "pop_millions": 5.5,
+          "tests_per_million": 844.5,
+          "est_living_men": 2960,
+          "est_living_men_low": 1265,
+          "est_living_men_high": 6925,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.73
         },
         {
@@ -10985,6 +11705,14 @@
           "share_of_known_pct": 6.1,
           "ftdna_denominator": 22459,
           "prevalence_pct": 0.1069,
+          "prevalence_ci95_low": 0.0718,
+          "prevalence_ci95_high": 0.159,
+          "pop_millions": 5.3,
+          "tests_per_million": 4237.5,
+          "est_living_men": 2832,
+          "est_living_men_low": 1903,
+          "est_living_men_high": 4214,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.07
         },
         {
@@ -10993,6 +11721,14 @@
           "share_of_known_pct": 2.3,
           "ftdna_denominator": 12255,
           "prevalence_pct": 0.0734,
+          "prevalence_ci95_low": 0.0386,
+          "prevalence_ci95_high": 0.1395,
+          "pop_millions": 10.5,
+          "tests_per_million": 1167.1,
+          "est_living_men": 3856,
+          "est_living_men_low": 2026,
+          "est_living_men_high": 7324,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.68
         },
         {
@@ -11001,6 +11737,14 @@
           "share_of_known_pct": 1.3,
           "ftdna_denominator": 7447,
           "prevalence_pct": 0.0671,
+          "prevalence_ci95_low": 0.0287,
+          "prevalence_ci95_high": 0.1571,
+          "pop_millions": 37.0,
+          "tests_per_million": 201.3,
+          "est_living_men": 12421,
+          "est_living_men_low": 5310,
+          "est_living_men_high": 29064,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.29
         },
         {
@@ -11009,6 +11753,14 @@
           "share_of_known_pct": 1.0,
           "ftdna_denominator": 7714,
           "prevalence_pct": 0.0519,
+          "prevalence_ci95_low": 0.0202,
+          "prevalence_ci95_high": 0.1333,
+          "pop_millions": 59.0,
+          "tests_per_million": 130.7,
+          "est_living_men": 15297,
+          "est_living_men_low": 5959,
+          "est_living_men_high": 39324,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.03
         },
         {
@@ -11017,6 +11769,14 @@
           "share_of_known_pct": 15.3,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         },
         {
@@ -11025,6 +11785,14 @@
           "share_of_known_pct": 5.4,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         }
       ]
@@ -11052,6 +11820,14 @@
           "share_of_known_pct": 1.9,
           "ftdna_denominator": 1104,
           "prevalence_pct": 0.0906,
+          "prevalence_ci95_low": 0.016,
+          "prevalence_ci95_high": 0.5113,
+          "pop_millions": 9.1,
+          "tests_per_million": 121.3,
+          "est_living_men": 4121,
+          "est_living_men_low": 728,
+          "est_living_men_high": 23264,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 6.88
         },
         {
@@ -11060,6 +11836,14 @@
           "share_of_known_pct": 1.9,
           "ftdna_denominator": 1661,
           "prevalence_pct": 0.0602,
+          "prevalence_ci95_low": 0.0106,
+          "prevalence_ci95_high": 0.3402,
+          "pop_millions": 5.9,
+          "tests_per_million": 281.5,
+          "est_living_men": 1776,
+          "est_living_men_low": 313,
+          "est_living_men_high": 10036,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.53
         },
         {
@@ -11068,6 +11852,14 @@
           "share_of_known_pct": 1.9,
           "ftdna_denominator": 2346,
           "prevalence_pct": 0.0426,
+          "prevalence_ci95_low": 0.0075,
+          "prevalence_ci95_high": 0.2411,
+          "pop_millions": 17.9,
+          "tests_per_million": 131.1,
+          "est_living_men": 3815,
+          "est_living_men_low": 671,
+          "est_living_men_high": 21578,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.74
         },
         {
@@ -11076,6 +11868,14 @@
           "share_of_known_pct": 25.9,
           "ftdna_denominator": 33301,
           "prevalence_pct": 0.042,
+          "prevalence_ci95_low": 0.025,
+          "prevalence_ci95_high": 0.0706,
+          "pop_millions": 335.0,
+          "tests_per_million": 99.4,
+          "est_living_men": 70418,
+          "est_living_men_low": 41875,
+          "est_living_men_high": 118255,
+          "is_diaspora": true,
           "enrichment_vs_s1194": 2.11
         },
         {
@@ -11084,6 +11884,14 @@
           "share_of_known_pct": 42.6,
           "ftdna_denominator": 57810,
           "prevalence_pct": 0.0398,
+          "prevalence_ci95_low": 0.0265,
+          "prevalence_ci95_high": 0.0597,
+          "pop_millions": 68.0,
+          "tests_per_million": 850.1,
+          "est_living_men": 13527,
+          "est_living_men_low": 9010,
+          "est_living_men_high": 20298,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 2.14
         },
         {
@@ -11092,6 +11900,14 @@
           "share_of_known_pct": 13.0,
           "ftdna_denominator": 17685,
           "prevalence_pct": 0.0396,
+          "prevalence_ci95_low": 0.0192,
+          "prevalence_ci95_high": 0.0817,
+          "pop_millions": 84.0,
+          "tests_per_million": 210.5,
+          "est_living_men": 16624,
+          "est_living_men_low": 8064,
+          "est_living_men_high": 34314,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.66
         },
         {
@@ -11100,6 +11916,14 @@
           "share_of_known_pct": 3.7,
           "ftdna_denominator": 7447,
           "prevalence_pct": 0.0269,
+          "prevalence_ci95_low": 0.0074,
+          "prevalence_ci95_high": 0.0979,
+          "pop_millions": 37.0,
+          "tests_per_million": 201.3,
+          "est_living_men": 4968,
+          "est_living_men_low": 1369,
+          "est_living_men_high": 18112,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 6.11
         },
         {
@@ -11108,6 +11932,14 @@
           "share_of_known_pct": 1.9,
           "ftdna_denominator": 7714,
           "prevalence_pct": 0.013,
+          "prevalence_ci95_low": 0.0023,
+          "prevalence_ci95_high": 0.0734,
+          "pop_millions": 59.0,
+          "tests_per_million": 130.7,
+          "est_living_men": 3824,
+          "est_living_men_low": 678,
+          "est_living_men_high": 21653,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 3.05
         },
         {
@@ -11116,6 +11948,14 @@
           "share_of_known_pct": 1.9,
           "ftdna_denominator": 22459,
           "prevalence_pct": 0.0045,
+          "prevalence_ci95_low": 0.0008,
+          "prevalence_ci95_high": 0.0252,
+          "pop_millions": 5.3,
+          "tests_per_million": 4237.5,
+          "est_living_men": 118,
+          "est_living_men_low": 21,
+          "est_living_men_high": 668,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.53
         },
         {
@@ -11124,6 +11964,14 @@
           "share_of_known_pct": 24.1,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         },
         {
@@ -11132,6 +11980,14 @@
           "share_of_known_pct": 11.1,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         }
       ]
@@ -11159,6 +12015,14 @@
           "share_of_known_pct": 6.2,
           "ftdna_denominator": 2994,
           "prevalence_pct": 0.668,
+          "prevalence_ci95_low": 0.4329,
+          "prevalence_ci95_high": 1.0296,
+          "pop_millions": 8.9,
+          "tests_per_million": 336.4,
+          "est_living_men": 29726,
+          "est_living_men_low": 19264,
+          "est_living_men_high": 45817,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 2.2
         },
         {
@@ -11167,6 +12031,14 @@
           "share_of_known_pct": 3.1,
           "ftdna_denominator": 1661,
           "prevalence_pct": 0.602,
+          "prevalence_ci95_low": 0.3273,
+          "prevalence_ci95_high": 1.1047,
+          "pop_millions": 5.9,
+          "tests_per_million": 281.5,
+          "est_living_men": 17760,
+          "est_living_men_low": 9655,
+          "est_living_men_high": 32589,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.46
         },
         {
@@ -11175,6 +12047,14 @@
           "share_of_known_pct": 1.2,
           "ftdna_denominator": 851,
           "prevalence_pct": 0.47,
+          "prevalence_ci95_low": 0.1829,
+          "prevalence_ci95_high": 1.2023,
+          "pop_millions": 11.7,
+          "tests_per_million": 72.7,
+          "est_living_men": 27497,
+          "est_living_men_low": 10700,
+          "est_living_men_high": 70335,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.96
         },
         {
@@ -11183,6 +12063,14 @@
           "share_of_known_pct": 3.1,
           "ftdna_denominator": 2346,
           "prevalence_pct": 0.4263,
+          "prevalence_ci95_low": 0.2317,
+          "prevalence_ci95_high": 0.7829,
+          "pop_millions": 17.9,
+          "tests_per_million": 131.1,
+          "est_living_men": 38150,
+          "est_living_men_low": 20737,
+          "est_living_men_high": 70070,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.71
         },
         {
@@ -11191,6 +12079,14 @@
           "share_of_known_pct": 16.7,
           "ftdna_denominator": 17685,
           "prevalence_pct": 0.3053,
+          "prevalence_ci95_low": 0.2341,
+          "prevalence_ci95_high": 0.3982,
+          "pop_millions": 84.0,
+          "tests_per_million": 210.5,
+          "est_living_men": 128244,
+          "est_living_men_low": 98322,
+          "est_living_men_high": 167244,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.23
         },
         {
@@ -11199,6 +12095,14 @@
           "share_of_known_pct": 4.3,
           "ftdna_denominator": 6613,
           "prevalence_pct": 0.2117,
+          "prevalence_ci95_low": 0.1262,
+          "prevalence_ci95_high": 0.3551,
+          "pop_millions": 68.0,
+          "tests_per_million": 97.2,
+          "est_living_men": 71979,
+          "est_living_men_low": 42908,
+          "est_living_men_high": 120734,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.15
         },
         {
@@ -11207,6 +12111,14 @@
           "share_of_known_pct": 18.0,
           "ftdna_denominator": 33301,
           "prevalence_pct": 0.1742,
+          "prevalence_ci95_low": 0.1348,
+          "prevalence_ci95_high": 0.2251,
+          "pop_millions": 335.0,
+          "tests_per_million": 99.4,
+          "est_living_men": 291733,
+          "est_living_men_low": 225790,
+          "est_living_men_high": 377042,
+          "is_diaspora": true,
           "enrichment_vs_s1194": 0.84
         },
         {
@@ -11215,6 +12127,14 @@
           "share_of_known_pct": 31.0,
           "ftdna_denominator": 57810,
           "prevalence_pct": 0.173,
+          "prevalence_ci95_low": 0.1423,
+          "prevalence_ci95_high": 0.2103,
+          "pop_millions": 68.0,
+          "tests_per_million": 850.1,
+          "est_living_men": 58813,
+          "est_living_men_low": 48382,
+          "est_living_men_high": 71502,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.89
         },
         {
@@ -11223,6 +12143,14 @@
           "share_of_known_pct": 1.5,
           "ftdna_denominator": 4645,
           "prevalence_pct": 0.1076,
+          "prevalence_ci95_low": 0.046,
+          "prevalence_ci95_high": 0.2518,
+          "pop_millions": 5.5,
+          "tests_per_million": 844.5,
+          "est_living_men": 2960,
+          "est_living_men_low": 1265,
+          "est_living_men_high": 6925,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.82
         },
         {
@@ -11231,6 +12159,14 @@
           "share_of_known_pct": 0.3,
           "ftdna_denominator": 1104,
           "prevalence_pct": 0.0906,
+          "prevalence_ci95_low": 0.016,
+          "prevalence_ci95_high": 0.5113,
+          "pop_millions": 9.1,
+          "tests_per_million": 121.3,
+          "est_living_men": 4121,
+          "est_living_men_low": 728,
+          "est_living_men_high": 23264,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.66
         },
         {
@@ -11239,6 +12175,14 @@
           "share_of_known_pct": 5.6,
           "ftdna_denominator": 22459,
           "prevalence_pct": 0.0801,
+          "prevalence_ci95_low": 0.0507,
+          "prevalence_ci95_high": 0.1267,
+          "pop_millions": 5.3,
+          "tests_per_million": 4237.5,
+          "est_living_men": 2124,
+          "est_living_men_low": 1344,
+          "est_living_men_high": 3358,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.91
         },
         {
@@ -11247,6 +12191,14 @@
           "share_of_known_pct": 2.5,
           "ftdna_denominator": 12255,
           "prevalence_pct": 0.0653,
+          "prevalence_ci95_low": 0.0331,
+          "prevalence_ci95_high": 0.1288,
+          "pop_millions": 10.5,
+          "tests_per_million": 1167.1,
+          "est_living_men": 3427,
+          "est_living_men_low": 1738,
+          "est_living_men_high": 6762,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.68
         },
         {
@@ -11255,6 +12207,14 @@
           "share_of_known_pct": 1.2,
           "ftdna_denominator": 7447,
           "prevalence_pct": 0.0537,
+          "prevalence_ci95_low": 0.0209,
+          "prevalence_ci95_high": 0.138,
+          "pop_millions": 37.0,
+          "tests_per_million": 201.3,
+          "est_living_men": 9937,
+          "est_living_men_low": 3866,
+          "est_living_men_high": 25530,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.17
         },
         {
@@ -11263,6 +12223,14 @@
           "share_of_known_pct": 1.2,
           "ftdna_denominator": 7714,
           "prevalence_pct": 0.0519,
+          "prevalence_ci95_low": 0.0202,
+          "prevalence_ci95_high": 0.1333,
+          "pop_millions": 59.0,
+          "tests_per_million": 130.7,
+          "est_living_men": 15297,
+          "est_living_men_low": 5959,
+          "est_living_men_high": 39324,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.17
         },
         {
@@ -11271,6 +12239,14 @@
           "share_of_known_pct": 15.5,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         },
         {
@@ -11279,6 +12255,14 @@
           "share_of_known_pct": 4.6,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         }
       ]
@@ -11306,6 +12290,14 @@
           "share_of_known_pct": 4.2,
           "ftdna_denominator": 1661,
           "prevalence_pct": 0.3612,
+          "prevalence_ci95_low": 0.1657,
+          "prevalence_ci95_high": 0.7859,
+          "pop_millions": 5.9,
+          "tests_per_million": 281.5,
+          "est_living_men": 10656,
+          "est_living_men_low": 4888,
+          "est_living_men_high": 23184,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 2.29
         },
         {
@@ -11314,6 +12306,14 @@
           "share_of_known_pct": 2.1,
           "ftdna_denominator": 851,
           "prevalence_pct": 0.3525,
+          "prevalence_ci95_low": 0.12,
+          "prevalence_ci95_high": 1.0313,
+          "pop_millions": 11.7,
+          "tests_per_million": 72.7,
+          "est_living_men": 20623,
+          "est_living_men_low": 7020,
+          "est_living_men_high": 60331,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.87
         },
         {
@@ -11322,6 +12322,14 @@
           "share_of_known_pct": 4.2,
           "ftdna_denominator": 2994,
           "prevalence_pct": 0.2004,
+          "prevalence_ci95_low": 0.0919,
+          "prevalence_ci95_high": 0.4366,
+          "pop_millions": 8.9,
+          "tests_per_million": 336.4,
+          "est_living_men": 8918,
+          "est_living_men_low": 4090,
+          "est_living_men_high": 19429,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.72
         },
         {
@@ -11330,6 +12338,14 @@
           "share_of_known_pct": 5.6,
           "ftdna_denominator": 6613,
           "prevalence_pct": 0.121,
+          "prevalence_ci95_low": 0.0613,
+          "prevalence_ci95_high": 0.2386,
+          "pop_millions": 68.0,
+          "tests_per_million": 97.2,
+          "est_living_men": 41131,
+          "est_living_men_low": 20842,
+          "est_living_men_high": 81124,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.72
         },
         {
@@ -11338,6 +12354,14 @@
           "share_of_known_pct": 13.3,
           "ftdna_denominator": 17685,
           "prevalence_pct": 0.1074,
+          "prevalence_ci95_low": 0.0688,
+          "prevalence_ci95_high": 0.1677,
+          "pop_millions": 84.0,
+          "tests_per_million": 210.5,
+          "est_living_men": 45123,
+          "est_living_men_low": 28896,
+          "est_living_men_high": 70434,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.12
         },
         {
@@ -11346,6 +12370,14 @@
           "share_of_known_pct": 19.6,
           "ftdna_denominator": 33301,
           "prevalence_pct": 0.0841,
+          "prevalence_ci95_low": 0.0582,
+          "prevalence_ci95_high": 0.1215,
+          "pop_millions": 335.0,
+          "tests_per_million": 99.4,
+          "est_living_men": 140837,
+          "est_living_men_low": 97485,
+          "est_living_men_high": 203512,
+          "is_diaspora": true,
           "enrichment_vs_s1194": 1.06
         },
         {
@@ -11354,6 +12386,14 @@
           "share_of_known_pct": 33.6,
           "ftdna_denominator": 57810,
           "prevalence_pct": 0.083,
+          "prevalence_ci95_low": 0.0626,
+          "prevalence_ci95_high": 0.1101,
+          "pop_millions": 68.0,
+          "tests_per_million": 850.1,
+          "est_living_men": 28230,
+          "est_living_men_low": 21284,
+          "est_living_men_high": 37434,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.12
         },
         {
@@ -11362,6 +12402,14 @@
           "share_of_known_pct": 2.1,
           "ftdna_denominator": 4645,
           "prevalence_pct": 0.0646,
+          "prevalence_ci95_low": 0.022,
+          "prevalence_ci95_high": 0.1897,
+          "pop_millions": 5.5,
+          "tests_per_million": 844.5,
+          "est_living_men": 1776,
+          "est_living_men_low": 605,
+          "est_living_men_high": 5217,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.29
         },
         {
@@ -11370,6 +12418,14 @@
           "share_of_known_pct": 2.1,
           "ftdna_denominator": 7714,
           "prevalence_pct": 0.0389,
+          "prevalence_ci95_low": 0.0132,
+          "prevalence_ci95_high": 0.1143,
+          "pop_millions": 59.0,
+          "tests_per_million": 130.7,
+          "est_living_men": 11473,
+          "est_living_men_low": 3894,
+          "est_living_men_high": 33718,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 2.28
         },
         {
@@ -11378,6 +12434,14 @@
           "share_of_known_pct": 5.6,
           "ftdna_denominator": 22459,
           "prevalence_pct": 0.0356,
+          "prevalence_ci95_low": 0.0181,
+          "prevalence_ci95_high": 0.0703,
+          "pop_millions": 5.3,
+          "tests_per_million": 4237.5,
+          "est_living_men": 944,
+          "est_living_men_low": 480,
+          "est_living_men_high": 1863,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.05
         },
         {
@@ -11386,6 +12450,14 @@
           "share_of_known_pct": 2.8,
           "ftdna_denominator": 12255,
           "prevalence_pct": 0.0326,
+          "prevalence_ci95_low": 0.0127,
+          "prevalence_ci95_high": 0.0839,
+          "pop_millions": 10.5,
+          "tests_per_million": 1167.1,
+          "est_living_men": 1714,
+          "est_living_men_low": 667,
+          "est_living_men_high": 4405,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.89
         },
         {
@@ -11394,6 +12466,14 @@
           "share_of_known_pct": 0.7,
           "ftdna_denominator": 7447,
           "prevalence_pct": 0.0134,
+          "prevalence_ci95_low": 0.0024,
+          "prevalence_ci95_high": 0.076,
+          "pop_millions": 37.0,
+          "tests_per_million": 201.3,
+          "est_living_men": 2484,
+          "est_living_men_low": 444,
+          "est_living_men_high": 14060,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.76
         },
         {
@@ -11402,6 +12482,14 @@
           "share_of_known_pct": 16.1,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         },
         {
@@ -11410,6 +12498,14 @@
           "share_of_known_pct": 7.0,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         }
       ]
@@ -11437,6 +12533,14 @@
           "share_of_known_pct": 9.0,
           "ftdna_denominator": 2994,
           "prevalence_pct": 0.4676,
+          "prevalence_ci95_low": 0.2787,
+          "prevalence_ci95_high": 0.7834,
+          "pop_millions": 8.9,
+          "tests_per_million": 336.4,
+          "est_living_men": 20808,
+          "est_living_men_low": 12402,
+          "est_living_men_high": 34861,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 2.87
         },
         {
@@ -11445,6 +12549,14 @@
           "share_of_known_pct": 5.2,
           "ftdna_denominator": 2346,
           "prevalence_pct": 0.341,
+          "prevalence_ci95_low": 0.1729,
+          "prevalence_ci95_high": 0.6715,
+          "pop_millions": 17.9,
+          "tests_per_million": 131.1,
+          "est_living_men": 30520,
+          "est_living_men_low": 15475,
+          "est_living_men_high": 60099,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.06
         },
         {
@@ -11453,6 +12565,14 @@
           "share_of_known_pct": 2.6,
           "ftdna_denominator": 1661,
           "prevalence_pct": 0.2408,
+          "prevalence_ci95_low": 0.0937,
+          "prevalence_ci95_high": 0.6176,
+          "pop_millions": 5.9,
+          "tests_per_million": 281.5,
+          "est_living_men": 7104,
+          "est_living_men_low": 2764,
+          "est_living_men_high": 18219,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.09
         },
         {
@@ -11461,6 +12581,14 @@
           "share_of_known_pct": 19.4,
           "ftdna_denominator": 17685,
           "prevalence_pct": 0.1696,
+          "prevalence_ci95_low": 0.1189,
+          "prevalence_ci95_high": 0.2421,
+          "pop_millions": 84.0,
+          "tests_per_million": 210.5,
+          "est_living_men": 71247,
+          "est_living_men_low": 49938,
+          "est_living_men_high": 101682,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.27
         },
         {
@@ -11469,6 +12597,14 @@
           "share_of_known_pct": 0.6,
           "ftdna_denominator": 851,
           "prevalence_pct": 0.1175,
+          "prevalence_ci95_low": 0.0207,
+          "prevalence_ci95_high": 0.6626,
+          "pop_millions": 11.7,
+          "tests_per_million": 72.7,
+          "est_living_men": 6874,
+          "est_living_men_low": 1211,
+          "est_living_men_high": 38762,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.45
         },
         {
@@ -11477,6 +12613,14 @@
           "share_of_known_pct": 0.6,
           "ftdna_denominator": 1104,
           "prevalence_pct": 0.0906,
+          "prevalence_ci95_low": 0.016,
+          "prevalence_ci95_high": 0.5113,
+          "pop_millions": 9.1,
+          "tests_per_million": 121.3,
+          "est_living_men": 4121,
+          "est_living_men_low": 728,
+          "est_living_men_high": 23264,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.23
         },
         {
@@ -11485,6 +12629,14 @@
           "share_of_known_pct": 3.2,
           "ftdna_denominator": 6613,
           "prevalence_pct": 0.0756,
+          "prevalence_ci95_low": 0.0323,
+          "prevalence_ci95_high": 0.1769,
+          "pop_millions": 68.0,
+          "tests_per_million": 97.2,
+          "est_living_men": 25707,
+          "est_living_men_low": 10982,
+          "est_living_men_high": 60146,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.77
         },
         {
@@ -11493,6 +12645,14 @@
           "share_of_known_pct": 27.7,
           "ftdna_denominator": 57810,
           "prevalence_pct": 0.0744,
+          "prevalence_ci95_low": 0.0552,
+          "prevalence_ci95_high": 0.1002,
+          "pop_millions": 68.0,
+          "tests_per_million": 850.1,
+          "est_living_men": 25290,
+          "est_living_men_low": 18768,
+          "est_living_men_high": 34068,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.72
         },
         {
@@ -11501,6 +12661,14 @@
           "share_of_known_pct": 15.5,
           "ftdna_denominator": 33301,
           "prevalence_pct": 0.0721,
+          "prevalence_ci95_low": 0.0484,
+          "prevalence_ci95_high": 0.1072,
+          "pop_millions": 335.0,
+          "tests_per_million": 99.4,
+          "est_living_men": 120717,
+          "est_living_men_low": 81070,
+          "est_living_men_high": 179560,
+          "is_diaspora": true,
           "enrichment_vs_s1194": 0.65
         },
         {
@@ -11509,6 +12677,14 @@
           "share_of_known_pct": 1.3,
           "ftdna_denominator": 4645,
           "prevalence_pct": 0.0431,
+          "prevalence_ci95_low": 0.0118,
+          "prevalence_ci95_high": 0.1569,
+          "pop_millions": 5.5,
+          "tests_per_million": 844.5,
+          "est_living_men": 1184,
+          "est_living_men_low": 324,
+          "est_living_men_high": 4315,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.62
         },
         {
@@ -11517,6 +12693,14 @@
           "share_of_known_pct": 1.9,
           "ftdna_denominator": 7447,
           "prevalence_pct": 0.0403,
+          "prevalence_ci95_low": 0.0137,
+          "prevalence_ci95_high": 0.1184,
+          "pop_millions": 37.0,
+          "tests_per_million": 201.3,
+          "est_living_men": 7453,
+          "est_living_men_low": 2534,
+          "est_living_men_high": 21904,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.64
         },
         {
@@ -11525,6 +12709,14 @@
           "share_of_known_pct": 5.8,
           "ftdna_denominator": 22459,
           "prevalence_pct": 0.0401,
+          "prevalence_ci95_low": 0.0211,
+          "prevalence_ci95_high": 0.0761,
+          "pop_millions": 5.3,
+          "tests_per_million": 4237.5,
+          "est_living_men": 1062,
+          "est_living_men_low": 559,
+          "est_living_men_high": 2017,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.85
         },
         {
@@ -11533,6 +12725,14 @@
           "share_of_known_pct": 2.6,
           "ftdna_denominator": 12255,
           "prevalence_pct": 0.0326,
+          "prevalence_ci95_low": 0.0127,
+          "prevalence_ci95_high": 0.0839,
+          "pop_millions": 10.5,
+          "tests_per_million": 1167.1,
+          "est_living_men": 1714,
+          "est_living_men_low": 667,
+          "est_living_men_high": 4405,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.63
         },
         {
@@ -11541,6 +12741,14 @@
           "share_of_known_pct": 0.6,
           "ftdna_denominator": 7714,
           "prevalence_pct": 0.013,
+          "prevalence_ci95_low": 0.0023,
+          "prevalence_ci95_high": 0.0734,
+          "pop_millions": 59.0,
+          "tests_per_million": 130.7,
+          "est_living_men": 3824,
+          "est_living_men_low": 678,
+          "est_living_men_high": 21653,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.55
         },
         {
@@ -11549,6 +12757,14 @@
           "share_of_known_pct": 13.5,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         },
         {
@@ -11557,6 +12773,14 @@
           "share_of_known_pct": 2.6,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         }
       ]
@@ -11584,6 +12808,14 @@
           "share_of_known_pct": 9.3,
           "ftdna_denominator": 2994,
           "prevalence_pct": 0.4676,
+          "prevalence_ci95_low": 0.2787,
+          "prevalence_ci95_high": 0.7834,
+          "pop_millions": 8.9,
+          "tests_per_million": 336.4,
+          "est_living_men": 20808,
+          "est_living_men_low": 12402,
+          "est_living_men_high": 34861,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 2.9
         },
         {
@@ -11592,6 +12824,14 @@
           "share_of_known_pct": 5.3,
           "ftdna_denominator": 2346,
           "prevalence_pct": 0.341,
+          "prevalence_ci95_low": 0.1729,
+          "prevalence_ci95_high": 0.6715,
+          "pop_millions": 17.9,
+          "tests_per_million": 131.1,
+          "est_living_men": 30520,
+          "est_living_men_low": 15475,
+          "est_living_men_high": 60099,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.08
         },
         {
@@ -11600,6 +12840,14 @@
           "share_of_known_pct": 2.6,
           "ftdna_denominator": 1661,
           "prevalence_pct": 0.2408,
+          "prevalence_ci95_low": 0.0937,
+          "prevalence_ci95_high": 0.6176,
+          "pop_millions": 5.9,
+          "tests_per_million": 281.5,
+          "est_living_men": 7104,
+          "est_living_men_low": 2764,
+          "est_living_men_high": 18219,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.11
         },
         {
@@ -11608,6 +12856,14 @@
           "share_of_known_pct": 19.2,
           "ftdna_denominator": 17685,
           "prevalence_pct": 0.164,
+          "prevalence_ci95_low": 0.1142,
+          "prevalence_ci95_high": 0.2354,
+          "pop_millions": 84.0,
+          "tests_per_million": 210.5,
+          "est_living_men": 68872,
+          "est_living_men_low": 47964,
+          "est_living_men_high": 98868,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.25
         },
         {
@@ -11616,6 +12872,14 @@
           "share_of_known_pct": 0.7,
           "ftdna_denominator": 851,
           "prevalence_pct": 0.1175,
+          "prevalence_ci95_low": 0.0207,
+          "prevalence_ci95_high": 0.6626,
+          "pop_millions": 11.7,
+          "tests_per_million": 72.7,
+          "est_living_men": 6874,
+          "est_living_men_low": 1211,
+          "est_living_men_high": 38762,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.45
         },
         {
@@ -11624,6 +12888,14 @@
           "share_of_known_pct": 0.7,
           "ftdna_denominator": 1104,
           "prevalence_pct": 0.0906,
+          "prevalence_ci95_low": 0.016,
+          "prevalence_ci95_high": 0.5113,
+          "pop_millions": 9.1,
+          "tests_per_million": 121.3,
+          "est_living_men": 4121,
+          "est_living_men_low": 728,
+          "est_living_men_high": 23264,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.25
         },
         {
@@ -11632,6 +12904,14 @@
           "share_of_known_pct": 3.3,
           "ftdna_denominator": 6613,
           "prevalence_pct": 0.0756,
+          "prevalence_ci95_low": 0.0323,
+          "prevalence_ci95_high": 0.1769,
+          "pop_millions": 68.0,
+          "tests_per_million": 97.2,
+          "est_living_men": 25707,
+          "est_living_men_low": 10982,
+          "est_living_men_high": 60146,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.78
         },
         {
@@ -11640,6 +12920,14 @@
           "share_of_known_pct": 27.8,
           "ftdna_denominator": 57810,
           "prevalence_pct": 0.0727,
+          "prevalence_ci95_low": 0.0538,
+          "prevalence_ci95_high": 0.0982,
+          "pop_millions": 68.0,
+          "tests_per_million": 850.1,
+          "est_living_men": 24702,
+          "est_living_men_low": 18292,
+          "est_living_men_high": 33388,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.71
         },
         {
@@ -11648,6 +12936,14 @@
           "share_of_known_pct": 15.2,
           "ftdna_denominator": 33301,
           "prevalence_pct": 0.0691,
+          "prevalence_ci95_low": 0.046,
+          "prevalence_ci95_high": 0.1036,
+          "pop_millions": 335.0,
+          "tests_per_million": 99.4,
+          "est_living_men": 115687,
+          "est_living_men_low": 77050,
+          "est_living_men_high": 173530,
+          "is_diaspora": true,
           "enrichment_vs_s1194": 0.63
         },
         {
@@ -11656,6 +12952,14 @@
           "share_of_known_pct": 1.3,
           "ftdna_denominator": 4645,
           "prevalence_pct": 0.0431,
+          "prevalence_ci95_low": 0.0118,
+          "prevalence_ci95_high": 0.1569,
+          "pop_millions": 5.5,
+          "tests_per_million": 844.5,
+          "est_living_men": 1184,
+          "est_living_men_low": 324,
+          "est_living_men_high": 4315,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.62
         },
         {
@@ -11664,6 +12968,14 @@
           "share_of_known_pct": 2.0,
           "ftdna_denominator": 7447,
           "prevalence_pct": 0.0403,
+          "prevalence_ci95_low": 0.0137,
+          "prevalence_ci95_high": 0.1184,
+          "pop_millions": 37.0,
+          "tests_per_million": 201.3,
+          "est_living_men": 7453,
+          "est_living_men_low": 2534,
+          "est_living_men_high": 21904,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.66
         },
         {
@@ -11672,6 +12984,14 @@
           "share_of_known_pct": 6.0,
           "ftdna_denominator": 22459,
           "prevalence_pct": 0.0401,
+          "prevalence_ci95_low": 0.0211,
+          "prevalence_ci95_high": 0.0761,
+          "pop_millions": 5.3,
+          "tests_per_million": 4237.5,
+          "est_living_men": 1062,
+          "est_living_men_low": 559,
+          "est_living_men_high": 2017,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.86
         },
         {
@@ -11680,6 +13000,14 @@
           "share_of_known_pct": 2.6,
           "ftdna_denominator": 12255,
           "prevalence_pct": 0.0326,
+          "prevalence_ci95_low": 0.0127,
+          "prevalence_ci95_high": 0.0839,
+          "pop_millions": 10.5,
+          "tests_per_million": 1167.1,
+          "est_living_men": 1714,
+          "est_living_men_low": 667,
+          "est_living_men_high": 4405,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.64
         },
         {
@@ -11688,6 +13016,14 @@
           "share_of_known_pct": 0.7,
           "ftdna_denominator": 7714,
           "prevalence_pct": 0.013,
+          "prevalence_ci95_low": 0.0023,
+          "prevalence_ci95_high": 0.0734,
+          "pop_millions": 59.0,
+          "tests_per_million": 130.7,
+          "est_living_men": 3824,
+          "est_living_men_low": 678,
+          "est_living_men_high": 21653,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.55
         },
         {
@@ -11696,6 +13032,14 @@
           "share_of_known_pct": 13.2,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         },
         {
@@ -11704,6 +13048,14 @@
           "share_of_known_pct": 2.6,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         }
       ]
@@ -11731,6 +13083,14 @@
           "share_of_known_pct": 7.4,
           "ftdna_denominator": 2346,
           "prevalence_pct": 0.2558,
+          "prevalence_ci95_low": 0.1173,
+          "prevalence_ci95_high": 0.5569,
+          "pop_millions": 17.9,
+          "tests_per_million": 131.1,
+          "est_living_men": 22890,
+          "est_living_men_low": 10498,
+          "est_living_men_high": 49843,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.58
         },
         {
@@ -11739,6 +13099,14 @@
           "share_of_known_pct": 4.9,
           "ftdna_denominator": 1661,
           "prevalence_pct": 0.2408,
+          "prevalence_ci95_low": 0.0937,
+          "prevalence_ci95_high": 0.6176,
+          "pop_millions": 5.9,
+          "tests_per_million": 281.5,
+          "est_living_men": 7104,
+          "est_living_men_low": 2764,
+          "est_living_men_high": 18219,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 2.16
         },
         {
@@ -11747,6 +13115,14 @@
           "share_of_known_pct": 16.0,
           "ftdna_denominator": 17685,
           "prevalence_pct": 0.0735,
+          "prevalence_ci95_low": 0.043,
+          "prevalence_ci95_high": 0.1257,
+          "pop_millions": 84.0,
+          "tests_per_million": 210.5,
+          "est_living_men": 30874,
+          "est_living_men_low": 18060,
+          "est_living_men_high": 52794,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.09
         },
         {
@@ -11755,6 +13131,14 @@
           "share_of_known_pct": 4.9,
           "ftdna_denominator": 6613,
           "prevalence_pct": 0.0605,
+          "prevalence_ci95_low": 0.0235,
+          "prevalence_ci95_high": 0.1554,
+          "pop_millions": 68.0,
+          "tests_per_million": 97.2,
+          "est_living_men": 20566,
+          "est_living_men_low": 7990,
+          "est_living_men_high": 52836,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.22
         },
         {
@@ -11763,6 +13147,14 @@
           "share_of_known_pct": 21.0,
           "ftdna_denominator": 33301,
           "prevalence_pct": 0.051,
+          "prevalence_ci95_low": 0.0319,
+          "prevalence_ci95_high": 0.0817,
+          "pop_millions": 335.0,
+          "tests_per_million": 99.4,
+          "est_living_men": 85508,
+          "est_living_men_low": 53432,
+          "est_living_men_high": 136847,
+          "is_diaspora": true,
           "enrichment_vs_s1194": 0.91
         },
         {
@@ -11771,6 +13163,14 @@
           "share_of_known_pct": 2.5,
           "ftdna_denominator": 4645,
           "prevalence_pct": 0.0431,
+          "prevalence_ci95_low": 0.0118,
+          "prevalence_ci95_high": 0.1569,
+          "pop_millions": 5.5,
+          "tests_per_million": 844.5,
+          "est_living_men": 1184,
+          "est_living_men_low": 324,
+          "est_living_men_high": 4315,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.22
         },
         {
@@ -11779,6 +13179,14 @@
           "share_of_known_pct": 29.6,
           "ftdna_denominator": 57810,
           "prevalence_pct": 0.0415,
+          "prevalence_ci95_low": 0.0279,
+          "prevalence_ci95_high": 0.0618,
+          "pop_millions": 68.0,
+          "tests_per_million": 850.1,
+          "est_living_men": 14115,
+          "est_living_men_low": 9486,
+          "est_living_men_high": 21012,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.79
         },
         {
@@ -11787,6 +13195,14 @@
           "share_of_known_pct": 1.2,
           "ftdna_denominator": 2994,
           "prevalence_pct": 0.0334,
+          "prevalence_ci95_low": 0.0059,
+          "prevalence_ci95_high": 0.189,
+          "pop_millions": 8.9,
+          "tests_per_million": 336.4,
+          "est_living_men": 1486,
+          "est_living_men_low": 263,
+          "est_living_men_high": 8410,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.41
         },
         {
@@ -11795,6 +13211,14 @@
           "share_of_known_pct": 2.5,
           "ftdna_denominator": 7447,
           "prevalence_pct": 0.0269,
+          "prevalence_ci95_low": 0.0074,
+          "prevalence_ci95_high": 0.0979,
+          "pop_millions": 37.0,
+          "tests_per_million": 201.3,
+          "est_living_men": 4968,
+          "est_living_men_low": 1369,
+          "est_living_men_high": 18112,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 2.17
         },
         {
@@ -11803,6 +13227,14 @@
           "share_of_known_pct": 4.9,
           "ftdna_denominator": 22459,
           "prevalence_pct": 0.0178,
+          "prevalence_ci95_low": 0.0069,
+          "prevalence_ci95_high": 0.0458,
+          "pop_millions": 5.3,
+          "tests_per_million": 4237.5,
+          "est_living_men": 472,
+          "est_living_men_low": 183,
+          "est_living_men_high": 1214,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.75
         },
         {
@@ -11811,6 +13243,14 @@
           "share_of_known_pct": 2.5,
           "ftdna_denominator": 12255,
           "prevalence_pct": 0.0163,
+          "prevalence_ci95_low": 0.0045,
+          "prevalence_ci95_high": 0.0595,
+          "pop_millions": 10.5,
+          "tests_per_million": 1167.1,
+          "est_living_men": 857,
+          "est_living_men_low": 236,
+          "est_living_men_high": 3124,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.63
         },
         {
@@ -11819,6 +13259,14 @@
           "share_of_known_pct": 14.8,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         },
         {
@@ -11827,6 +13275,14 @@
           "share_of_known_pct": 1.2,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         }
       ]
@@ -11854,6 +13310,14 @@
           "share_of_known_pct": 15.0,
           "ftdna_denominator": 2994,
           "prevalence_pct": 0.2004,
+          "prevalence_ci95_low": 0.0919,
+          "prevalence_ci95_high": 0.4366,
+          "pop_millions": 8.9,
+          "tests_per_million": 336.4,
+          "est_living_men": 8918,
+          "est_living_men_low": 4090,
+          "est_living_men_high": 19429,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 8.7
         },
         {
@@ -11862,6 +13326,14 @@
           "share_of_known_pct": 2.5,
           "ftdna_denominator": 851,
           "prevalence_pct": 0.1175,
+          "prevalence_ci95_low": 0.0207,
+          "prevalence_ci95_high": 0.6626,
+          "pop_millions": 11.7,
+          "tests_per_million": 72.7,
+          "est_living_men": 6874,
+          "est_living_men_low": 1211,
+          "est_living_men_high": 38762,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 3.16
         },
         {
@@ -11870,6 +13342,14 @@
           "share_of_known_pct": 5.0,
           "ftdna_denominator": 2346,
           "prevalence_pct": 0.0853,
+          "prevalence_ci95_low": 0.0234,
+          "prevalence_ci95_high": 0.3103,
+          "pop_millions": 17.9,
+          "tests_per_million": 131.1,
+          "est_living_men": 7630,
+          "est_living_men_low": 2094,
+          "est_living_men_high": 27772,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.88
         },
         {
@@ -11878,6 +13358,14 @@
           "share_of_known_pct": 27.5,
           "ftdna_denominator": 17685,
           "prevalence_pct": 0.0622,
+          "prevalence_ci95_low": 0.0347,
+          "prevalence_ci95_high": 0.1114,
+          "pop_millions": 84.0,
+          "tests_per_million": 210.5,
+          "est_living_men": 26124,
+          "est_living_men_low": 14574,
+          "est_living_men_high": 46788,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 3.3
         },
         {
@@ -11886,6 +13374,14 @@
           "share_of_known_pct": 10.0,
           "ftdna_denominator": 22459,
           "prevalence_pct": 0.0178,
+          "prevalence_ci95_low": 0.0069,
+          "prevalence_ci95_high": 0.0458,
+          "pop_millions": 5.3,
+          "tests_per_million": 4237.5,
+          "est_living_men": 472,
+          "est_living_men_low": 183,
+          "est_living_men_high": 1214,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 2.67
         },
         {
@@ -11894,6 +13390,14 @@
           "share_of_known_pct": 25.0,
           "ftdna_denominator": 57810,
           "prevalence_pct": 0.0173,
+          "prevalence_ci95_low": 0.0094,
+          "prevalence_ci95_high": 0.0318,
+          "pop_millions": 68.0,
+          "tests_per_million": 850.1,
+          "est_living_men": 5881,
+          "est_living_men_low": 3196,
+          "est_living_men_high": 10812,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.18
         },
         {
@@ -11902,6 +13406,14 @@
           "share_of_known_pct": 2.5,
           "ftdna_denominator": 6613,
           "prevalence_pct": 0.0151,
+          "prevalence_ci95_low": 0.0027,
+          "prevalence_ci95_high": 0.0856,
+          "pop_millions": 68.0,
+          "tests_per_million": 97.2,
+          "est_living_men": 5141,
+          "est_living_men_low": 918,
+          "est_living_men_high": 29104,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.09
         },
         {
@@ -11910,6 +13422,14 @@
           "share_of_known_pct": 2.5,
           "ftdna_denominator": 7447,
           "prevalence_pct": 0.0134,
+          "prevalence_ci95_low": 0.0024,
+          "prevalence_ci95_high": 0.076,
+          "pop_millions": 37.0,
+          "tests_per_million": 201.3,
+          "est_living_men": 2484,
+          "est_living_men_low": 444,
+          "est_living_men_high": 14060,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 3.85
         },
         {
@@ -11918,6 +13438,14 @@
           "share_of_known_pct": 2.5,
           "ftdna_denominator": 12255,
           "prevalence_pct": 0.0082,
+          "prevalence_ci95_low": 0.0014,
+          "prevalence_ci95_high": 0.0462,
+          "pop_millions": 10.5,
+          "tests_per_million": 1167.1,
+          "est_living_men": 428,
+          "est_living_men_low": 74,
+          "est_living_men_high": 2425,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.13
         },
         {
@@ -11926,6 +13454,14 @@
           "share_of_known_pct": 15.0,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         },
         {
@@ -11934,6 +13470,14 @@
           "share_of_known_pct": 7.5,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         }
       ]
@@ -11961,6 +13505,14 @@
           "share_of_known_pct": 50.0,
           "ftdna_denominator": 2994,
           "prevalence_pct": 0.1002,
+          "prevalence_ci95_low": 0.0341,
+          "prevalence_ci95_high": 0.2942,
+          "pop_millions": 8.9,
+          "tests_per_million": 336.4,
+          "est_living_men": 4459,
+          "est_living_men_low": 1517,
+          "est_living_men_high": 13092,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 32.61
         },
         {
@@ -11969,6 +13521,14 @@
           "share_of_known_pct": 50.0,
           "ftdna_denominator": 57810,
           "prevalence_pct": 0.0052,
+          "prevalence_ci95_low": 0.0018,
+          "prevalence_ci95_high": 0.0153,
+          "pop_millions": 68.0,
+          "tests_per_million": 850.1,
+          "est_living_men": 1764,
+          "est_living_men_low": 612,
+          "est_living_men_high": 5202,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 2.66
         },
         {
@@ -11977,6 +13537,14 @@
           "share_of_known_pct": 33.3,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         }
       ]
@@ -12004,6 +13572,14 @@
           "share_of_known_pct": 12.5,
           "ftdna_denominator": 2346,
           "prevalence_pct": 0.0426,
+          "prevalence_ci95_low": 0.0075,
+          "prevalence_ci95_high": 0.2411,
+          "pop_millions": 17.9,
+          "tests_per_million": 131.1,
+          "est_living_men": 3815,
+          "est_living_men_low": 671,
+          "est_living_men_high": 21578,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 6.41
         },
         {
@@ -12012,6 +13588,14 @@
           "share_of_known_pct": 25.0,
           "ftdna_denominator": 6613,
           "prevalence_pct": 0.0302,
+          "prevalence_ci95_low": 0.0083,
+          "prevalence_ci95_high": 0.1102,
+          "pop_millions": 68.0,
+          "tests_per_million": 97.2,
+          "est_living_men": 10283,
+          "est_living_men_low": 2822,
+          "est_living_men_high": 37468,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 14.81
         },
         {
@@ -12020,6 +13604,14 @@
           "share_of_known_pct": 37.5,
           "ftdna_denominator": 17685,
           "prevalence_pct": 0.017,
+          "prevalence_ci95_low": 0.0058,
+          "prevalence_ci95_high": 0.0499,
+          "pop_millions": 84.0,
+          "tests_per_million": 210.5,
+          "est_living_men": 7125,
+          "est_living_men_low": 2436,
+          "est_living_men_high": 20958,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 6.15
         },
         {
@@ -12028,6 +13620,14 @@
           "share_of_known_pct": 12.5,
           "ftdna_denominator": 7447,
           "prevalence_pct": 0.0134,
+          "prevalence_ci95_low": 0.0024,
+          "prevalence_ci95_high": 0.076,
+          "pop_millions": 37.0,
+          "tests_per_million": 201.3,
+          "est_living_men": 2484,
+          "est_living_men_low": 444,
+          "est_living_men_high": 14060,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 26.28
         },
         {
@@ -12036,6 +13636,14 @@
           "share_of_known_pct": 12.5,
           "ftdna_denominator": 33301,
           "prevalence_pct": 0.003,
+          "prevalence_ci95_low": 0.0005,
+          "prevalence_ci95_high": 0.017,
+          "pop_millions": 335.0,
+          "tests_per_million": 99.4,
+          "est_living_men": 5030,
+          "est_living_men_low": 838,
+          "est_living_men_high": 28475,
+          "is_diaspora": true,
           "enrichment_vs_s1194": 1.3
         }
       ]
@@ -12063,6 +13671,14 @@
           "share_of_known_pct": 50.0,
           "ftdna_denominator": 2994,
           "prevalence_pct": 0.0334,
+          "prevalence_ci95_low": 0.0059,
+          "prevalence_ci95_high": 0.189,
+          "pop_millions": 8.9,
+          "tests_per_million": 336.4,
+          "est_living_men": 1486,
+          "est_living_men_low": 263,
+          "est_living_men_high": 8410,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 54.35
         },
         {
@@ -12071,6 +13687,14 @@
           "share_of_known_pct": 50.0,
           "ftdna_denominator": 22459,
           "prevalence_pct": 0.0045,
+          "prevalence_ci95_low": 0.0008,
+          "prevalence_ci95_high": 0.0252,
+          "pop_millions": 5.3,
+          "tests_per_million": 4237.5,
+          "est_living_men": 118,
+          "est_living_men_low": 21,
+          "est_living_men_high": 668,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 25.31
         }
       ]
@@ -12098,6 +13722,14 @@
           "share_of_known_pct": 6.7,
           "ftdna_denominator": 1661,
           "prevalence_pct": 0.2408,
+          "prevalence_ci95_low": 0.0937,
+          "prevalence_ci95_high": 0.6176,
+          "pop_millions": 5.9,
+          "tests_per_million": 281.5,
+          "est_living_men": 7104,
+          "est_living_men_low": 2764,
+          "est_living_men_high": 18219,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 2.79
         },
         {
@@ -12106,6 +13738,14 @@
           "share_of_known_pct": 6.7,
           "ftdna_denominator": 2346,
           "prevalence_pct": 0.1705,
+          "prevalence_ci95_low": 0.0663,
+          "prevalence_ci95_high": 0.4376,
+          "pop_millions": 17.9,
+          "tests_per_million": 131.1,
+          "est_living_men": 15260,
+          "est_living_men_low": 5934,
+          "est_living_men_high": 39165,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.36
         },
         {
@@ -12114,6 +13754,14 @@
           "share_of_known_pct": 3.3,
           "ftdna_denominator": 4645,
           "prevalence_pct": 0.0431,
+          "prevalence_ci95_low": 0.0118,
+          "prevalence_ci95_high": 0.1569,
+          "pop_millions": 5.5,
+          "tests_per_million": 844.5,
+          "est_living_men": 1184,
+          "est_living_men_low": 324,
+          "est_living_men_high": 4315,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.57
         },
         {
@@ -12122,6 +13770,14 @@
           "share_of_known_pct": 23.3,
           "ftdna_denominator": 33301,
           "prevalence_pct": 0.042,
+          "prevalence_ci95_low": 0.025,
+          "prevalence_ci95_high": 0.0706,
+          "pop_millions": 335.0,
+          "tests_per_million": 99.4,
+          "est_living_men": 70418,
+          "est_living_men_low": 41875,
+          "est_living_men_high": 118255,
+          "is_diaspora": true,
           "enrichment_vs_s1194": 0.96
         },
         {
@@ -12130,6 +13786,14 @@
           "share_of_known_pct": 40.0,
           "ftdna_denominator": 57810,
           "prevalence_pct": 0.0415,
+          "prevalence_ci95_low": 0.0279,
+          "prevalence_ci95_high": 0.0618,
+          "pop_millions": 68.0,
+          "tests_per_million": 850.1,
+          "est_living_men": 14115,
+          "est_living_men_low": 9486,
+          "est_living_men_high": 21012,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.02
         },
         {
@@ -12138,6 +13802,14 @@
           "share_of_known_pct": 3.3,
           "ftdna_denominator": 6613,
           "prevalence_pct": 0.0302,
+          "prevalence_ci95_low": 0.0083,
+          "prevalence_ci95_high": 0.1102,
+          "pop_millions": 68.0,
+          "tests_per_million": 97.2,
+          "est_living_men": 10283,
+          "est_living_men_low": 2822,
+          "est_living_men_high": 37468,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.78
         },
         {
@@ -12146,6 +13818,14 @@
           "share_of_known_pct": 5.0,
           "ftdna_denominator": 17685,
           "prevalence_pct": 0.017,
+          "prevalence_ci95_low": 0.0058,
+          "prevalence_ci95_high": 0.0499,
+          "pop_millions": 84.0,
+          "tests_per_million": 210.5,
+          "est_living_men": 7125,
+          "est_living_men_low": 2436,
+          "est_living_men_high": 20958,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.33
         },
         {
@@ -12154,6 +13834,14 @@
           "share_of_known_pct": 3.3,
           "ftdna_denominator": 12255,
           "prevalence_pct": 0.0163,
+          "prevalence_ci95_low": 0.0045,
+          "prevalence_ci95_high": 0.0595,
+          "pop_millions": 10.5,
+          "tests_per_million": 1167.1,
+          "est_living_men": 857,
+          "est_living_men_low": 236,
+          "est_living_men_high": 3124,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.81
         },
         {
@@ -12162,6 +13850,14 @@
           "share_of_known_pct": 5.0,
           "ftdna_denominator": 22459,
           "prevalence_pct": 0.0134,
+          "prevalence_ci95_low": 0.0045,
+          "prevalence_ci95_high": 0.0393,
+          "pop_millions": 5.3,
+          "tests_per_million": 4237.5,
+          "est_living_men": 354,
+          "est_living_men_low": 119,
+          "est_living_men_high": 1041,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 0.72
         },
         {
@@ -12170,6 +13866,14 @@
           "share_of_known_pct": 1.7,
           "ftdna_denominator": 7447,
           "prevalence_pct": 0.0134,
+          "prevalence_ci95_low": 0.0024,
+          "prevalence_ci95_high": 0.076,
+          "pop_millions": 37.0,
+          "tests_per_million": 201.3,
+          "est_living_men": 2484,
+          "est_living_men_low": 444,
+          "est_living_men_high": 14060,
+          "is_diaspora": false,
           "enrichment_vs_s1194": 1.39
         },
         {
@@ -12178,6 +13882,14 @@
           "share_of_known_pct": 20.0,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         },
         {
@@ -12186,6 +13898,14 @@
           "share_of_known_pct": 1.7,
           "ftdna_denominator": null,
           "prevalence_pct": null,
+          "prevalence_ci95_low": null,
+          "prevalence_ci95_high": null,
+          "pop_millions": null,
+          "tests_per_million": null,
+          "est_living_men": null,
+          "est_living_men_low": null,
+          "est_living_men_high": null,
+          "is_diaspora": false,
           "enrichment_vs_s1194": null
         }
       ]

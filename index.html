@@ -41,7 +41,8 @@
             <div><strong>Clade / Subclade (Branch):</strong> A group of men who all inherited the same defining SNP mutation from one shared male ancestor (e.g., <code>R-S15363</code> is a branch inside <code>R-S1211</code>, which sits inside <code>R-S1194</code>).</div>
             <div><strong>Formed vs. TMRCA:</strong> <em>Formed</em> is when a branch first split off from its parent line. <em>TMRCA</em> (Time to Most Recent Common Ancestor) is when all surviving tested descendants last shared one common father.</div>
             <div><strong>Bottleneck vs. Starburst:</strong> A <em>Bottleneck</em> is a long stretch (Formed &rarr; TMRCA) where a line survived through only one unbroken father-to-son thread. A <em>Starburst</em> (polytomy) is one ancestor whose sons founded 4+ surviving branches at once.</div>
-            <div><strong>Adjusted Country Share (Prevalence):</strong> Divides a country's R-S1194 count by <em>total FTDNA testers in that country</em> — removing US/UK testing-volume bias so we see where R-S1194 is truly most concentrated.</div>
+            <div><strong>Adjusted Country Share (Prevalence):</strong> Divides a country's R-S1194 count by <em>total FTDNA testers in that country</em> — canceling out per-country testing rates (e.g., Ireland tests 44&times; more per capita than France) to show where R-S1194 is truly most concentrated.</div>
+            <div><strong>Est. Living Men (Pop-Weighted):</strong> Multiplies each country's Adjusted Share by its male population (~50% of national population) to estimate how many living men carry a branch today, accounting for <em>both</em> testing rate and country size.</div>
             <div><strong>STR Convergence:</strong> When two completely unrelated SNP branches (thousands of years apart) accidentally drift into similar Y-37 marker values by chance — a key reason Big Y SNP testing is essential.</div>
             <div><strong>68% Confidence Interval (CI):</strong> FTDNA's uncertainty range around a branch's estimated age. Wider ranges (often &plusmn;300 yrs in antiquity) blur sharp historical spikes unless you use lighter smoothing.</div>
             <div><strong>Palindromic Markers:</strong> Mirror-image multi-copy Y-STRs (<code>DYS459</code>, <code>DYS464</code>, <code>CDY</code>). A single copy-paste mutation can duplicate all three at once, artificially inflating FTDNA Genetic Distance (GD).</div>
@@ -519,16 +520,21 @@
             </div>
             <div class="controls-inline">
               <div class="seg-control" role="group" aria-label="Country metric mode">
-                <button type="button" id="mode-prev" class="seg-btn active" title="Out of every 100 men tested at FTDNA in that country, what % are R-S1194?">Adjusted Share (% of Country)</button>
-                <button type="button" id="mode-raw" class="seg-btn" title="Unadjusted headcount of testers who listed each country">Raw Tester Headcount</button>
+                <button type="button" id="mode-prev" class="seg-btn active" title="Out of every 100 men tested at FTDNA in that country, what % are R-S1194? Cancels out testing-rate differences.">Adjusted Share (%)</button>
+                <button type="button" id="mode-pop" class="seg-btn" title="Adjusted Share × country male population — accounts for both testing rate and country size to estimate total living men">Est. Living Men (Pop-Weighted)</button>
+                <button type="button" id="mode-raw" class="seg-btn" title="Unadjusted headcount of testers who listed each country">Raw Headcount</button>
               </div>
+              <label class="toggle-chip" id="geo-include-us-wrap" hidden title="Include United States diaspora estimate alongside European countries (excluded by default so its large diaspora scale does not compress European bars)">
+                <input type="checkbox" id="geo-include-us" />
+                <span>Include US diaspora</span>
+              </label>
             </div>
           </div>
 
-          <div class="how-to-read">
-            <strong>How to read "Adjusted Share":</strong> For example, <strong>1.58% in the Netherlands</strong> means roughly
-            1.6 out of every 100 Dutch Y-DNA testers at FTDNA belong to R-S1194 — about <strong>3&times; higher</strong> than the UK (0.51%)
-            or US (0.55%), even though the UK has more total testers because more British men have tested.
+          <div class="how-to-read" id="geo-how-to-read">
+            <strong>How to read "Adjusted Share":</strong> Dividing by each country's total FTDNA testers cancels out huge per-capita testing gaps
+            (e.g., Ireland tests <strong>4,238 kits/M</strong> vs. UK <strong>850/M</strong>, Netherlands <strong>131/M</strong>, France <strong>97/M</strong>, Belgium <strong>73/M</strong>).
+            <strong>1.58% in the Netherlands</strong> is ~3&times; higher than the UK (0.51%). Horizontal whiskers show the <strong>95% confidence range</strong> — wider bars mean smaller sample sizes (like Belgium, <em>n</em>=11).
           </div>
 
           <div class="grid-2">
@@ -538,9 +544,10 @@
                 <select id="geo-clade-select" aria-label="Select branch for country breakdown" class="select-input"></select>
               </div>
               <p class="small-note" id="geo-chart-sub">
-                Adjusted Share = (branch testers reporting country) &divide; (total FTDNA Y-DNA testers in that country). Removes US/UK testing-volume bias.
+                Adjusted Share = (branch testers reporting country) &divide; (total FTDNA Y-DNA testers in that country). Removes per-country testing-rate bias; whiskers show 95% Wilson confidence intervals.
               </p>
               <div id="geo-bar-chart" class="chart-stage-md"></div>
+              <p class="footnote" id="geo-chart-footnote"></p>
             </div>
 
             <div class="card">

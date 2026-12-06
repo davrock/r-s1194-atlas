@@ -251,8 +251,30 @@ def main():
             shot = app.send("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False})
             (VERIFY_DIR / "07-ancient-filtered.png").write_bytes(base64.b64decode(shot["data"]))
 
-            # C. Tab 3 heatmap + clade switch
-            app.eval("document.getElementById('tab-global').click(); document.getElementById('geo-clade-select').value = 'R-FGC71677'; document.getElementById('geo-clade-select').dispatchEvent(new Event('change'));")
+            # C. Tab 4 Adjusted Share 95% CI whiskers + Est. Living Men (Pop-Weighted) + heatmap
+            app.eval("document.getElementById('tab-global').click(); document.getElementById('panel-global').scrollIntoView({block:'start'});")
+            time.sleep(0.3)
+            ci_stems = app.eval("document.querySelectorAll('#geo-bar-chart line.ci-stem').length")
+            assert ci_stems >= 10, f"Expected >=10 CI whiskers in Adjusted Share mode, got {ci_stems}"
+            shot = app.send("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False})
+            (VERIFY_DIR / "08a-global-prev-ci.png").write_bytes(base64.b64decode(shot["data"]))
+
+            app.eval("document.getElementById('mode-pop').click(); document.getElementById('panel-global').scrollIntoView({block:'start'});")
+            time.sleep(0.25)
+            pop_title = app.eval("document.getElementById('geo-chart-title').textContent")
+            pop_stems = app.eval("document.querySelectorAll('#geo-bar-chart line.ci-stem').length")
+            assert "Estimated Living Male Carriers" in pop_title and pop_stems >= 10, f"Pop-weighted mode failed: {pop_title}, stems={pop_stems}"
+            shot = app.send("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False})
+            (VERIFY_DIR / "08b-global-pop-weighted.png").write_bytes(base64.b64decode(shot["data"]))
+
+            # Also verify Include US diaspora toggle
+            app.eval("document.getElementById('geo-include-us').click();")
+            time.sleep(0.2)
+            us_title = app.eval("document.getElementById('geo-chart-title').textContent")
+            assert "Europe + US Diaspora" in us_title, f"US diaspora toggle failed: {us_title}"
+            app.eval("document.getElementById('geo-include-us').click();")
+
+            app.eval("document.getElementById('mode-prev').click(); document.getElementById('geo-clade-select').value = 'R-FGC71677'; document.getElementById('geo-clade-select').dispatchEvent(new Event('change'));")
             time.sleep(0.25)
             fgc_title = app.eval("document.getElementById('geo-chart-title').textContent")
             print(f"Global clade switch check: {fgc_title}")

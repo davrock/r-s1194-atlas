@@ -64,6 +64,16 @@ def main():
     assert len(d["phylogeny"]["bottlenecks"]) >= 5, "Missing bottlenecks!"
     assert len(d["str_triage"]["convergence_matrix"]) == 49, "Expected 7x7=49 convergence matrix cells!"
 
+    # 5. Country Wilson CI, testing rate & population-weighted living men sanity
+    root_countries = {c["country"]: c for c in mc["R-S1194"]["countries"]}
+    for cname in ("Netherlands", "Germany", "France", "United Kingdom", "Belgium", "Ireland", "United States"):
+        c = root_countries[cname]
+        assert c["prevalence_ci95_low"] <= c["prevalence_pct"] <= c["prevalence_ci95_high"], f"Bad CI for {cname}"
+        assert c["tests_per_million"] > 0 and c["est_living_men"] > 0, f"Missing rate/est_living_men for {cname}"
+    assert root_countries["United States"]["is_diaspora"] is True
+    assert root_countries["Germany"]["is_diaspora"] is False
+    assert root_countries["Germany"]["est_living_men"] > root_countries["United Kingdom"]["est_living_men"] > root_countries["Ireland"]["est_living_men"]
+
     print(
         f"PASS: All integrity & EU GDPR zero-PII checks passed!\n"
         f"  Discover v{meta['discover_tree_version']}: {root_n} global Big Y testers across {meta['discover_clades_loaded']} clades\n"

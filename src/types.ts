@@ -91,6 +91,14 @@ export interface CountryStat {
   share_of_known_pct: number;
   ftdna_denominator: number | null;
   prevalence_pct: number | null;
+  prevalence_ci95_low: number | null;
+  prevalence_ci95_high: number | null;
+  pop_millions: number | null;
+  tests_per_million: number | null;
+  est_living_men: number | null;
+  est_living_men_low: number | null;
+  est_living_men_high: number | null;
+  is_diaspora: boolean;
   enrichment_vs_s1194: number | null;
 }
 

@@ -9,15 +9,36 @@ export function initGlobalGapModule(
 ) {
   const selectEl = document.getElementById('geo-clade-select') as HTMLSelectElement;
   const btnPrev = document.getElementById('mode-prev') as HTMLButtonElement;
+  const btnPop = document.getElementById('mode-pop') as HTMLButtonElement;
   const btnRaw = document.getElementById('mode-raw') as HTMLButtonElement;
+  const includeUsWrap = document.getElementById('geo-include-us-wrap') as HTMLElement | null;
+  const includeUsChk = document.getElementById('geo-include-us') as HTMLInputElement | null;
+  const howToReadEl = document.getElementById('geo-how-to-read');
   const titleEl = document.getElementById('geo-chart-title')!;
   const subEl = document.getElementById('geo-chart-sub')!;
+  const footEl = document.getElementById('geo-chart-footnote');
   const tableBody = document.querySelector('#global-matrix-table tbody')!;
 
-  let mode: 'prev' | 'raw' = 'prev';
+  let mode: 'prev' | 'pop' | 'raw' = 'prev';
+  let includeUsDiaspora = false;
   let selectedCladeKey = data.major_clades[0]?.clade || 'R-S1194';
 
   const cladeMap = new Map<string, MajorClade>(data.major_clades.map((c) => [c.clade, c]));
+
+  function fmtMen(n: number | null): string {
+    if (n === null || n === undefined) return '—';
+    if (n >= 1_000_000) return `~${(n / 1_000_000).toFixed(2)}M`;
+    if (n >= 10_000) return `~${Math.round(n / 1_000)}k`;
+    if (n >= 1_000) return `~${(n / 1_000).toFixed(1)}k`;
+    return `~${n.toLocaleString()}`;
+  }
+
+  function fmtAxisMen(v: number): string {
+    if (v === 0) return '0';
+    if (v >= 1_000_000) return `${(v / 1_000_000).toFixed(1)}M`;
+    if (v >= 1_000) return `${Math.round(v / 1_000)}k`;
+    return String(v);
+  }
 
   // Populate clade selector
   selectEl.innerHTML = data.major_clades
@@ -38,6 +59,14 @@ export function initGlobalGapModule(
         .sort((a, b) => (b.prevalence_pct ?? 0) - (a.prevalence_pct ?? 0))
         .slice(0, 12);
     }
+    if (mode === 'pop') {
+      const eligible = clade.countries.filter(
+        (c) => c.est_living_men !== null && c.count >= 1 && (includeUsDiaspora || !c.is_diaspora),
+      );
+      return [...eligible]
+        .sort((a, b) => (b.est_living_men ?? 0) - (a.est_living_men ?? 0))
+        .slice(0, 13);
+    }
     return [...clade.countries]
       .filter((c) => c.count > 0)
       .sort((a, b) => b.count - a.count)
@@ -48,18 +77,60 @@ export function initGlobalGapModule(
     const clade = cladeMap.get(selectedCladeKey) || data.major_clades[0];
     if (!clade) return;
 
+    if (includeUsWrap) {
+      includeUsWrap.hidden = mode !== 'pop';
+      includeUsWrap.style.display = mode === 'pop' ? '' : 'none';
+    }
+
     const rows = pickCountries(clade);
+    const usEntry = clade.countries.find((c) => c.is_diaspora && c.est_living_men !== null);
     const container = document.getElementById('geo-bar-chart')!;
     container.innerHTML = '';
 
     if (mode === 'prev') {
       titleEl.textContent = `${clade.clade} Adjusted Share by Country (${clade.global_bigy_testers.toLocaleString()} Global Kits)`;
       subEl.innerHTML =
-        'Adjusted Share = (branch testers reporting country) &divide; (total FTDNA Y-DNA testers in that country). Removes US/UK testing-volume bias.';
+        'Adjusted Share = (branch testers reporting country) &divide; (total FTDNA Y-DNA testers in that country). Cancels out per-country testing rates; whiskers show 95% Wilson confidence intervals.';
+      if (howToReadEl) {
+        howToReadEl.innerHTML =
+          '<strong>How to read "Adjusted Share":</strong> Dividing by each country\'s total FTDNA testers cancels out huge per-capita testing gaps ' +
+          '(Ireland tests <strong>4,238 kits/M</strong> vs. UK <strong>850/M</strong>, Netherlands <strong>131/M</strong>, France <strong>97/M</strong>, Belgium <strong>73/M</strong>). ' +
+          '<strong>1.58% in the Netherlands</strong> is ~3&times; higher than the UK (0.51%). Horizontal whiskers show the <strong>95% confidence range</strong> — wider bars mean smaller sample sizes (like Belgium, <em>n</em>=11).';
+      }
+      if (footEl) {
+        footEl.innerHTML =
+          '<strong>Hover any bar</strong> to see exact 95% confidence bounds and each country\'s FTDNA testing rate (kits per million people). ' +
+          'Note: countries are self-reported Earliest Known Ancestors (often diaspora-heavy for UK/Ireland/Germany).';
+      }
+    } else if (mode === 'pop') {
+      titleEl.textContent = `${clade.clade} Estimated Living Male Carriers (${includeUsDiaspora ? 'Europe + US Diaspora' : 'European Countries'})`;
+      subEl.innerHTML =
+        'Est. Living Men = Adjusted Share (%) &times; national male population (~50% of total pop). Accounts for <strong>both</strong> per-country testing rates and country population size; whiskers show 95% CI.';
+      if (howToReadEl) {
+        howToReadEl.innerHTML =
+          '<strong>How to read "Est. Living Men":</strong> This multiplies each country\'s testing-adjusted share by its male population to estimate where the largest <em>total numbers</em> of living carriers reside. ' +
+          'For R-S1194 overall, <strong>Germany (~275k)</strong>, <strong>UK (~173k)</strong>, and <strong>France (~165k)</strong> lead Europe (France jumps from 32 raw kits to #3 because it tests at only 97 kits/M), ' +
+          'while heavily tested <strong>Ireland (4,238/M)</strong> drops to ~6.1k living men.';
+      }
+      if (footEl) {
+        const usNote = usEntry
+          ? `<strong>US Diaspora note:</strong> United States (${usEntry.count.toLocaleString()} kits listing US as earliest known ancestor, ${usEntry.tests_per_million?.toFixed(0)}/M) yields a rough diaspora estimate of <strong>${fmtMen(usEntry.est_living_men)}</strong> living men (${fmtMen(usEntry.est_living_men_low)}–${fmtMen(usEntry.est_living_men_high)}) — separated from European homelands by default because ~66% of testers leave origin blank or enter a European country.`
+          : '<strong>Caveat:</strong> Small-sample countries (wide whiskers) and legally restricted testing markets (like France) carry extra regional sampling uncertainty.';
+        footEl.innerHTML = `${usNote} <span class="muted">Populations: UN/Eurostat 2024–25; male share ~50%.</span>`;
+      }
     } else {
       titleEl.textContent = `${clade.clade} Raw Tester Headcount by Country (${clade.global_known_origin.toLocaleString()} with Country Listed)`;
       subEl.innerHTML =
-        'Unadjusted headcounts naturally favor countries with the largest DNA testing populations (especially the US and UK).';
+        'Unadjusted headcounts strongly favor countries with high per-capita DNA testing rates (Ireland 4,238/M, Sweden 1,167/M, UK 850/M) over under-tested continental countries (France 97/M, Belgium 73/M).';
+      if (howToReadEl) {
+        howToReadEl.innerHTML =
+          '<strong>How to read "Raw Headcount":</strong> This is simply the unadjusted count of kits listing each Earliest Known Ancestor country. ' +
+          'Hover any bar to see that country\'s <strong>FTDNA testing rate per million people</strong> — switch to <em>Adjusted Share</em> or <em>Est. Living Men</em> to remove testing-volume distortion.';
+      }
+      if (footEl) {
+        footEl.innerHTML =
+          '<strong>Note:</strong> England and Scotland appear separately alongside United Kingdom in FTDNA raw country lists, whereas Adjusted Share and Est. Living Men use sovereign-country FTDNA denominators (no double-counting).';
+      }
     }
 
     if (rows.length === 0) {
@@ -67,9 +138,10 @@ export function initGlobalGapModule(
       return;
     }
 
+    const showWhiskers = mode === 'prev' || mode === 'pop';
     const W = Math.max(container.clientWidth || 520, 340);
     const rowH = 26;
-    const m = { top: 10, right: 112, bottom: 32, left: 118 };
+    const m = { top: showWhiskers ? 24 : 10, right: 126, bottom: 32, left: 122 };
     const H = Math.max(rows.length * rowH + m.top + m.bottom, 220);
 
     const svg = d3
@@ -79,14 +151,42 @@ export function initGlobalGapModule(
       .style('width', '100%')
       .style('height', 'auto');
 
-    const valOf = (d: CountryStat) => (mode === 'prev' ? (d.prevalence_pct ?? 0) : d.count);
-    const xMax = d3.max(rows, valOf) || 1;
-    const x = d3.scaleLinear().domain([0, xMax * 1.08]).nice().range([m.left, W - m.right]);
+    const valOf = (d: CountryStat) => {
+      if (mode === 'prev') return d.prevalence_pct ?? 0;
+      if (mode === 'pop') return d.est_living_men ?? 0;
+      return d.count;
+    };
+    const lowOf = (d: CountryStat) => {
+      if (mode === 'prev') return d.prevalence_ci95_low ?? valOf(d);
+      if (mode === 'pop') return d.est_living_men_low ?? valOf(d);
+      return valOf(d);
+    };
+    const highOf = (d: CountryStat) => {
+      if (mode === 'prev') return d.prevalence_ci95_high ?? valOf(d);
+      if (mode === 'pop') return d.est_living_men_high ?? valOf(d);
+      return valOf(d);
+    };
+
+    const xMax = d3.max(rows, (d) => (showWhiskers ? Math.max(valOf(d), highOf(d)) : valOf(d))) || 1;
+    const x = d3.scaleLinear().domain([0, xMax * 1.06]).nice().range([m.left, W - m.right]);
     const y = d3
       .scaleBand<string>()
       .domain(rows.map((d) => d.country))
       .range([m.top, H - m.bottom])
       .padding(0.24);
+
+    if (showWhiskers) {
+      const lg = svg.append('g').attr('transform', `translate(${m.left}, 11)`);
+      lg.append('line').attr('x1', 0).attr('x2', 18).attr('y1', -3).attr('y2', -3).attr('stroke', '#0f172a').attr('stroke-width', 1.6);
+      lg.append('line').attr('x1', 0).attr('x2', 0).attr('y1', -7).attr('y2', 1).attr('stroke', '#0f172a').attr('stroke-width', 1.6);
+      lg.append('line').attr('x1', 18).attr('x2', 18).attr('y1', -7).attr('y2', 1).attr('stroke', '#0f172a').attr('stroke-width', 1.6);
+      lg.append('text')
+        .attr('x', 24)
+        .attr('y', 0)
+        .attr('font-size', 10)
+        .attr('fill', '#475569')
+        .text('95% Wilson confidence range (wider = smaller sample size)');
+    }
 
     // Subtle vertical gridlines
     svg
@@ -104,6 +204,31 @@ export function initGlobalGapModule(
 
     const fillColor = clade.clade === 'R-S1194' ? '#1d4ed8' : clade.color || '#1d4ed8';
 
+    const buildTooltip = (d: CountryStat) => {
+      const denomStr = d.ftdna_denominator ? d.ftdna_denominator.toLocaleString() : '—';
+      const prevStr = d.prevalence_pct !== null ? `${d.prevalence_pct.toFixed(3)}%` : '—';
+      const prevCiStr =
+        d.prevalence_ci95_low !== null && d.prevalence_ci95_high !== null
+          ? ` <span style="color:#94a3b8;">(95% CI: ${d.prevalence_ci95_low.toFixed(2)}%–${d.prevalence_ci95_high.toFixed(2)}%)</span>`
+          : '';
+      const estStr =
+        d.est_living_men !== null
+          ? `<br/>Est. living male carriers: <strong>${fmtMen(d.est_living_men)}</strong> <span style="color:#94a3b8;">(${fmtMen(d.est_living_men_low)}–${fmtMen(d.est_living_men_high)})</span>`
+          : '';
+      const rateStr =
+        d.tests_per_million !== null
+          ? `<br/>FTDNA testing rate: <strong>${Math.round(d.tests_per_million).toLocaleString()} kits / 1M pop</strong>${d.pop_millions ? ` (pop. ${d.pop_millions.toFixed(1)}M)` : ''}`
+          : '';
+      const diasporaTag = d.is_diaspora ? ' <span style="color:#cbd5e1;">(diaspora bucket)</span>' : '';
+      const enrichStr =
+        d.enrichment_vs_s1194 !== null && clade.clade !== 'R-S1194'
+          ? `<br/>Enrichment vs. R-S1194: <strong>${d.enrichment_vs_s1194.toFixed(2)}&times;</strong>`
+          : '';
+      return `<strong>${d.country}</strong>${diasporaTag} (${clade.clade})<br/>
+        Adjusted share: <strong>${prevStr}</strong>${prevCiStr}${estStr}${rateStr}<br/>
+        Clade testers: <strong>${d.count.toLocaleString()}</strong> of ${denomStr} FTDNA country kits (${d.share_of_known_pct.toFixed(1)}% of known)${enrichStr}`;
+    };
+
     svg
       .selectAll('rect.bar')
       .data(rows)
@@ -114,49 +239,87 @@ export function initGlobalGapModule(
       .attr('width', (d) => Math.max(2, x(valOf(d)) - m.left))
       .attr('height', y.bandwidth())
       .attr('rx', 3)
-      .attr('fill', fillColor)
-      .attr('fill-opacity', 0.88)
+      .attr('fill', (d) => (mode === 'pop' && d.is_diaspora ? '#64748b' : fillColor))
+      .attr('fill-opacity', (d) => (mode === 'pop' && d.is_diaspora ? 0.65 : 0.85))
+      .attr('stroke', (d) => (mode === 'pop' && d.is_diaspora ? '#334155' : 'none'))
+      .attr('stroke-dasharray', (d) => (mode === 'pop' && d.is_diaspora ? '4,3' : null))
       .style('cursor', 'pointer')
-      .on('mousemove', (ev, d) => {
-        const denomStr = d.ftdna_denominator ? d.ftdna_denominator.toLocaleString() : '—';
-        const prevStr = d.prevalence_pct !== null ? `${d.prevalence_pct.toFixed(3)}%` : '—';
-        const enrichStr =
-          d.enrichment_vs_s1194 !== null && clade.clade !== 'R-S1194'
-            ? `<br/>Enrichment vs. R-S1194: <strong>${d.enrichment_vs_s1194.toFixed(2)}&times;</strong>`
-            : '';
-        showTip(
-          ev,
-          `<strong>${d.country}</strong> (${clade.clade})<br/>
-           Normalized prevalence: <strong>${prevStr}</strong><br/>
-           Clade testers: <strong>${d.count.toLocaleString()}</strong> of ${denomStr} FTDNA country kits<br/>
-           Share of known origin: ${d.share_of_known_pct.toFixed(1)}%${enrichStr}`,
-        );
-      })
+      .on('mousemove', (ev, d) => showTip(ev, buildTooltip(d)))
       .on('mouseleave', hideTip);
 
-    // Value labels on right of each bar
+    // 95% Wilson CI whiskers in Adjusted Share and Est. Living Men modes
+    if (showWhiskers) {
+      const gCi = svg.append('g').attr('class', 'ci-whiskers').style('pointer-events', 'none');
+      const capHalf = Math.min(4.5, y.bandwidth() * 0.28);
+
+      gCi
+        .selectAll('line.ci-stem')
+        .data(rows)
+        .join('line')
+        .attr('class', 'ci-stem')
+        .attr('x1', (d) => x(lowOf(d)))
+        .attr('x2', (d) => x(highOf(d)))
+        .attr('y1', (d) => y(d.country)! + y.bandwidth() / 2)
+        .attr('y2', (d) => y(d.country)! + y.bandwidth() / 2)
+        .attr('stroke', '#0f172a')
+        .attr('stroke-opacity', 0.72)
+        .attr('stroke-width', 1.6);
+
+      gCi
+        .selectAll('line.ci-cap-lo')
+        .data(rows)
+        .join('line')
+        .attr('class', 'ci-cap-lo')
+        .attr('x1', (d) => x(lowOf(d)))
+        .attr('x2', (d) => x(lowOf(d)))
+        .attr('y1', (d) => y(d.country)! + y.bandwidth() / 2 - capHalf)
+        .attr('y2', (d) => y(d.country)! + y.bandwidth() / 2 + capHalf)
+        .attr('stroke', '#0f172a')
+        .attr('stroke-opacity', 0.72)
+        .attr('stroke-width', 1.5);
+
+      gCi
+        .selectAll('line.ci-cap-hi')
+        .data(rows)
+        .join('line')
+        .attr('class', 'ci-cap-hi')
+        .attr('x1', (d) => x(highOf(d)))
+        .attr('x2', (d) => x(highOf(d)))
+        .attr('y1', (d) => y(d.country)! + y.bandwidth() / 2 - capHalf)
+        .attr('y2', (d) => y(d.country)! + y.bandwidth() / 2 + capHalf)
+        .attr('stroke', '#0f172a')
+        .attr('stroke-opacity', 0.72)
+        .attr('stroke-width', 1.5);
+    }
+
+    // Value labels positioned cleanly past bar (and past upper CI whisker when shown)
     svg
       .selectAll('text.val-lbl')
       .data(rows)
       .join('text')
       .attr('class', 'val-lbl')
-      .attr('x', (d) => x(valOf(d)) + 6)
+      .attr('x', (d) => x(showWhiskers ? Math.max(valOf(d), highOf(d)) : valOf(d)) + 7)
       .attr('y', (d) => y(d.country)! + y.bandwidth() / 2)
       .attr('dominant-baseline', 'middle')
-      .attr('font-size', 11)
+      .attr('font-size', 10.8)
       .attr('font-family', 'ui-monospace, SFMono-Regular, Menlo, monospace')
       .attr('fill', '#334155')
-      .text((d) =>
-        mode === 'prev'
-          ? `${(d.prevalence_pct ?? 0).toFixed(2)}% (n=${d.count})`
-          : `${d.count.toLocaleString()} (${d.share_of_known_pct.toFixed(1)}%)`,
-      );
+      .text((d) => {
+        if (mode === 'prev') return `${(d.prevalence_pct ?? 0).toFixed(2)}% (n=${d.count})`;
+        if (mode === 'pop') return `${fmtMen(d.est_living_men)} (n=${d.count})`;
+        return `${d.count.toLocaleString()} (${d.share_of_known_pct.toFixed(1)}%)`;
+      });
 
     // Axes
     svg
       .append('g')
       .attr('transform', `translate(${m.left},0)`)
-      .call(d3.axisLeft(y).tickSize(0))
+      .call(
+        d3
+          .axisLeft(y)
+          .tickSize(0)
+          .tickFormat((c) => (mode === 'pop' && c === 'United States' ? 'United States*' : c)),
+      )
       .call((g) => g.select('.domain').attr('stroke', '#cbd5e1'))
       .call((g) =>
         g
@@ -174,7 +337,11 @@ export function initGlobalGapModule(
         d3
           .axisBottom(x)
           .ticks(5)
-          .tickFormat((d) => (mode === 'prev' ? `${Number(d).toFixed(1)}%` : String(d))),
+          .tickFormat((d) => {
+            if (mode === 'prev') return `${Number(d).toFixed(1)}%`;
+            if (mode === 'pop') return fmtAxisMen(Number(d));
+            return String(d);
+          }),
       )
       .call((g) => g.select('.domain').attr('stroke', '#cbd5e1'))
       .call((g) => g.selectAll('text').attr('font-size', 10.5).attr('fill', '#64748b'));
@@ -541,17 +708,20 @@ export function initGlobalGapModule(
     renderGeoChart();
   });
 
-  btnPrev.addEventListener('click', () => {
-    mode = 'prev';
-    btnPrev.classList.add('active');
-    btnRaw.classList.remove('active');
+  function setMode(next: 'prev' | 'pop' | 'raw') {
+    mode = next;
+    btnPrev.classList.toggle('active', mode === 'prev');
+    btnPop.classList.toggle('active', mode === 'pop');
+    btnRaw.classList.toggle('active', mode === 'raw');
     renderGeoChart();
-  });
+  }
 
-  btnRaw.addEventListener('click', () => {
-    mode = 'raw';
-    btnRaw.classList.add('active');
-    btnPrev.classList.remove('active');
+  btnPrev.addEventListener('click', () => setMode('prev'));
+  btnPop.addEventListener('click', () => setMode('pop'));
+  btnRaw.addEventListener('click', () => setMode('raw'));
+
+  includeUsChk?.addEventListener('change', () => {
+    includeUsDiaspora = Boolean(includeUsChk.checked);
     renderGeoChart();
   });
 
