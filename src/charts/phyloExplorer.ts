@@ -125,11 +125,11 @@ export function initPhyloExplorerModule(
         <span class="badge-neutral">${n.testers.toLocaleString()} global Big Y (${share}%)</span>
       </div>
       <div class="detail-kv">
-        <span>Parent Clade</span><span>${n.parent ? `<code>${n.parent}</code>` : 'Root (R-S1194)'}</span>
-        <span>Formed &rarr; TMRCA</span><span><strong>${fmtYear(n.formed_mean)}</strong> &rarr; <strong>${fmtYear(n.tmrca_mean)}</strong></span>
-        <span>Bottleneck Block</span><span><strong>${botLabel}</strong></span>
-        <span>Defining SNPs</span><span><strong>${n.variants_count}</strong> variants${rateNote}</span>
-        <span>Direct Child Clades</span><span><strong>${n.child_count}</strong>${n.child_count >= 4 ? ' <span class="badge-accent">Starburst</span>' : ''}</span>
+        <span>Parent Branch</span><span>${n.parent ? `<code>${n.parent}</code>` : 'Root (R-S1194)'}</span>
+        <span>Formed &rarr; Shared Ancestor</span><span><strong>${fmtYear(n.formed_mean)}</strong> &rarr; <strong>${fmtYear(n.tmrca_mean)}</strong></span>
+        <span>Years Without Split</span><span><strong>${botLabel}</strong></span>
+        <span>Defining SNPs</span><span><strong>${n.variants_count}</strong> mutations${rateNote}</span>
+        <span>Direct Child Branches</span><span><strong>${n.child_count}</strong>${n.child_count >= 4 ? ' <span class="badge-accent">Founder Starburst</span>' : ''}</span>
         <span>Tree Depth</span><span>Level ${n.depth} below R-S1194</span>
       </div>
       <div style="margin-top:0.65rem;display:flex;gap:0.5rem;flex-wrap:wrap;">

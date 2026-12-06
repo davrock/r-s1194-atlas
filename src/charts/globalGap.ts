@@ -53,13 +53,13 @@ export function initGlobalGapModule(
     container.innerHTML = '';
 
     if (mode === 'prev') {
-      titleEl.textContent = `${clade.clade} Normalized Prevalence by Country (${clade.global_bigy_testers.toLocaleString()} Global Kits)`;
+      titleEl.textContent = `${clade.clade} Adjusted Share by Country (${clade.global_bigy_testers.toLocaleString()} Global Kits)`;
       subEl.innerHTML =
-        'Prevalence = (clade testers reporting country) &divide; (total FTDNA Y-DNA testers reporting that country). Eliminates US/UK testing-volume skew.';
+        'Adjusted Share = (branch testers reporting country) &divide; (total FTDNA Y-DNA testers in that country). Removes US/UK testing-volume bias.';
     } else {
-      titleEl.textContent = `${clade.clade} Raw Tester Counts by Reported Country (${clade.global_known_origin.toLocaleString()} with Known Origin)`;
+      titleEl.textContent = `${clade.clade} Raw Tester Headcount by Country (${clade.global_known_origin.toLocaleString()} with Country Listed)`;
       subEl.innerHTML =
-        'Raw FTDNA Discover counts reflect both true lineage frequency and country-level testing volume (especially US, England, Scotland, Ireland).';
+        'Unadjusted headcounts naturally favor countries with the largest DNA testing populations (especially the US and UK).';
     }
 
     if (rows.length === 0) {

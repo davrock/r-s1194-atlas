@@ -96,17 +96,17 @@ export function initLttModule(
     if (titleEl) {
       titleEl.textContent =
         metricMode === 'rate'
-          ? 'Per-Lineage Diversification Rate λ(t) (% of Active Branches Splitting / Century)'
-          : 'Clade Splits per Century (FTDNA Discover v2026.11.29)';
+          ? 'Growth Rate per Branch λ(t) — % of Existing Branches Splitting Each Century'
+          : 'New SNP Branches Formed per Century (FTDNA Discover v2026.11.29)';
     }
     if (badgeEl) {
-      const mPrefix = metricMode === 'rate' ? 'Normalized by active lineages (shown once ≥10 clades) · ' : '';
+      const mPrefix = metricMode === 'rate' ? 'Normalized by active branches (shown once ≥10 exist) · ' : '';
       badgeEl.textContent =
         smoothMode === 'ci'
-          ? `${mPrefix}Full 68% CI Gaussian`
+          ? `${mPrefix}Smoothed by FTDNA's full 68% uncertainty`
           : smoothMode === 'light'
-            ? `${mPrefix}Light 100-yr Gaussian (reveals Roman Optimum & 300 CE pulses)`
-            : `${mPrefix}Un-smoothed point TMRCAs`;
+            ? `${mPrefix}Light 100-yr smoothing (reveals Roman Optimum & 300 CE pulses)`
+            : `${mPrefix}Exact un-smoothed century counts`;
     }
   }
 

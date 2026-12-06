@@ -203,9 +203,9 @@ function hydrateLookup(
           <strong>Closest Ancient DNA Cousins</strong> (sharing <code>${nearest.sharedSnp}</code>): ${ancList || '—'}
         </div>
         <div class="lookup-actions">
-          <button type="button" class="btn-primary" data-act="phylo" data-val="${c.clade}">Zoom in 349-Clade Sunburst &rarr;</button>
-          <button type="button" class="btn-secondary" data-act="global" data-val="${featured.clade}">Inspect ${featured.clade} Countries &amp; Gap &rarr;</button>
-          <button type="button" class="btn-secondary" data-act="ancient" data-val="${c.major_clade}" data-sample="${nearest.samples[0]?.code || ''}">View Ancient Cousins &rarr;</button>
+          <button type="button" class="btn-primary" data-act="phylo" data-val="${c.clade}">Zoom on Branch Wheel &rarr;</button>
+          <button type="button" class="btn-secondary" data-act="global" data-val="${featured.clade}">See ${featured.clade} Countries &amp; Missing Testers &rarr;</button>
+          <button type="button" class="btn-secondary" data-act="ancient" data-val="${c.major_clade}" data-sample="${nearest.samples[0]?.code || ''}">See Ancient Cousins on Map &rarr;</button>
           <a class="btn-ghost" href="https://discover.familytreedna.com/y-dna/${c.clade}/story" target="_blank" rel="noopener">FTDNA Discover &nearr;</a>
         </div>
       </div>
@@ -343,12 +343,22 @@ function hydrateOverview(
     });
   }
 
-  document.querySelectorAll<HTMLElement>('.guide-card[data-jump-tab]').forEach((btn) => {
+  document.querySelectorAll<HTMLElement>('.guide-card[data-jump-tab], .next-tab-btn[data-jump-tab]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const idx = Number(btn.dataset.jumpTab);
       onJumpTab(idx);
       document.querySelector('.main-content')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
+  });
+
+  const glossPanel = document.getElementById('glossary-panel');
+  const glossToggle = document.getElementById('glossary-toggle-btn');
+  const glossClose = document.getElementById('glossary-close-btn');
+  glossToggle?.addEventListener('click', () => {
+    if (glossPanel) glossPanel.hidden = !glossPanel.hidden;
+  });
+  glossClose?.addEventListener('click', () => {
+    if (glossPanel) glossPanel.hidden = true;
   });
 }
 
