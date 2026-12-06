@@ -18,9 +18,9 @@
           <p class="eyebrow">Y-DNA Haplogroup R1b-L151 &gt; R-S1194 &bull; Live FTDNA Discover + Project Companion</p>
           <h1>R-S1194 Global Phylogeny, Diversification &amp; Ancient DNA Atlas</h1>
           <p class="subtitle">
-            Four cross-clade quantitative analyses built from all <strong id="hdr-global-testers">2,610</strong> global
-            FTDNA Public Haplotree testers (Discover <span id="hdr-tree-ver">v2026.11.29</span>) joined against the live
-            R-S1194 group project chart — complementing, not duplicating, FTDNA Discover.
+            Five cross-clade quantitative analyses built from all <strong id="hdr-global-testers">2,610</strong> global
+            FTDNA Public Haplotree testers (Discover <span id="hdr-tree-ver">v2026.11.29</span>) alongside anonymized
+            R-S1194 project summaries — complementing, not duplicating, FTDNA Discover.
           </p>
         </div>
         <div class="header-actions">
@@ -119,26 +119,31 @@
               <div class="branch-mini-grid" id="overview-branches"></div>
             </div>
 
-            <div class="guide-grid" aria-label="Quick guide to the four tabs">
+            <div class="guide-grid" aria-label="Quick guide to the five tabs">
               <button type="button" class="guide-card" data-jump-tab="0">
                 <span class="guide-num">Tab 1</span>
                 <strong>When did branches boom or stall?</strong>
-                <span>Timeline of when the 349 branches split (2900 BCE–1500 CE)</span>
+                <span>LTT splits + per-lineage rate &lambda;(t) across 349 clades</span>
               </button>
               <button type="button" class="guide-card" data-jump-tab="1">
                 <span class="guide-num">Tab 2</span>
-                <strong>Where were ancient R-S1194 men buried?</strong>
-                <span>Interactive 40-burial European map + BAM errata</span>
+                <strong>Tree, Starbursts &amp; Bottlenecks</strong>
+                <span>Zoomable 349-clade sunburst + 4,300-yr sleeper blocks</span>
               </button>
               <button type="button" class="guide-card" data-jump-tab="2">
                 <span class="guide-num">Tab 3</span>
-                <strong>Where do the 2,610 live — &amp; who's missing?</strong>
-                <span>True country concentration + 2,294 unrecruited Big Y kits</span>
+                <strong>Where were ancient R-S1194 men buried?</strong>
+                <span>Interactive 40-burial European map + BAM errata</span>
               </button>
               <button type="button" class="guide-card" data-jump-tab="3">
                 <span class="guide-num">Tab 4</span>
-                <strong>Big Y Upgrade Helper (Optional STR Lab)</strong>
-                <span>Local Y-37 self-check + anonymized holding-bucket summary</span>
+                <strong>Where do the 2,610 live — &amp; who's missing?</strong>
+                <span>True country concentration + 2,294 unrecruited Big Y</span>
+              </button>
+              <button type="button" class="guide-card" data-jump-tab="4">
+                <span class="guide-num">Tab 5</span>
+                <strong>Big Y Upgrade Helper &amp; Convergence</strong>
+                <span>7&times;7 STR convergence proof + local Y-37 self-check</span>
               </button>
             </div>
           </div>
@@ -148,16 +153,19 @@
       <div class="container nav-wrap">
         <div class="tablist" role="tablist" aria-label="R-S1194 Atlas modules">
           <button type="button" role="tab" id="tab-ltt" aria-selected="true" data-panel="panel-ltt">
-            1. Branch Boom &amp; Bottlenecks
+            1. Branch Boom &amp; Rate &lambda;(t)
+          </button>
+          <button type="button" role="tab" id="tab-phylo" aria-selected="false" data-panel="panel-phylo">
+            2. Tree, Starbursts &amp; Bottlenecks
           </button>
           <button type="button" role="tab" id="tab-ancient" aria-selected="false" data-panel="panel-ancient">
-            2. Ancient DNA Map &amp; Errata
+            3. Ancient DNA Map &amp; Errata
           </button>
           <button type="button" role="tab" id="tab-global" aria-selected="false" data-panel="panel-global">
-            3. Countries &amp; Missing Testers
+            4. Countries &amp; Missing Testers
           </button>
           <button type="button" role="tab" id="tab-str" aria-selected="false" data-panel="panel-str">
-            4. Big Y Upgrade Helper
+            5. Big Y Helper &amp; Convergence
           </button>
         </div>
       </div>
@@ -177,6 +185,10 @@
               </p>
             </div>
             <div class="controls-inline">
+              <div class="seg-control" role="group" aria-label="LTT Y-axis metric">
+                <button type="button" id="ltt-metric-splits" class="seg-btn active">Total Splits / Century</button>
+                <button type="button" id="ltt-metric-rate" class="seg-btn">Per-Lineage Rate &lambda;(t)</button>
+              </div>
               <div class="seg-control" role="group" aria-label="LTT smoothing bandwidth">
                 <button type="button" id="ltt-smooth-ci" class="seg-btn active">Full 68% CI</button>
                 <button type="button" id="ltt-smooth-light" class="seg-btn">Light 100-yr (Pulses)</button>
@@ -201,15 +213,15 @@
 
           <div class="card chart-card">
             <div class="chart-title-row">
-              <h3>Clade Splits per Century (FTDNA Discover v2026.11.29)</h3>
-              <span class="badge-neutral" id="ltt-mode-badge">Gaussian kernel weighted by each clade's full 68% CI</span>
+              <h3 id="ltt-chart-title">Clade Splits per Century (FTDNA Discover v2026.11.29)</h3>
+              <span class="badge-neutral" id="ltt-mode-badge">Full 68% CI Gaussian</span>
             </div>
             <div id="ltt-chart" class="chart-stage"></div>
             <p class="footnote">
-              <strong>Methodological note:</strong> <em>Full 68% CI</em> spreads each clade's point TMRCA across its full FTDNA Discover
-              68% confidence interval (&sigma; = (youngest<sub>68</sub> &minus; oldest<sub>68</sub>)/2, averaging ~&plusmn;339 yr in 400 BCE–400 CE) so
-              individual dating uncertainty is respected. Because wide CIs blur shorter historical pulses, toggle <em>Light 100-yr (Pulses)</em>
-              or <em>Raw Point TMRCAs</em> above to inspect sharper century-scale shifts such as the Roman Climate Optimum jump (200–100 BCE) and 300 CE dip.
+              <strong>Methodological note:</strong> <em>Total Splits</em> counts new branches per century; <em>Per-Lineage Rate &lambda;(t)</em>
+              divides splits by active cumulative lineages (shown once &ge;10 lineages exist) to strip out compounding and reveal true
+              per-family expansion booms. Toggle <em>Light 100-yr (Pulses)</em> to inspect sharper climate/historical shifts such as the
+              Roman Climate Optimum jump (200–100 BCE) and 300 CE dip.
             </p>
           </div>
 
@@ -226,7 +238,103 @@
         </div>
       </section>
 
-      <!-- PANEL 2: ANCIENT DNA MAP & ERRATA -->
+      <!-- PANEL 2: ZOOMABLE 349-CLADE SUNBURST, STARBURSTS & BOTTLENECKS -->
+      <section role="tabpanel" id="panel-phylo" aria-labelledby="tab-phylo" hidden>
+        <div class="panel-inner">
+          <div class="section-head">
+            <div>
+              <h2>349-Clade Zoomable Phylogeny, Starbursts &amp; Ghost Bottlenecks</h2>
+              <p class="lead">
+                Explore all <strong>349 SNP clades</strong> and <strong>2,610 global Big Y testers</strong> proportionally without
+                horizontal scrolling. Click any arc to zoom in, switch color modes to spot multi-millennium unbroken SNP blocks,
+                and inspect the biggest founder starbursts (polytomies) vs. longest sleeper bottlenecks.
+              </p>
+            </div>
+            <div class="controls-inline">
+              <div class="seg-control" role="group" aria-label="Sunburst color mode">
+                <button type="button" id="phylo-color-branch" class="seg-btn active">Color: Major Branch</button>
+                <button type="button" id="phylo-color-era" class="seg-btn">Color: TMRCA Era</button>
+                <button type="button" id="phylo-color-bottleneck" class="seg-btn">Color: Bottleneck Length</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="phylo-layout">
+            <div class="card">
+              <div class="card-head-row" style="margin-bottom:0.4rem;">
+                <h3>Zoomable R-S1194 Sunburst (Arc Width = Global Big Y Testers)</h3>
+                <span class="badge-neutral">Click arc to zoom &bull; Click center to zoom out</span>
+              </div>
+              <div id="phylo-breadcrumb" class="phylo-breadcrumb"></div>
+              <div id="phylo-legend" class="map-legend" style="margin-bottom:0.5rem;"></div>
+              <div id="phylo-sunburst"></div>
+            </div>
+
+            <div class="side-stack">
+              <div class="card detail-card" id="phylo-detail">
+                <h3>Selected SNP Clade</h3>
+                <p class="muted">Click any arc or table row to inspect its formation date, TMRCA, bottleneck length, and SNP block size.</p>
+              </div>
+              <div class="card">
+                <div class="card-head-row">
+                  <h3>Bottleneck Duration vs. Clade Size</h3>
+                  <span class="badge-neutral">Larger dots = Starbursts (&ge;4 children)</span>
+                </div>
+                <p class="small-note">
+                  Each point is one of the 349 SNP clades. Far right = multi-millennium "sleeper" lineages surviving as a single
+                  thread for 2,500–4,379 years before branching; bold-ringed dots = founder starbursts splitting into 4–7 surviving branches.
+                </p>
+                <div id="phylo-scatter"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head-row">
+                <h3>Top Founder Starbursts (Polytomies &ge;3 Children)</h3>
+                <span class="badge-accent">Click row to zoom</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table" id="phylo-starburst-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">SNP Clade</th>
+                      <th scope="col">Child Clades</th>
+                      <th scope="col">TMRCA</th>
+                      <th scope="col">Global Big Y</th>
+                      <th scope="col">SNPs</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head-row">
+                <h3>Longest Unbroken "Sleeper" Bottlenecks (n &ge; 3)</h3>
+                <span class="badge-warn">Prime targets for new splits</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table" id="phylo-bottleneck-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">SNP Clade</th>
+                      <th scope="col">Bottleneck</th>
+                      <th scope="col">Formed &rarr; TMRCA</th>
+                      <th scope="col">Block SNPs</th>
+                      <th scope="col">Big Y</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 3: ANCIENT DNA MAP & ERRATA -->
       <section role="tabpanel" id="panel-ancient" aria-labelledby="tab-ancient" hidden>
         <div class="panel-inner">
           <div class="section-head">
@@ -476,6 +584,21 @@
                 </table>
               </div>
             </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head-row">
+              <h3>Why Big Y Is Essential: Anonymous 7&times;7 STR Convergence Matrix</h3>
+              <span class="badge-warn">Red cells (GD &le; 6) = Convergence traps</span>
+            </div>
+            <p class="small-note">
+              Pairwise Y-37 distance between the 7 placed Big Y clade modals (pure aggregate modals — zero individual kits or surnames).
+              <strong>Convergence in action:</strong> <code>R-A8039</code> and <code>R-S15363</code> split at the very root of
+              <code>R-S1194</code> (~2900 BCE, nearly 5,000 years apart), yet their Y-37 modals sit just <strong>GD = 5</strong>
+              apart — half the Y-37 distance separating true sibling clades <code>R-S15363</code> and <code>R-FGC71677</code>
+              (<strong>GD = 10</strong>, split ~2000 BCE). Hover any cell to compare Y-37 GD against true SNP divergence age.
+            </p>
+            <div id="str-conv-matrix"></div>
           </div>
 
           <details class="card" id="pal-technical-note">

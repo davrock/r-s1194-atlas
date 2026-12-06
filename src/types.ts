@@ -23,7 +23,36 @@ export interface LttSeries {
   raw_per_century: number[];
   ci_smoothed_per_century: number[];
   light_smoothed_per_century: number[];
+  ci_rate_per_100: (number | null)[];
+  light_rate_per_100: (number | null)[];
+  raw_rate_per_100: (number | null)[];
   cumulative_clades: number[];
+}
+
+export interface PhyloNode {
+  clade: string;
+  parent: string | null;
+  depth: number;
+  major_clade: string;
+  color: string;
+  formed_mean: number | null;
+  tmrca_mean: number | null;
+  bottleneck_yrs: number | null;
+  variants_count: number;
+  testers: number;
+  child_count: number;
+  discover_url: string;
+}
+
+export interface ConvergenceCell {
+  row_clade: string;
+  row_label: string;
+  col_clade: string;
+  col_label: string;
+  gd: number;
+  compared: number;
+  shared_snp: string;
+  shared_tmrca: number | null;
 }
 
 export interface AncientSample {
@@ -132,6 +161,11 @@ export interface AtlasData {
     detected_peaks: { year: number; smoothed_splits: number; raw_splits: number }[];
     clades_plotted: number;
   };
+  phylogeny: {
+    nodes: PhyloNode[];
+    starbursts: PhyloNode[];
+    bottlenecks: PhyloNode[];
+  };
   ancient: {
     geocoded: AncientSample[];
     pending_coords: AncientSample[];
@@ -142,6 +176,7 @@ export interface AtlasData {
   str_triage: {
     y37_markers: string[];
     clade_modals: CladeModal[];
+    convergence_matrix: ConvergenceCell[];
     holding_scored_total: number;
     holding_summary: HoldingSummaryRow[];
     palindrome_summary: {

@@ -1,5 +1,6 @@
 import type { AncientSample, AtlasData, LookupClade, MajorClade } from './types';
 import { fmtYear, initLttModule } from './charts/ltt';
+import { initPhyloExplorerModule } from './charts/phyloExplorer';
 import { initAncientMapModule } from './charts/ancientMap';
 import { initGlobalGapModule } from './charts/globalGap';
 import { initStrTriageModule } from './charts/strTriage';
@@ -134,6 +135,7 @@ function findNearestAncient(ancestors: string[], data: AtlasData): { sharedSnp: 
 function hydrateLookup(
   data: AtlasData,
   actions: {
+    jumpPhyloClade: (cladeKey: string) => void;
     jumpGlobalClade: (cladeKey: string) => void;
     jumpAncientClade: (bucketKey: string | null, sampleCode?: string) => void;
   },
@@ -201,8 +203,9 @@ function hydrateLookup(
           <strong>Closest Ancient DNA Cousins</strong> (sharing <code>${nearest.sharedSnp}</code>): ${ancList || '—'}
         </div>
         <div class="lookup-actions">
-          <button type="button" class="btn-primary" data-act="global" data-val="${featured.clade}">Inspect ${featured.clade} Countries &amp; Gap &rarr;</button>
-          <button type="button" class="btn-secondary" data-act="ancient" data-val="${c.major_clade}" data-sample="${nearest.samples[0]?.code || ''}">View Ancient Cousins on Map &rarr;</button>
+          <button type="button" class="btn-primary" data-act="phylo" data-val="${c.clade}">Zoom in 349-Clade Sunburst &rarr;</button>
+          <button type="button" class="btn-secondary" data-act="global" data-val="${featured.clade}">Inspect ${featured.clade} Countries &amp; Gap &rarr;</button>
+          <button type="button" class="btn-secondary" data-act="ancient" data-val="${c.major_clade}" data-sample="${nearest.samples[0]?.code || ''}">View Ancient Cousins &rarr;</button>
           <a class="btn-ghost" href="https://discover.familytreedna.com/y-dna/${c.clade}/story" target="_blank" rel="noopener">FTDNA Discover &nearr;</a>
         </div>
       </div>
@@ -221,7 +224,8 @@ function hydrateLookup(
       btn.addEventListener('click', () => {
         const act = btn.dataset.act;
         const val = btn.dataset.val || '';
-        if (act === 'global') actions.jumpGlobalClade(val);
+        if (act === 'phylo') actions.jumpPhyloClade(val);
+        else if (act === 'global') actions.jumpGlobalClade(val);
         else if (act === 'ancient') actions.jumpAncientClade(val, btn.dataset.sample || undefined);
       });
     });
@@ -356,11 +360,12 @@ function initTabs(onPanelShown: (panelId: string) => void) {
 
   const hashToIdx: Record<string, number> = {
     '#ltt': 0,
-    '#ancient': 1,
-    '#global': 2,
-    '#str': 3,
+    '#phylo': 1,
+    '#ancient': 2,
+    '#global': 3,
+    '#str': 4,
   };
-  const idxToHash = ['#ltt', '#ancient', '#global', '#str'];
+  const idxToHash = ['#ltt', '#phylo', '#ancient', '#global', '#str'];
 
   function activate(index: number, focus = false, updateHash = true) {
     const safeIdx = ((index % tabs.length) + tabs.length) % tabs.length;
@@ -411,21 +416,26 @@ async function boot() {
   hydrateKpiTips(showTip, showTipAtEl, hideTip);
 
   initLttModule(data, showTip, hideTip);
+  const phyloApi = initPhyloExplorerModule(data, showTip, hideTip);
   const ancientApi = initAncientMapModule(data, showTip, hideTip);
   const globalApi = initGlobalGapModule(data, showTip, hideTip);
-  initStrTriageModule(data);
+  const strApi = initStrTriageModule(data, showTip, hideTip);
 
   const tabCtrl = initTabs((panelId) => {
     hideTip();
-    if (panelId === 'panel-global') {
+    if (panelId === 'panel-phylo') {
+      requestAnimationFrame(() => phyloApi.render());
+    } else if (panelId === 'panel-global') {
       requestAnimationFrame(() => globalApi.render());
     } else if (panelId === 'panel-ltt') {
       requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+    } else if (panelId === 'panel-str') {
+      requestAnimationFrame(() => strApi.renderConvergence());
     }
   });
 
   const jumpGlobalClade = (cladeKey: string) => {
-    tabCtrl.activate(2, false, true);
+    tabCtrl.activate(3, false, true);
     requestAnimationFrame(() => {
       globalApi.selectClade(cladeKey);
       document.getElementById('geo-bar-chart')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -435,9 +445,16 @@ async function boot() {
   hydrateOverview(data, jumpGlobalClade, (tabIdx) => tabCtrl.activate(tabIdx, false, true));
 
   hydrateLookup(data, {
+    jumpPhyloClade: (cladeKey) => {
+      tabCtrl.activate(1, false, true);
+      requestAnimationFrame(() => {
+        phyloApi.zoomToClade(cladeKey, cladeKey);
+        document.getElementById('phylo-sunburst')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    },
     jumpGlobalClade,
     jumpAncientClade: (bucketKey, sampleCode) => {
-      tabCtrl.activate(1, false, true);
+      tabCtrl.activate(2, false, true);
       requestAnimationFrame(() => {
         ancientApi.filterByClade(bucketKey);
         if (sampleCode) ancientApi.selectSampleByCode(sampleCode);

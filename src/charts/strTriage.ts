@@ -1,4 +1,6 @@
+import * as d3 from 'd3';
 import type { AtlasData, PalindromeFlag } from '../types';
+import { fmtYear } from './ltt';
 
 const PALINDROME_EXPECTED: Record<string, number> = {
   DYS459: 2,
@@ -78,7 +80,11 @@ function y37_markers_len(order: string[]): number {
   return order.length;
 }
 
-export function initStrTriageModule(data: AtlasData) {
+export function initStrTriageModule(
+  data: AtlasData,
+  showTip: (ev: MouseEvent, html: string) => void,
+  hideTip: () => void,
+) {
   const palBadgeEl = document.getElementById('pal-count-badge')!;
   const palBody = document.querySelector('#pal-table tbody')!;
   const holdingTotalEl = document.getElementById('str-holding-count')!;
@@ -240,7 +246,114 @@ export function initStrTriageModule(data: AtlasData) {
     }
   });
 
+  // 4. Anonymous 7x7 STR Convergence Matrix (proves visually why STRs cannot replace Big Y)
+  function renderConvergenceMatrix() {
+    const container = document.getElementById('str-conv-matrix');
+    if (!container) return;
+    container.innerHTML = '';
+    const cells = data.str_triage.convergence_matrix || [];
+    if (cells.length === 0) return;
+
+    const clades = modals.map((m) => m.clade);
+    const shortName = (c: string) => c.replace(/^R-/, '');
+    const W = Math.max(container.clientWidth || 620, 480);
+    const H = 290;
+    const m = { top: 44, right: 18, bottom: 18, left: 108 };
+
+    const svg = d3
+      .select(container)
+      .append('svg')
+      .attr('viewBox', `0 0 ${W} ${H}`)
+      .style('width', '100%')
+      .style('height', 'auto');
+
+    const x = d3.scaleBand<string>().domain(clades).range([m.left, W - m.right]).padding(0.08);
+    const y = d3.scaleBand<string>().domain(clades).range([m.top, H - m.bottom]).padding(0.08);
+
+    function cellFill(gd: number, same: boolean): string {
+      if (same) return '#f1f5f9';
+      if (gd <= 6) return '#dc2626'; // High convergence trap (deeply divergent clades looking close!)
+      if (gd <= 8) return '#f59e0b';
+      if (gd <= 11) return '#dbeafe';
+      return '#eff6ff';
+    }
+
+    svg
+      .selectAll('rect.conv-cell')
+      .data(cells)
+      .join('rect')
+      .attr('class', 'conv-cell')
+      .attr('x', (d) => x(d.col_clade)!)
+      .attr('y', (d) => y(d.row_clade)!)
+      .attr('width', x.bandwidth())
+      .attr('height', y.bandwidth())
+      .attr('rx', 4)
+      .attr('fill', (d) => cellFill(d.gd, d.row_clade === d.col_clade))
+      .attr('stroke', '#ffffff')
+      .attr('stroke-width', 1)
+      .on('mousemove', (ev, d) => {
+        if (d.row_clade === d.col_clade) {
+          showTip(ev, `<strong>${d.row_label}</strong> (self modal)`);
+        } else {
+          showTip(
+            ev,
+            `<strong>${d.row_label}</strong> vs <strong>${d.col_label}</strong><br/>Y-37 Modal Distance: <b>GD ${d.gd}</b> / ${d.compared} markers<br/>True SNP MRCA: <code>${d.shared_snp}</code> (<b>${fmtYear(d.shared_tmrca)}</b>)${d.gd <= 6 ? '<br/><span style="color:#fca5a5;font-weight:700;">⚠ Convergence trap: ~4,000–5,000 yrs apart yet GD ≤ 6!</span>' : ''}`,
+          );
+        }
+      })
+      .on('mouseleave', hideTip);
+
+    svg
+      .selectAll('text.conv-val')
+      .data(cells)
+      .join('text')
+      .attr('x', (d) => x(d.col_clade)! + x.bandwidth() / 2)
+      .attr('y', (d) => y(d.row_clade)! + y.bandwidth() / 2)
+      .attr('text-anchor', 'middle')
+      .attr('dominant-baseline', 'middle')
+      .attr('font-size', 11)
+      .attr('font-weight', (d) => (d.row_clade === d.col_clade ? 500 : 700))
+      .attr('fill', (d) => (d.row_clade === d.col_clade ? '#94a3b8' : d.gd <= 6 ? '#ffffff' : '#0f172a'))
+      .style('pointer-events', 'none')
+      .text((d) => (d.row_clade === d.col_clade ? '—' : `GD ${d.gd}`));
+
+    // Top labels
+    svg
+      .append('g')
+      .attr('transform', `translate(0,${m.top - 8})`)
+      .selectAll('text')
+      .data(clades)
+      .join('text')
+      .attr('x', (c) => x(c)! + x.bandwidth() / 2)
+      .attr('text-anchor', 'middle')
+      .attr('font-size', 10.2)
+      .attr('font-family', 'ui-monospace, Menlo, monospace')
+      .attr('font-weight', 700)
+      .attr('fill', '#334155')
+      .text((c) => shortName(c));
+
+    // Left labels
+    svg
+      .append('g')
+      .attr('transform', `translate(${m.left - 8},0)`)
+      .selectAll('text')
+      .data(clades)
+      .join('text')
+      .attr('y', (c) => y(c)! + y.bandwidth() / 2)
+      .attr('text-anchor', 'end')
+      .attr('dominant-baseline', 'middle')
+      .attr('font-size', 10.2)
+      .attr('font-family', 'ui-monospace, Menlo, monospace')
+      .attr('font-weight', 700)
+      .attr('fill', '#0f172a')
+      .text((c) => c);
+  }
+
+  window.addEventListener('resize', renderConvergenceMatrix);
+  renderConvergenceMatrix();
+
   return {
+    renderConvergence: renderConvergenceMatrix,
     openPalindromeDemo() {
       if (demoEx?.y37 && Object.keys(demoEx.y37).length > 0) {
         pasteInput.value = y37_markers.map((m) => demoEx.y37[m] || '').filter(Boolean).join(' ');

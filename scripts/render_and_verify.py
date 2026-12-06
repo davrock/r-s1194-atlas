@@ -205,9 +205,10 @@ def main():
 
             tabs = [
                 ("tab-ltt", "01-desktop-ltt.png"),
-                ("tab-ancient", "02-desktop-ancient.png"),
-                ("tab-global", "03-desktop-global.png"),
-                ("tab-str", "04-desktop-str.png"),
+                ("tab-phylo", "02-desktop-phylo.png"),
+                ("tab-ancient", "03-desktop-ancient.png"),
+                ("tab-global", "04-desktop-global.png"),
+                ("tab-str", "05-desktop-str.png"),
             ]
             for tab_id, fname in tabs:
                 app.eval(f"document.getElementById('{tab_id}').click(); window.scrollTo(0, 0);")
@@ -226,12 +227,21 @@ def main():
             shot = app.send("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False})
             (VERIFY_DIR / "06-lookup-s11899.png").write_bytes(base64.b64decode(shot["data"]))
 
-            app.eval("document.getElementById('ltt-smooth-light').click(); document.getElementById('ltt-chart').scrollIntoView({block:'center'});")
+            app.eval("document.getElementById('ltt-smooth-light').click(); document.getElementById('ltt-metric-rate').click(); document.getElementById('ltt-chart').scrollIntoView({block:'center'});")
             time.sleep(0.25)
             ltt_badge = app.eval("document.getElementById('ltt-mode-badge').textContent")
-            assert "100-yr" in ltt_badge, f"LTT light toggle failed: {ltt_badge}"
+            assert "100-yr" in ltt_badge and "Normalized" in ltt_badge, f"LTT rate+light toggle failed: {ltt_badge}"
             shot = app.send("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False})
-            (VERIFY_DIR / "06b-ltt-light-pulses.png").write_bytes(base64.b64decode(shot["data"]))
+            (VERIFY_DIR / "06b-ltt-rate-pulses.png").write_bytes(base64.b64decode(shot["data"]))
+
+            # A2. Tab 2 Sunburst & Bottleneck Scatter check
+            app.eval("document.getElementById('tab-phylo').click(); document.getElementById('phylo-color-bottleneck').click(); document.getElementById('phylo-sunburst').scrollIntoView({block:'center'});")
+            time.sleep(0.35)
+            sb_paths = app.eval("document.querySelectorAll('#phylo-sunburst svg path').length")
+            sc_dots = app.eval("document.querySelectorAll('#phylo-scatter svg circle').length")
+            assert sb_paths >= 30 and sc_dots >= 300, f"Phylo check failed: sb_paths={sb_paths}, sc_dots={sc_dots}"
+            shot = app.send("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False})
+            (VERIFY_DIR / "06c-phylo-sunburst-scatter.png").write_bytes(base64.b64decode(shot["data"]))
 
             # B. Tab 2 clickable clade filter
             app.eval("document.getElementById('tab-ancient').click(); document.querySelector('.legend-btn[data-bucket=\"R-A8472\"]').click(); document.getElementById('anc-map').scrollIntoView({block:'center'});")
@@ -253,14 +263,16 @@ def main():
             shot = app.send("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False})
             (VERIFY_DIR / "08-global-heatmap.png").write_bytes(base64.b64decode(shot["data"]))
 
-            # D. Tab 4 Paste Your Own Y-37 demo
-            app.eval("document.getElementById('tab-str').click(); document.getElementById('str-paste-demo').click(); document.getElementById('str-paste-output').scrollIntoView({block:'center'});")
+            # D. Tab 5 Paste Your Own Y-37 demo + 7x7 Convergence Matrix
+            app.eval("document.getElementById('tab-str').click(); document.getElementById('str-paste-demo').click(); document.getElementById('str-conv-matrix').scrollIntoView({block:'center'});")
             time.sleep(0.3)
             paste_txt = app.eval("document.getElementById('str-paste-output').innerText")
+            conv_cells = app.eval("document.querySelectorAll('#str-conv-matrix rect.conv-cell').length")
             assert "AZFc b2/b4 Triple-Locus Duplication Detected" in paste_txt, f"Paste demo failed: {paste_txt}"
+            assert conv_cells == 49, f"Expected 49 convergence cells, got {conv_cells}"
             shot = app.send("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False})
-            (VERIFY_DIR / "09-str-paste.png").write_bytes(base64.b64decode(shot["data"]))
-            print("All 5 new interactive features verified!")
+            (VERIFY_DIR / "09-str-convergence.png").write_bytes(base64.b64decode(shot["data"]))
+            print("All interactive features + 349-clade sunburst + convergence matrix verified!")
 
             # Mobile viewport check (390x844)
             app.send(

@@ -9,6 +9,7 @@ export function fmtYear(y: number | null): string {
 }
 
 type SmoothMode = 'ci' | 'light' | 'raw';
+type MetricMode = 'splits' | 'rate';
 
 const ERAS = [
   { start: -2900, end: -1600, label: 'Early/Mid Bronze Age (Únětice)', fill: 'rgba(217, 119, 6, 0.06)' },
@@ -19,9 +20,14 @@ const ERAS = [
   { start: 900, end: 1500, label: 'High/Late Medieval', fill: 'rgba(15, 23, 42, 0.04)' },
 ];
 
-function getCurveValues(s: LttSeries, mode: SmoothMode, n: number): number[] {
-  if (mode === 'light') return s.light_smoothed_per_century.slice(0, n);
-  if (mode === 'raw') return s.raw_per_century.slice(0, n);
+function getCurveValues(s: LttSeries, smooth: SmoothMode, metric: MetricMode, n: number): (number | null)[] {
+  if (metric === 'rate') {
+    if (smooth === 'light') return s.light_rate_per_100.slice(0, n);
+    if (smooth === 'raw') return s.raw_rate_per_100.slice(0, n);
+    return s.ci_rate_per_100.slice(0, n);
+  }
+  if (smooth === 'light') return s.light_smoothed_per_century.slice(0, n);
+  if (smooth === 'raw') return s.raw_per_century.slice(0, n);
   return s.ci_smoothed_per_century.slice(0, n);
 }
 
@@ -37,11 +43,15 @@ export function initLttModule(
   const btnCi = document.getElementById('ltt-smooth-ci') as HTMLButtonElement | null;
   const btnLight = document.getElementById('ltt-smooth-light') as HTMLButtonElement | null;
   const btnRaw = document.getElementById('ltt-smooth-raw') as HTMLButtonElement | null;
+  const btnMetricSplits = document.getElementById('ltt-metric-splits') as HTMLButtonElement | null;
+  const btnMetricRate = document.getElementById('ltt-metric-rate') as HTMLButtonElement | null;
+  const titleEl = document.getElementById('ltt-chart-title');
   const badgeEl = document.getElementById('ltt-mode-badge');
   const nCladesEl = document.getElementById('ltt-n-clades');
   if (nCladesEl) nCladesEl.textContent = String(data.ltt.clades_plotted);
 
   let smoothMode: SmoothMode = 'ci';
+  let metricMode: MetricMode = 'splits';
   const activeKeys = new Set<string>(['ALL', 'R-S14328', 'R-S1211', 'R-A8039']);
   const seriesList = Object.values(data.ltt.series);
 
@@ -76,31 +86,52 @@ export function initLttModule(
   const idx800 = data.ltt.bins.indexOf(800);
   const idx1300 = data.ltt.bins.indexOf(1300);
   insightsEl.innerHTML = `
-    <li><strong>Wave 1 — Early Bronze Age Radiation (2700–1600 BCE):</strong> Peaks at <strong>${allS.ci_smoothed_per_century[idx2000].toFixed(2)} CI-smoothed splits/century</strong> around 2000 BCE (${allS.cumulative_clades[data.ltt.bins.indexOf(-1500)]} cumulative branches by 1500 BCE), overlapping <em>Unterhautzenthal 28</em> (1950 BCE, Únětice Austria).</li>
-    <li><strong>Late Bronze Age Bottleneck (1400–900 BCE):</strong> Diversification dips to a trough of <strong>${allS.ci_smoothed_per_century[idx1200].toFixed(2)} splits/century</strong> around 1200 BCE, mirroring the broader European Late Bronze Age contraction.</li>
-    <li><strong>Roman Climate Optimum Pulse (250 BCE–250 CE):</strong> Raw clade splits jump sharply from <strong>${allS.raw_per_century[idx300bc]}</strong> at 300 BCE to <strong>${allS.raw_per_century[idx100bc]}</strong> at 100 BCE (staying elevated through 200 CE before dipping to <strong>${allS.raw_per_century[idx300ad]}</strong> at 300 CE). Because individual FTDNA 68% CIs average ~&plusmn;339 yr in this window, full-CI smoothing blurs this pulse — switch to <em>Light 100-yr (Pulses)</em> above to see it clearly.</li>
-    <li><strong>Migration / Early Medieval Surge &amp; 1300 CE Dip:</strong> Raw splits peak at <strong>${allS.raw_per_century[idx500ad]}</strong> around 500 CE (CI-smoothed crest <strong>${allS.ci_smoothed_per_century[idx800].toFixed(2)}/c</strong> at 700–800 CE), then drop sharply at 1300 CE (<strong>${allS.raw_per_century[idx1300]}</strong> raw splits) before post-1500 CE modern Big Y ascertainment bias begins.</li>
+    <li><strong>Wave 1 — Early Bronze Age Radiation (2700–1600 BCE):</strong> Peaks at <strong>${allS.ci_smoothed_per_century[idx2000].toFixed(2)} CI-smoothed splits/century</strong> around 2000 BCE (a massive <strong>${allS.light_rate_per_100[idx2000]?.toFixed(1)}% per-lineage branching rate</strong>), overlapping <em>Unterhautzenthal 28</em> (1950 BCE, Únětice Austria).</li>
+    <li><strong>Late Bronze Age Bottleneck (1400–900 BCE):</strong> Diversification drops to <strong>${allS.ci_smoothed_per_century[idx1200].toFixed(2)} splits/century</strong> around 1200 BCE, with the per-lineage rate collapsing 5&times; down to <strong>2.0–3.0%</strong> per century.</li>
+    <li><strong>Roman Climate Optimum Pulse (250 BCE–250 CE):</strong> Raw splits jump from <strong>${allS.raw_per_century[idx300bc]}</strong> at 300 BCE to <strong>${allS.raw_per_century[idx100bc]}</strong> at 100 BCE (rebounding to ~6% per-lineage rate before dipping to <strong>${allS.raw_per_century[idx300ad]}</strong> at 300 CE). Switch to <em>Light 100-yr (Pulses)</em> or <em>Per-Lineage Rate &lambda;(t)</em> above to inspect it cleanly.</li>
+    <li><strong>Migration Surge &amp; 1300 CE Dip:</strong> Raw splits hit <strong>${allS.raw_per_century[idx500ad]}</strong> at 500 CE (true per-lineage rebound to <strong>${allS.light_rate_per_100[idx500ad]?.toFixed(1)}%</strong>; CI-smoothed crest <strong>${allS.ci_smoothed_per_century[idx800].toFixed(2)}/c</strong> at 700–800 CE), before sliding to <strong>${allS.raw_per_century[idx1300]}</strong> raw splits (<strong>${allS.light_rate_per_100[idx1300]?.toFixed(1)}%</strong> rate) at 1300 CE.</li>
   `;
+
+  function updateHeaders() {
+    if (titleEl) {
+      titleEl.textContent =
+        metricMode === 'rate'
+          ? 'Per-Lineage Diversification Rate λ(t) (% of Active Branches Splitting / Century)'
+          : 'Clade Splits per Century (FTDNA Discover v2026.11.29)';
+    }
+    if (badgeEl) {
+      const mPrefix = metricMode === 'rate' ? 'Normalized by active lineages (shown once ≥10 clades) · ' : '';
+      badgeEl.textContent =
+        smoothMode === 'ci'
+          ? `${mPrefix}Full 68% CI Gaussian`
+          : smoothMode === 'light'
+            ? `${mPrefix}Light 100-yr Gaussian (reveals Roman Optimum & 300 CE pulses)`
+            : `${mPrefix}Un-smoothed point TMRCAs`;
+    }
+  }
 
   function setSmoothMode(mode: SmoothMode) {
     smoothMode = mode;
     btnCi?.classList.toggle('active', mode === 'ci');
     btnLight?.classList.toggle('active', mode === 'light');
     btnRaw?.classList.toggle('active', mode === 'raw');
-    if (badgeEl) {
-      badgeEl.textContent =
-        mode === 'ci'
-          ? "Gaussian kernel weighted by each clade's full 68% CI"
-          : mode === 'light'
-            ? 'Light 100-yr Gaussian kernel (reveals Roman Climate Optimum & 300 CE pulses)'
-            : 'Un-smoothed point-estimate TMRCA counts per century';
-    }
+    updateHeaders();
+    render();
+  }
+
+  function setMetricMode(mode: MetricMode) {
+    metricMode = mode;
+    btnMetricSplits?.classList.toggle('active', mode === 'splits');
+    btnMetricRate?.classList.toggle('active', mode === 'rate');
+    updateHeaders();
     render();
   }
 
   btnCi?.addEventListener('click', () => setSmoothMode('ci'));
   btnLight?.addEventListener('click', () => setSmoothMode('light'));
   btnRaw?.addEventListener('click', () => setSmoothMode('raw'));
+  btnMetricSplits?.addEventListener('click', () => setMetricMode('splits'));
+  btnMetricRate?.addEventListener('click', () => setMetricMode('rate'));
 
   function render() {
     const cap1500 = cap1500El.checked;
@@ -117,7 +148,7 @@ export function initLttModule(
     container.innerHTML = '';
     const W = Math.max(container.clientWidth || 900, 620);
     const H = 375;
-    const m = { top: 44, right: 24, bottom: 42, left: 54 };
+    const m = { top: 44, right: 24, bottom: 42, left: 56 };
 
     const svg = d3
       .select(container)
@@ -131,13 +162,17 @@ export function initLttModule(
     const selected = seriesList.filter((s) => activeKeys.has(s.key));
     let yMax = 0;
     for (const s of selected) {
-      const vals = getCurveValues(s, smoothMode, n);
+      const vals = getCurveValues(s, smoothMode, metricMode, n);
       for (let i = 0; i < n; i++) {
-        yMax = Math.max(yMax, vals[i]);
-        if (showRaw && s.key === 'ALL') yMax = Math.max(yMax, s.raw_per_century[i]);
+        const v = vals[i];
+        if (v !== null) yMax = Math.max(yMax, v);
+        if (showRaw && s.key === 'ALL') {
+          const rv = metricMode === 'rate' ? s.raw_rate_per_100[i] : s.raw_per_century[i];
+          if (rv !== null) yMax = Math.max(yMax, rv);
+        }
       }
     }
-    yMax = Math.max(yMax * 1.16, 5);
+    yMax = Math.max(yMax * 1.16, metricMode === 'rate' ? 12 : 5);
     const y = d3.scaleLinear().domain([0, yMax]).nice().range([H - m.bottom, m.top]);
 
     // Historical era bands
@@ -183,6 +218,7 @@ export function initLttModule(
     // Raw bars for ALL if selected
     if (showRaw && activeKeys.has('ALL')) {
       const allS = data.ltt.series['ALL'];
+      const rawArr = metricMode === 'rate' ? allS.raw_rate_per_100 : allS.raw_per_century;
       const bw = Math.max(4, (W - m.left - m.right) / n - 3);
       svg
         .append('g')
@@ -190,17 +226,21 @@ export function initLttModule(
         .data(bins)
         .join('rect')
         .attr('x', (b) => x(b) - bw / 2)
-        .attr('y', (_, i) => y(allS.raw_per_century[i]))
+        .attr('y', (_, i) => y(rawArr[i] ?? 0))
         .attr('width', bw)
-        .attr('height', (_, i) => Math.max(0, y(0) - y(allS.raw_per_century[i])))
+        .attr('height', (_, i) => (rawArr[i] === null ? 0 : Math.max(0, y(0) - y(rawArr[i]!))))
         .attr('fill', '#cbd5e1')
-        .attr('opacity', smoothMode === 'raw' ? 0.85 : 0.65)
+        .attr('opacity', smoothMode === 'raw' ? 0.85 : 0.6)
         .attr('rx', 2)
         .on('mousemove', (ev, b) => {
           const i = bins.indexOf(b);
+          const rateTxt =
+            allS.light_rate_per_100[i] !== null
+              ? `<br/>Per-lineage rate &lambda;(t): <b>${allS.light_rate_per_100[i]!.toFixed(1)}%</b> (100-yr) / <b>${allS.ci_rate_per_100[i]!.toFixed(1)}%</b> (68% CI)`
+              : '<br/>Per-lineage rate &lambda;(t): <em>&lt;10 active lineages</em>';
           showTip(
             ev,
-            `<strong>${fmtYear(b)} century bin</strong><br/>Raw point TMRCAs (ALL): <b>${allS.raw_per_century[i]}</b><br/>Light 100-yr rate: <b>${allS.light_smoothed_per_century[i].toFixed(2)}</b> / century<br/>Full 68% CI rate: <b>${allS.ci_smoothed_per_century[i].toFixed(2)}</b> / century<br/>Cumulative clades: <b>${allS.cumulative_clades[i]}</b>`,
+            `<strong>${fmtYear(b)} century bin</strong><br/>Raw point TMRCAs (ALL): <b>${allS.raw_per_century[i]}</b><br/>Light 100-yr / Full 68% CI: <b>${allS.light_smoothed_per_century[i].toFixed(2)}</b> / <b>${allS.ci_smoothed_per_century[i].toFixed(2)}</b> splits/c${rateTxt}<br/>Active cumulative clades: <b>${allS.cumulative_clades[i]}</b>`,
           );
         })
         .on('mouseleave', hideTip);
@@ -208,19 +248,21 @@ export function initLttModule(
 
     // Lines & subtle area for ALL
     const lineGen = d3
-      .line<number>()
+      .line<number | null>()
+      .defined((v) => v !== null)
       .x((_, i) => x(bins[i]))
-      .y((v) => y(v))
+      .y((v) => y(v!))
       .curve(smoothMode === 'raw' ? d3.curveLinear : d3.curveMonotoneX);
 
     for (const s of selected) {
-      const vals = getCurveValues(s, smoothMode, n);
+      const vals = getCurveValues(s, smoothMode, metricMode, n);
       if (s.key === 'ALL' && smoothMode !== 'raw') {
         const area = d3
-          .area<number>()
+          .area<number | null>()
+          .defined((v) => v !== null)
           .x((_, i) => x(bins[i]))
           .y0(y(0))
-          .y1((v) => y(v))
+          .y1((v) => y(v!))
           .curve(d3.curveMonotoneX);
         svg.append('path').datum(vals).attr('d', area).attr('fill', s.color).attr('opacity', 0.08);
       }
@@ -237,28 +279,36 @@ export function initLttModule(
     // Crisp on-chart peak & bottleneck callouts when ALL is shown
     if (activeKeys.has('ALL')) {
       const allS = data.ltt.series['ALL'];
-      const activeVals = getCurveValues(allS, smoothMode, n);
+      const activeVals = getCurveValues(allS, smoothMode, metricMode, n);
       const callouts =
-        smoothMode === 'ci'
+        metricMode === 'rate'
           ? [
-              { yr: -2000, dx: 0, dy: -22, text: `Wave 1: 2000 BCE (${activeVals[bins.indexOf(-2000)]?.toFixed(1)}/c)` },
-              { yr: -1200, dx: 0, dy: -20, text: `LBA Trough (${activeVals[bins.indexOf(-1200)]?.toFixed(1)}/c)` },
-              { yr: 800, dx: -16, dy: -18, text: `Wave 2 Peak: 700–800 CE (${activeVals[bins.indexOf(800)]?.toFixed(1)}/c)` },
-              { yr: 1300, dx: -22, dy: 28, text: `1300 CE dip (raw ${allS.raw_per_century[bins.indexOf(1300)]})` },
+              { yr: -2200, dx: 14, dy: -16, text: `Early BA boom (${activeVals[bins.indexOf(-2200)]?.toFixed(0)}%/c)` },
+              { yr: -1000, dx: 0, dy: -18, text: `LBA crash (${activeVals[bins.indexOf(-1000)]?.toFixed(1)}%/c)` },
+              { yr: -100, dx: -6, dy: -18, text: `Roman Optimum (${activeVals[bins.indexOf(-100)]?.toFixed(1)}%/c)` },
+              { yr: 500, dx: 8, dy: -16, text: `Migration boom (${activeVals[bins.indexOf(500)]?.toFixed(1)}%/c)` },
+              { yr: 1300, dx: -16, dy: 22, text: `1300 CE low (${activeVals[bins.indexOf(1300)]?.toFixed(1)}%/c)` },
             ]
-          : [
-              { yr: -2000, dx: 0, dy: -20, text: `Early BA: 2000 BCE` },
-              { yr: -1200, dx: 0, dy: -18, text: `LBA Trough` },
-              { yr: -100, dx: -10, dy: -20, text: `Roman Optimum (raw ${allS.raw_per_century[bins.indexOf(-100)]})` },
-              { yr: 300, dx: 0, dy: 22, text: `300 CE dip (${allS.raw_per_century[bins.indexOf(300)]})` },
-              { yr: 500, dx: 12, dy: -16, text: `Migration peak (${allS.raw_per_century[bins.indexOf(500)]})` },
-            ];
+          : smoothMode === 'ci'
+            ? [
+                { yr: -2000, dx: 0, dy: -22, text: `Wave 1: 2000 BCE (${activeVals[bins.indexOf(-2000)]?.toFixed(1)}/c)` },
+                { yr: -1200, dx: 0, dy: -20, text: `LBA Trough (${activeVals[bins.indexOf(-1200)]?.toFixed(1)}/c)` },
+                { yr: 800, dx: -16, dy: -18, text: `Wave 2 Peak: 700–800 CE (${activeVals[bins.indexOf(800)]?.toFixed(1)}/c)` },
+                { yr: 1300, dx: -22, dy: 28, text: `1300 CE dip (raw ${allS.raw_per_century[bins.indexOf(1300)]})` },
+              ]
+            : [
+                { yr: -2000, dx: 0, dy: -20, text: 'Early BA: 2000 BCE' },
+                { yr: -1200, dx: 0, dy: -18, text: 'LBA Trough' },
+                { yr: -100, dx: -10, dy: -20, text: `Roman Optimum (raw ${allS.raw_per_century[bins.indexOf(-100)]})` },
+                { yr: 300, dx: 0, dy: 22, text: `300 CE dip (${allS.raw_per_century[bins.indexOf(300)]})` },
+                { yr: 500, dx: 12, dy: -16, text: `Migration peak (${allS.raw_per_century[bins.indexOf(500)]})` },
+              ];
       const gCall = svg.append('g').style('pointer-events', 'none');
       for (const c of callouts) {
         const idx = bins.indexOf(c.yr);
-        if (idx < 0) continue;
+        if (idx < 0 || activeVals[idx] === null) continue;
         const cx = x(c.yr);
-        const cy = y(activeVals[idx]);
+        const cy = y(activeVals[idx]!);
         gCall
           .append('circle')
           .attr('cx', cx)
@@ -331,7 +381,12 @@ export function initLttModule(
     svg
       .append('g')
       .attr('transform', `translate(${m.left},0)`)
-      .call(d3.axisLeft(y).ticks(6))
+      .call(
+        d3
+          .axisLeft(y)
+          .ticks(6)
+          .tickFormat((d) => (metricMode === 'rate' ? `${d}%` : String(d))),
+      )
       .call((g) => g.selectAll('text').attr('font-size', 11).attr('fill', '#334155'));
 
     svg
@@ -343,7 +398,7 @@ export function initLttModule(
       .attr('font-size', 11)
       .attr('font-weight', 600)
       .attr('fill', '#475569')
-      .text('New SNP Branches Formed / Century');
+      .text(metricMode === 'rate' ? 'Splits per 100 Active Lineages / Century (%)' : 'New SNP Branches Formed / Century');
   }
 
   function renderCumChart(bins: number[], n: number) {
@@ -403,5 +458,6 @@ export function initLttModule(
   showAncEl.addEventListener('change', render);
   cap1500El.addEventListener('change', render);
   window.addEventListener('resize', render);
+  updateHeaders();
   render();
 }

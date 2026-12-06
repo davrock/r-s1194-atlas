@@ -48,7 +48,7 @@ def main():
     for forbidden in ["genealogy.db", "lstudies", "gmail.com"]:
         assert forbidden.lower() not in raw.lower(), f"GDPR/PRIVACY VIOLATION: forbidden token '{forbidden}' in public JSON!"
 
-    # 4. LTT sanity (both full 68% CI and light 100-yr smoothing)
+    # 4. LTT, Phylogeny & Convergence Matrix sanity
     all_ltt = d["ltt"]["series"]["ALL"]
     assert all_ltt["clade_count"] >= 300, f"Too few LTT clades: {all_ltt['clade_count']}"
     assert (
@@ -56,14 +56,21 @@ def main():
         == len(all_ltt["raw_per_century"])
         == len(all_ltt["ci_smoothed_per_century"])
         == len(all_ltt["light_smoothed_per_century"])
+        == len(all_ltt["ci_rate_per_100"])
+        == len(all_ltt["light_rate_per_100"])
     )
+    assert len(d["phylogeny"]["nodes"]) == meta["discover_clades_loaded"], "Phylogeny node count mismatch!"
+    assert len(d["phylogeny"]["starbursts"]) >= 5, "Missing starbursts!"
+    assert len(d["phylogeny"]["bottlenecks"]) >= 5, "Missing bottlenecks!"
+    assert len(d["str_triage"]["convergence_matrix"]) == 49, "Expected 7x7=49 convergence matrix cells!"
 
     print(
         f"PASS: All integrity & EU GDPR zero-PII checks passed!\n"
         f"  Discover v{meta['discover_tree_version']}: {root_n} global Big Y testers across {meta['discover_clades_loaded']} clades\n"
+        f"  Phylogeny: {len(d['phylogeny']['nodes'])} sunburst nodes, {len(d['phylogeny']['starbursts'])} starbursts, {len(d['phylogeny']['bottlenecks'])} long bottlenecks\n"
         f"  Project aggregate: {meta['project_in_s1194_kits']} in-clade kits ({meta['project_bigy_kits']} Big Y, {d['str_triage']['holding_scored_total']} holding scored — 0 surnames/kits exported)\n"
         f"  Ancient DNA: {meta['ancient_geocoded']} geocoded + {meta['ancient_pending_coords']} pending-coords + {len(d['ancient']['errata'])} BAM errata\n"
-        f"  STR Helper: {len(d['str_triage']['clade_modals'])} Big Y modals, {d['str_triage']['palindrome_summary']['triple_locus_count']} AZFc SNP branches"
+        f"  STR Helper: {len(d['str_triage']['clade_modals'])} Big Y modals, {len(d['str_triage']['convergence_matrix'])} convergence cells, {d['str_triage']['palindrome_summary']['triple_locus_count']} AZFc SNP branches"
     )
 
 
