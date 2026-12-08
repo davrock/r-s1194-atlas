@@ -21,7 +21,9 @@ npm run build
 python3 scripts/verify_atlas_data.py
 ```
 
-### Privacy & EU GDPR Compliance
+### Privacy, Attribution & Non-Affiliation
 
-- **Zero member PII published:** `public/data/s1194-atlas.json` contains **only aggregate clade statistics, anonymous modal profiles, and ancient archaeological samples** — zero member kit numbers, zero living-person surnames, zero emails.
+- **Zero member PII published (EU GDPR-clean):** `public/data/s1194-atlas.json` contains **only aggregate clade statistics, anonymous modal profiles, and ancient archaeological samples** — zero member kit numbers, zero living-person surnames, zero emails.
 - `scripts/verify_atlas_data.py` enforces automated integrity and zero-PII checks prior to deployment.
+- **Non-Affiliation & Attribution:** Independent, non-commercial community visualization — not affiliated with, sponsored by, or endorsed by FamilyTreeDNA / Gene by Gene, Ltd. Aggregate haplotree metrics are credited to FamilyTreeDNA Discover; ancient DNA metadata originates from peer-reviewed academic publications. Any removal or modification request from FamilyTreeDNA will be honored immediately.
+
