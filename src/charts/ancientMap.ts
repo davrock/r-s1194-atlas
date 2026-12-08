@@ -235,22 +235,59 @@ export function initAncientMapModule(
       .on('mouseleave', hideTip)
       .on('click', (_, d) => showDetail(d));
 
-    // Landmark labels for key anchor sites (avoid overlapping)
+    // Landmark labels for key anchor sites with viewport clipping guard & collision avoidance
     const anchors = new Set(['UZH028', 'KUC008', 'CGG022445', 'I7632', 'I21893', 'CGG107506', 'CGG107758', 'CL145', 'VK25', 'VK175']);
-    const labelData = visible.filter((d) => anchors.has(d.code));
-    labelsLayer
-      .selectAll<SVGTextElement, (typeof jittered)[number]>('text')
-      .data(labelData, (d) => d.code)
-      .join('text')
-      .attr('x', (d) => (projection([d.plotLon, d.plotLat])?.[0] || -99) + 9)
-      .attr('y', (d) => (projection([d.plotLon, d.plotLat])?.[1] || -99) + 3)
-      .attr('font-size', 10)
-      .attr('font-weight', 700)
-      .attr('fill', '#1e293b')
-      .attr('stroke', '#ffffff')
-      .attr('stroke-width', 2.5)
-      .attr('paint-order', 'stroke')
-      .text((d) => `${d.site || d.name} (${fmtYear(d.year_mean)})`);
+    const labelData = visible.filter((d) => {
+      if (!anchors.has(d.code)) return false;
+      const pt = projection([d.plotLon, d.plotLat]);
+      return pt !== null && pt[0] >= 12 && pt[0] <= W - 12 && pt[1] >= 12 && pt[1] <= H - 12;
+    });
+    labelsLayer.selectAll('*').remove();
+    const placed: Array<{ x0: number; x1: number; y0: number; y1: number }> = [];
+    // Prefer left placement for British sites adjacent to the North Sea cluster
+    const preferLeft = new Set(['VK175', 'I7632']);
+    for (const d of labelData) {
+      const pt = projection([d.plotLon, d.plotLat])!;
+      const txt = `${d.site || d.name} (${fmtYear(d.year_mean)})`;
+      const tw = txt.length * 5.6 + 6;
+      const th = 12;
+      const cands: Array<{ dx: number; dy: number; anchor: 'start' | 'end' }> = preferLeft.has(d.code)
+        ? [
+            { dx: -10, dy: 3, anchor: 'end' },
+            { dx: -10, dy: 14, anchor: 'end' },
+            { dx: 10, dy: 3, anchor: 'start' },
+          ]
+        : [
+            { dx: 10, dy: 3, anchor: 'start' },
+            { dx: -10, dy: 3, anchor: 'end' },
+            { dx: 10, dy: -10, anchor: 'start' },
+            { dx: 10, dy: 15, anchor: 'start' },
+          ];
+      for (const c of cands) {
+        const tx = pt[0] + c.dx;
+        const ty = pt[1] + c.dy;
+        const x0 = c.anchor === 'start' ? tx : tx - tw;
+        const x1 = x0 + tw;
+        const y0 = ty - th + 2;
+        const y1 = ty + 3;
+        if (x0 < 6 || x1 > W - 6 || y0 < 6 || y1 > H - 6) continue;
+        if (placed.some((b) => !(x1 + 2 < b.x0 || x0 - 2 > b.x1 || y1 + 2 < b.y0 || y0 - 2 > b.y1))) continue;
+        placed.push({ x0, x1, y0, y1 });
+        labelsLayer
+          .append('text')
+          .attr('x', tx)
+          .attr('y', ty)
+          .attr('text-anchor', c.anchor)
+          .attr('font-size', 10)
+          .attr('font-weight', 700)
+          .attr('fill', '#1e293b')
+          .attr('stroke', '#ffffff')
+          .attr('stroke-width', 2.8)
+          .attr('paint-order', 'stroke')
+          .text(txt);
+        break;
+      }
+    }
   }
 
   let timer: number | null = null;
