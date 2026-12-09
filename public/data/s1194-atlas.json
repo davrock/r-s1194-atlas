@@ -9041,7 +9041,7 @@
         "year_lower": -1600,
         "country": "Austria",
         "site": "Unterhautzenthal",
-        "culture": "\u00dan\u011btice",
+        "culture": "Únětice",
         "lat": 48.4337,
         "lon": 16.144,
         "uncertain_placement": true,
@@ -9087,7 +9087,7 @@
         "year_lower": -406,
         "country": "France",
         "site": "Bucy le Long",
-        "culture": "La T\u00e8ne",
+        "culture": "La Tène",
         "lat": 49.3914,
         "lon": 3.39473,
         "uncertain_placement": false,
@@ -9129,7 +9129,7 @@
       },
       {
         "code": "I18835",
-        "name": "Sz\u00e9les f\u00f6ldek 18835",
+        "name": "Széles földek 18835",
         "haplogroup": "R-CTS4528",
         "major_clade": "R-CTS4528",
         "major_clade_label": "R-CTS4528 (basal/other)",
@@ -9138,8 +9138,8 @@
         "year_upper": -320,
         "year_lower": -200,
         "country": "Hungary",
-        "site": "K\u00f3ph\u00e1za-Sz\u00e9les f\u00f6ldek",
-        "culture": "La T\u00e8ne",
+        "site": "Kópháza-Széles földek",
+        "culture": "La Tène",
         "lat": 47.6475,
         "lon": 16.62972,
         "uncertain_placement": true,
@@ -9151,7 +9151,7 @@
       },
       {
         "code": "I18838",
-        "name": "Sz\u00e9les f\u00f6ldek 18838",
+        "name": "Széles földek 18838",
         "haplogroup": "R-CTS4528",
         "major_clade": "R-CTS4528",
         "major_clade_label": "R-CTS4528 (basal/other)",
@@ -9160,8 +9160,8 @@
         "year_upper": -320,
         "year_lower": -200,
         "country": "Hungary",
-        "site": "K\u00f3ph\u00e1za-Sz\u00e9les f\u00f6ldek",
-        "culture": "La T\u00e8ne",
+        "site": "Kópháza-Széles földek",
+        "culture": "La Tène",
         "lat": 47.6475,
         "lon": 16.62972,
         "uncertain_placement": true,
@@ -9604,7 +9604,7 @@
         "year_upper": 880,
         "year_lower": 1000,
         "country": "England",
-        "site": "St John\u2019s College",
+        "site": "St John’s College",
         "culture": "Viking Age British",
         "lat": 51.76,
         "lon": -1.26,
@@ -9778,7 +9778,8 @@
           "R-A8040",
           "R-A8039",
           "R-S1194"
-        ]
+        ],
+        "region": "North Europe"
       },
       {
         "code": "I20064",
@@ -9804,15 +9805,16 @@
           "R-S14328",
           "R-CTS4528",
           "R-S1194"
-        ]
+        ],
+        "region": "Central Europe"
       },
       {
         "code": "I41748",
         "name": "I41748",
         "haplogroup": "R-FTD73181",
-        "major_clade": "R-S1194",
-        "major_clade_label": "R-S1194 (other/basal)",
-        "color": "#64748B",
+        "major_clade": "R-S15363",
+        "major_clade_label": "R-S15363 (S1211)",
+        "color": "#DC2626",
         "year_mean": 150,
         "year_upper": null,
         "year_lower": null,
@@ -9824,8 +9826,19 @@
         "uncertain_placement": false,
         "discover_url": "https://discover.familytreedna.com/y-dna/R-FTD73181/ancient",
         "ancestors": [
-          "R-FTD73181"
-        ]
+          "R-FTD73181",
+          "R-BY155305",
+          "R-S15363",
+          "R-S1211",
+          "R-A8500",
+          "R-S1199",
+          "R-S1196",
+          "R-A8469",
+          "R-S14328",
+          "R-CTS4528",
+          "R-S1194"
+        ],
+        "region": "Southeast Europe"
       },
       {
         "code": "I45279",
@@ -9856,7 +9869,8 @@
           "R-S14328",
           "R-CTS4528",
           "R-S1194"
-        ]
+        ],
+        "region": "Central Europe"
       },
       {
         "code": "I5460",
@@ -9883,7 +9897,8 @@
           "R-S14328",
           "R-CTS4528",
           "R-S1194"
-        ]
+        ],
+        "region": "North Europe"
       },
       {
         "code": "I32040",
@@ -9906,7 +9921,8 @@
           "R-FTE97850",
           "R-CTS4528",
           "R-S1194"
-        ]
+        ],
+        "region": "Southwest Europe"
       },
       {
         "code": "I27176",
@@ -9928,7 +9944,8 @@
         "ancestors": [
           "R-CTS4528",
           "R-S1194"
-        ]
+        ],
+        "region": "Central Europe"
       },
       {
         "code": "I38349",
@@ -9958,7 +9975,8 @@
           "R-S14328",
           "R-CTS4528",
           "R-S1194"
-        ]
+        ],
+        "region": "Central / SE Europe"
       },
       {
         "code": "I38354",
@@ -9988,7 +10006,8 @@
           "R-S14328",
           "R-CTS4528",
           "R-S1194"
-        ]
+        ],
+        "region": "Central / SE Europe"
       },
       {
         "code": "I40116",
@@ -10015,15 +10034,16 @@
           "R-S14328",
           "R-CTS4528",
           "R-S1194"
-        ]
+        ],
+        "region": "Central / SE Europe"
       },
       {
         "code": "I47058",
         "name": "I47058",
         "haplogroup": "R-FT285112",
-        "major_clade": "R-S1194",
-        "major_clade_label": "R-S1194 (other/basal)",
-        "color": "#64748B",
+        "major_clade": "R-S1196",
+        "major_clade_label": "R-S1196 (non-S1211)",
+        "color": "#16A34A",
         "year_mean": 1200,
         "year_upper": null,
         "year_lower": null,
@@ -10035,8 +10055,21 @@
         "uncertain_placement": true,
         "discover_url": "https://discover.familytreedna.com/y-dna/R-FT285112/ancient",
         "ancestors": [
-          "R-FT285112"
-        ]
+          "R-FT285112",
+          "R-Y142640",
+          "R-CTS12318",
+          "R-S23564",
+          "R-A8515",
+          "R-CTS1195",
+          "R-CTS7141",
+          "R-S6868",
+          "R-S1196",
+          "R-A8469",
+          "R-S14328",
+          "R-CTS4528",
+          "R-S1194"
+        ],
+        "region": "Southeast Europe"
       }
     ],
     "errata": [
@@ -10046,7 +10079,7 @@
         "reported_date": "~2023 BCE (Bronze Age)",
         "paper_citation": "Allentoft et al. 2024 (Nature)",
         "erroneous_call": "Reported in secondary tables as R-S14328",
-        "verified_status": "Excluded \u2014 BAM reads confirm DF100-negative / R-U106-positive",
+        "verified_status": "Excluded — BAM reads confirm DF100-negative / R-U106-positive",
         "credited_to": "Dirk Struve & Adrian Ballard (BAM verification)"
       }
     ],

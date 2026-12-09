@@ -66,6 +66,7 @@ export interface AncientSample {
   year_upper: number | null;
   year_lower: number | null;
   country: string | null;
+  region?: string | null;
   site: string | null;
   culture: string | null;
   lat: number | null;

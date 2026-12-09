@@ -107,6 +107,7 @@ export function initAncientMapModule(
         <td>${fmtYear(a.year_mean)}</td>
         <td><a href="${a.discover_url}" target="_blank" rel="noopener"><code>${a.haplogroup}</code></a></td>
         <td><span class="clade-tag"><span class="legend-dot" style="background:${a.color}"></span>${a.major_clade}</span></td>
+        <td>${a.region || '—'}</td>
         <td>${a.uncertain_placement ? 'Basal / uncertain' : 'Confirmed SNP'}</td>
       </tr>`,
     )
