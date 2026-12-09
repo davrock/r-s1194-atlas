@@ -11,7 +11,7 @@ import {
   wireKeyboardShortcuts,
   wireShareButton,
 } from './utils/atlasTools';
-import { resolveSnpAlias, yfullUrl } from './utils/editorialAtlas';
+import { initThemeToggle, resolveSnpAlias, yfullUrl } from './utils/editorialAtlas';
 
 function createTooltip() {
   const tip = document.getElementById('tooltip')!;
@@ -442,6 +442,7 @@ function initTabs(onPanelShown: (panelId: string) => void) {
 }
 
 async function boot() {
+  initThemeToggle();
   const res = await fetch('./data/s1194-atlas.json');
   if (!res.ok) throw new Error(`Failed to load atlas data: HTTP ${res.status}`);
   const data = (await res.json()) as AtlasData;

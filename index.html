@@ -55,6 +55,7 @@
             />
           </div>
           <div class="header-actions">
+            <button type="button" class="btn-subtle" id="theme-toggle-btn" title="Switch to Soft Dusk low-glare reading theme">&#9680; Dusk</button>
             <button type="button" class="btn-subtle" id="share-view-btn" title="Copy a direct link to the current tab &amp; clade">Share</button>
             <button type="button" class="btn-subtle" id="glossary-toggle-btn">Glossary</button>
             <a class="btn-subtle" href="./poster.html" target="_blank" rel="noopener">1-Page Poster</a>
@@ -294,12 +295,12 @@
             </div>
           </div>
 
-          <div class="how-to-read">
-            <strong>How to read the wheel (Sunburst):</strong> The dark center is the oldest shared ancestor (<code>R-S1194</code>), and
-            each outer ring steps one level deeper down the family tree. <strong>Wider slices = more Big Y testers today.</strong>
-            White outer space on a slice simply means those testers sit at that branch without a deeper named subclade in the top 10 levels.
-            <strong>Click any slice to zoom in; click the dark center circle to zoom back out.</strong>
-          </div>
+          <details class="method-disclosure">
+            <summary>&#9432; How to read the Branch Wheel (Sunburst)</summary>
+            <div class="method-disclosure-body">
+              The dark center is the oldest shared ancestor (<code>R-S1194</code>), and each outer ring steps one level deeper down the family tree. <strong>Wider slices = more Big Y testers today.</strong> White outer space on a slice simply means those testers sit at that branch without a deeper named subclade in the top 10 levels. <strong>Click any slice to zoom in; click the center circle to zoom back out.</strong>
+            </div>
+          </details>
 
           <div class="phylo-layout">
             <div class="card">
@@ -549,11 +550,14 @@
             </div>
           </div>
 
-          <div class="how-to-read" id="geo-how-to-read">
-            <strong>How to read "Adjusted Share":</strong> Dividing by each country's total FTDNA testers cancels out huge per-capita testing gaps
-            (e.g., Ireland tests <strong>4,238 kits/M</strong> vs. UK <strong>850/M</strong>, Netherlands <strong>131/M</strong>, France <strong>97/M</strong>, Belgium <strong>73/M</strong>).
-            <strong>1.58% in the Netherlands</strong> is ~3&times; higher than the UK (0.51%). Horizontal whiskers show the <strong>95% confidence range</strong> — wider bars mean smaller sample sizes (like Belgium, <em>n</em>=11).
-          </div>
+          <details class="method-disclosure">
+            <summary>&#9432; How to read "Adjusted Share" &amp; 95% confidence whiskers</summary>
+            <div class="method-disclosure-body" id="geo-how-to-read">
+              <strong>How to read "Adjusted Share":</strong> Dividing by each country's total FTDNA testers cancels out huge per-capita testing gaps
+              (e.g., Ireland tests <strong>4,238 kits/M</strong> vs. UK <strong>850/M</strong>, Netherlands <strong>131/M</strong>, France <strong>97/M</strong>, Belgium <strong>73/M</strong>).
+              <strong>1.58% in the Netherlands</strong> is ~3&times; higher than the UK (0.51%). Horizontal whiskers show the <strong>95% confidence range</strong> — wider bars mean smaller sample sizes (like Belgium, <em>n</em>=11).
+            </div>
+          </details>
 
           <div class="grid-2">
             <div class="card">
@@ -623,17 +627,17 @@
       <!-- PANEL 4: OPTIONAL BIG Y UPGRADE HELPER (ANONYMIZED & LOCAL) -->
       <section role="tabpanel" id="panel-str" aria-labelledby="tab-str" hidden>
         <div class="panel-inner">
-          <div class="method-banner">
-            <strong>Why Big Y Matters Most (and Privacy Guarantee):</strong> Only <strong>SNP tests (Big Y-700)</strong> can place
-            you accurately on the family tree. Y-STR marker tests (like Y-37) are helpful for spotting close cousins, but over thousands
-            of years unrelated branches can accidentally drift into similar STR numbers (<em>convergence</em>). This page publishes
-            <strong>zero member kit numbers or surnames</strong> (EU GDPR-compliant).
-          </div>
+          <details class="method-disclosure">
+            <summary>&#9432; Why Big Y (SNPs) matters most &amp; EU GDPR privacy guarantee</summary>
+            <div class="method-disclosure-body">
+              Only <strong>SNP tests (Big Y-700)</strong> can place you accurately on the family tree. Y-STR marker tests (like Y-37) are helpful for spotting close cousins, but over thousands of years unrelated branches can accidentally drift into similar STR numbers (<em>convergence</em>). This page publishes <strong>zero member kit numbers or surnames</strong> (EU GDPR-compliant).
+            </div>
+          </details>
 
           <div class="card">
             <div class="card-head-row">
               <h3>Why Y-37 Alone Can Trick You: The 7&times;7 STR Convergence Proof</h3>
-              <span class="badge-warn">Red squares (GD &le; 6) = Unrelated branches looking falsely close</span>
+              <span class="badge-warn">Rose squares (GD &le; 6) = Unrelated branches looking falsely close</span>
             </div>
             <p class="small-note">
               Each square shows the Y-37 Genetic Distance (GD = number of marker step differences) between the typical ("modal") Y-37
@@ -678,14 +682,14 @@
                 summary groups them anonymously by their nearest Big Y branch modal as a rough upgrade hint only (Big Y is required to confirm).
               </p>
               <div class="table-scroll">
-                <table class="data-table" id="str-holding-summary-table">
+                <table class="data-table compact-table" id="str-holding-summary-table">
                   <thead>
                     <tr>
-                      <th scope="col">Nearest Big Y Branch Modal</th>
-                      <th scope="col">Big Y Basis</th>
-                      <th scope="col">Nearest STR Kits</th>
-                      <th scope="col">Close (GD &le; 4)</th>
-                      <th scope="col">Typical Distance</th>
+                      <th scope="col">Nearest Modal</th>
+                      <th scope="col">Basis</th>
+                      <th scope="col">Kits</th>
+                      <th scope="col">Close (&le;4)</th>
+                      <th scope="col">Med. GD</th>
                     </tr>
                   </thead>
                   <tbody></tbody>

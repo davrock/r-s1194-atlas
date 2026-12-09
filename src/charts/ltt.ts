@@ -62,6 +62,7 @@ export function initLttModule(
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `pill-btn ${activeKeys.has(s.key) ? 'active' : ''}`;
+    btn.style.setProperty('--chip-color', s.color);
     btn.innerHTML = `<span class="swatch" style="background:${s.color}"></span>${s.label} (${s.clade_count})`;
     btn.addEventListener('click', () => {
       if (activeKeys.has(s.key) && activeKeys.size > 1) {

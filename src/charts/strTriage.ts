@@ -272,10 +272,25 @@ export function initStrTriageModule(
 
     function cellFill(gd: number, same: boolean): string {
       if (same) return '#f1f5f9';
-      if (gd <= 6) return '#dc2626'; // High convergence trap (deeply divergent clades looking close!)
-      if (gd <= 8) return '#f59e0b';
-      if (gd <= 11) return '#dbeafe';
-      return '#eff6ff';
+      if (gd <= 6) return '#fde8e8'; // Soft rose convergence trap (easy on the eye, high contrast)
+      if (gd <= 8) return '#fef3c7';
+      if (gd <= 11) return '#ebf2fa';
+      return '#f7f5f0';
+    }
+
+    function cellStroke(gd: number, isDiag: boolean): string {
+      if (isDiag) return 'rgba(148,163,184,0.22)';
+      if (gd <= 6) return '#e5a3a3';
+      if (gd <= 8) return '#e9c87a';
+      return '#ffffff';
+    }
+
+    function cellInk(gd: number, isDiag: boolean): string {
+      if (isDiag) return '#94a3b8';
+      if (gd <= 6) return '#9b1c1c';
+      if (gd <= 8) return '#92400e';
+      if (gd <= 11) return '#1e3a5f';
+      return '#52606d';
     }
 
     svg
@@ -289,8 +304,8 @@ export function initStrTriageModule(
       .attr('height', y.bandwidth())
       .attr('rx', 4)
       .attr('fill', (d) => cellFill(d.gd, d.row_clade === d.col_clade))
-      .attr('stroke', '#ffffff')
-      .attr('stroke-width', 1)
+      .attr('stroke', (d) => cellStroke(d.gd, d.row_clade === d.col_clade))
+      .attr('stroke-width', 1.1)
       .on('mousemove', (ev, d) => {
         if (d.row_clade === d.col_clade) {
           showTip(ev, `<strong>${d.row_label}</strong> (self modal)`);
@@ -313,7 +328,7 @@ export function initStrTriageModule(
       .attr('dominant-baseline', 'middle')
       .attr('font-size', 11)
       .attr('font-weight', (d) => (d.row_clade === d.col_clade ? 500 : 700))
-      .attr('fill', (d) => (d.row_clade === d.col_clade ? '#94a3b8' : d.gd <= 6 ? '#ffffff' : '#0f172a'))
+      .attr('fill', (d) => cellInk(d.gd, d.row_clade === d.col_clade))
       .style('pointer-events', 'none')
       .text((d) => (d.row_clade === d.col_clade ? '—' : `GD ${d.gd}`));
 
