@@ -6,8 +6,6 @@ import { initGlobalGapModule } from './charts/globalGap';
 import { initStrTriageModule } from './charts/strTriage';
 import {
   mountCiteButton,
-  mountCsvExportButton,
-  mountSvgExportButton,
   readUrlState,
   syncUrlState,
   wireKeyboardShortcuts,
@@ -502,19 +500,6 @@ async function boot() {
     },
   });
 
-  const credit = `R-S1194 Global Phylogeny & Ancient DNA Atlas · FTDNA Discover v${data.meta.discover_tree_version} · https://davrock.github.io/r-s1194-atlas/`;
-  mountSvgExportButton('ltt-chart', 'r-s1194-branching-timeline', credit);
-  mountSvgExportButton('phylo-sunburst', 'r-s1194-phylogeny-wheel', credit);
-  mountSvgExportButton('anc-map', 'r-s1194-ancient-dna-map', credit);
-  mountSvgExportButton('geo-bar-chart', 'r-s1194-country-distribution', credit);
-  mountCsvExportButton('anc-geo-table', 'r-s1194-ancient-burials', () => ({
-    headers: ['Code', 'Name', 'Mean Year', 'Haplogroup', 'Major Clade', 'Site', 'Country', 'Culture', 'Lat', 'Lon', 'Discover URL'],
-    rows: data.ancient.geocoded.map((a) => [a.code, a.name, a.year_mean, a.haplogroup, a.major_clade, a.site, a.country, a.culture, a.lat, a.lon, a.discover_url]),
-  }));
-  mountCsvExportButton('global-matrix-table', 'r-s1194-major-branches', () => ({
-    headers: ['Clade', 'Parent', 'TMRCA Mean', 'TMRCA Oldest', 'TMRCA Youngest', 'Global Big Y', 'In Project', 'Missing Big Y', 'Coverage %', 'Discover URL'],
-    rows: data.major_clades.map((c) => [c.clade, c.parent, c.tmrca_mean, c.tmrca_oldest, c.tmrca_youngest, c.global_bigy_testers, c.project_bigy_kits, c.missing_bigy_estimate, c.project_coverage_pct, c.discover_url]),
-  }));
   mountCiteButton(
     `R-S1194 Global Phylogeny, Diversification & Ancient DNA Atlas. Aggregate visualization of FTDNA Discover v${data.meta.discover_tree_version} (snapshot ${data.meta.generated_at_utc.slice(0, 10)}) alongside anonymized R-S1194 project summaries. https://davrock.github.io/r-s1194-atlas/`,
   );
