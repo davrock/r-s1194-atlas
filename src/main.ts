@@ -4,6 +4,15 @@ import { initPhyloExplorerModule } from './charts/phyloExplorer';
 import { initAncientMapModule } from './charts/ancientMap';
 import { initGlobalGapModule } from './charts/globalGap';
 import { initStrTriageModule } from './charts/strTriage';
+import {
+  mountCiteButton,
+  mountCsvExportButton,
+  mountSvgExportButton,
+  readUrlState,
+  syncUrlState,
+  wireKeyboardShortcuts,
+  wireShareButton,
+} from './utils/atlasTools';
 
 function createTooltip() {
   const tip = document.getElementById('tooltip')!;
@@ -386,7 +395,7 @@ function initTabs(onPanelShown: (panelId: string) => void) {
       panels[i].hidden = !selected;
     });
     if (focus) tabs[safeIdx].focus();
-    if (updateHash && window.location.hash !== idxToHash[safeIdx]) {
+    if (updateHash && !window.location.search && window.location.hash !== idxToHash[safeIdx]) {
       history.replaceState(null, '', idxToHash[safeIdx]);
     }
     onPanelShown(panels[safeIdx].id);
@@ -431,8 +440,22 @@ async function boot() {
   const globalApi = initGlobalGapModule(data, showTip, hideTip);
   const strApi = initStrTriageModule(data, showTip, hideTip);
 
+  const initialUrl = readUrlState();
+  let activeTabName = initialUrl.tab || 'ltt';
+  let activeClade: string | null = initialUrl.clade;
+  const panelToTab: Record<string, string> = {
+    'panel-ltt': 'ltt',
+    'panel-phylo': 'phylo',
+    'panel-ancient': 'ancient',
+    'panel-global': 'global',
+    'panel-str': 'str',
+  };
+  const tabToIdx: Record<string, number> = { ltt: 0, phylo: 1, ancient: 2, global: 3, geo: 3, str: 4 };
+
   const tabCtrl = initTabs((panelId) => {
     hideTip();
+    activeTabName = panelToTab[panelId] || 'ltt';
+    syncUrlState(activeTabName, activeClade);
     if (panelId === 'panel-phylo') {
       requestAnimationFrame(() => phyloApi.render());
     } else if (panelId === 'panel-global') {
@@ -445,7 +468,9 @@ async function boot() {
   });
 
   const jumpGlobalClade = (cladeKey: string) => {
+    activeClade = cladeKey;
     tabCtrl.activate(3, false, true);
+    syncUrlState('global', cladeKey);
     requestAnimationFrame(() => {
       globalApi.selectClade(cladeKey);
       document.getElementById('geo-bar-chart')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -456,7 +481,9 @@ async function boot() {
 
   hydrateLookup(data, {
     jumpPhyloClade: (cladeKey) => {
+      activeClade = cladeKey;
       tabCtrl.activate(1, false, true);
+      syncUrlState('phylo', cladeKey);
       requestAnimationFrame(() => {
         phyloApi.zoomToClade(cladeKey, cladeKey);
         document.getElementById('phylo-sunburst')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -464,7 +491,9 @@ async function boot() {
     },
     jumpGlobalClade,
     jumpAncientClade: (bucketKey, sampleCode) => {
+      activeClade = bucketKey;
       tabCtrl.activate(2, false, true);
+      syncUrlState('ancient', bucketKey);
       requestAnimationFrame(() => {
         ancientApi.filterByClade(bucketKey);
         if (sampleCode) ancientApi.selectSampleByCode(sampleCode);
@@ -472,6 +501,37 @@ async function boot() {
       });
     },
   });
+
+  const credit = `R-S1194 Global Phylogeny & Ancient DNA Atlas · FTDNA Discover v${data.meta.discover_tree_version} · https://davrock.github.io/r-s1194-atlas/`;
+  mountSvgExportButton('ltt-chart', 'r-s1194-branching-timeline', credit);
+  mountSvgExportButton('phylo-sunburst', 'r-s1194-phylogeny-wheel', credit);
+  mountSvgExportButton('anc-map', 'r-s1194-ancient-dna-map', credit);
+  mountSvgExportButton('geo-bar-chart', 'r-s1194-country-distribution', credit);
+  mountCsvExportButton('anc-geo-table', 'r-s1194-ancient-burials', () => ({
+    headers: ['Code', 'Name', 'Mean Year', 'Haplogroup', 'Major Clade', 'Site', 'Country', 'Culture', 'Lat', 'Lon', 'Discover URL'],
+    rows: data.ancient.geocoded.map((a) => [a.code, a.name, a.year_mean, a.haplogroup, a.major_clade, a.site, a.country, a.culture, a.lat, a.lon, a.discover_url]),
+  }));
+  mountCsvExportButton('global-matrix-table', 'r-s1194-major-branches', () => ({
+    headers: ['Clade', 'Parent', 'TMRCA Mean', 'TMRCA Oldest', 'TMRCA Youngest', 'Global Big Y', 'In Project', 'Missing Big Y', 'Coverage %', 'Discover URL'],
+    rows: data.major_clades.map((c) => [c.clade, c.parent, c.tmrca_mean, c.tmrca_oldest, c.tmrca_youngest, c.global_bigy_testers, c.project_bigy_kits, c.missing_bigy_estimate, c.project_coverage_pct, c.discover_url]),
+  }));
+  mountCiteButton(
+    `R-S1194 Global Phylogeny, Diversification & Ancient DNA Atlas. Aggregate visualization of FTDNA Discover v${data.meta.discover_tree_version} (snapshot ${data.meta.generated_at_utc.slice(0, 10)}) alongside anonymized R-S1194 project summaries. https://davrock.github.io/r-s1194-atlas/`,
+  );
+  wireShareButton('share-view-btn', () => ({ tab: activeTabName, clade: activeClade }));
+  wireKeyboardShortcuts();
+
+  if (initialUrl.tab && initialUrl.tab in tabToIdx) {
+    activeClade = initialUrl.clade;
+    tabCtrl.activate(tabToIdx[initialUrl.tab], false, false);
+    if (initialUrl.clade) {
+      requestAnimationFrame(() => {
+        if (initialUrl.tab === 'phylo') phyloApi.zoomToClade(initialUrl.clade!, initialUrl.clade!);
+        else if (initialUrl.tab === 'global' || initialUrl.tab === 'geo') globalApi.selectClade(initialUrl.clade!);
+        else if (initialUrl.tab === 'ancient') ancientApi.filterByClade(initialUrl.clade!);
+      });
+    }
+  }
 }
 
 boot().catch((err) => {

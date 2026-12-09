@@ -4,6 +4,8 @@ import countriesAtlas from 'world-atlas/countries-50m.json';
 import type { AncientSample, AtlasData } from '../types';
 import { fmtYear } from './ltt';
 
+type S1194View = 'europe' | 'atlantic';
+
 export function initAncientMapModule(
   data: AtlasData,
   showTip: (ev: MouseEvent, html: string) => void,
@@ -21,12 +23,47 @@ export function initAncientMapModule(
   document.getElementById('anc-geo-count')!.textContent = String(data.ancient.geocoded.length);
   document.getElementById('anc-pend-count')!.textContent = String(data.ancient.pending_coords.length);
 
-  // Clickable SNP clade legend filters
   const bucketCounts = new Map<string, number>();
   for (const a of data.ancient.geocoded) {
     bucketCounts.set(a.major_clade, (bucketCounts.get(a.major_clade) || 0) + 1);
   }
   let selectedBucket: string | null = null;
+  let currentView: S1194View | null = 'europe';
+  let currentK = 1;
+  let highlightedCode: string | null = null;
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const world = feature(countriesAtlas as any, (countriesAtlas as any).objects.countries) as any;
+
+  const W = 760;
+  const H = 460;
+  const projection = d3
+    .geoMercator()
+    .center([6.5, 52.8])
+    .scale(920)
+    .translate([W / 2, H / 2]);
+  const path = d3.geoPath(projection);
+
+  const coordCounts = new Map<string, number>();
+  const jittered = data.ancient.geocoded.map((a) => {
+    const key = `${a.lat!.toFixed(2)},${a.lon!.toFixed(2)}`;
+    const idx = coordCounts.get(key) || 0;
+    coordCounts.set(key, idx + 1);
+    const angle = idx * 2.399963229728653;
+    const radius = idx === 0 ? 0 : Math.min(0.28, 0.12 * Math.sqrt(idx));
+    const plotLat = a.lat! + Math.sin(angle) * radius * 0.68;
+    const plotLon = a.lon! + Math.cos(angle) * radius;
+    const pt = projection([plotLon, plotLat]) || [-999, -999];
+    return { ...a, plotLat, plotLon, px: pt[0], py: pt[1] };
+  });
+  const byCode = new Map(jittered.map((a) => [a.code, a]));
+
+  function setActiveViewButtons(view: S1194View | null) {
+    currentView = view;
+    document.querySelectorAll<HTMLButtonElement>('[data-map-view]').forEach((b) => {
+      b.classList.toggle('active', view !== null && b.dataset.mapView === view);
+    });
+  }
 
   function renderLegend() {
     const presentBuckets = data.ancient.buckets.filter((b) => bucketCounts.has(b.key));
@@ -49,7 +86,6 @@ export function initAncientMapModule(
   }
   renderLegend();
 
-  // Render BAM-verified errata
   errataEl.innerHTML = data.ancient.errata
     .map(
       (e) => `
@@ -62,7 +98,6 @@ export function initAncientMapModule(
     )
     .join('');
 
-  // Render pending-coords table
   const pendBody = document.querySelector('#anc-pend-table tbody')!;
   pendBody.innerHTML = data.ancient.pending_coords
     .map(
@@ -77,26 +112,8 @@ export function initAncientMapModule(
     )
     .join('');
 
-  // Build TopoJSON Europe feature collection once
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const world = feature(countriesAtlas as any, (countriesAtlas as any).objects.countries) as any;
-
-  // Deterministic micro-offset for co-located sites (e.g. Collegno x6, Pocklington x3, Wetwang x3)
-  const coordCounts = new Map<string, number>();
-  const jittered = data.ancient.geocoded.map((a) => {
-    const key = `${a.lat!.toFixed(2)},${a.lon!.toFixed(2)}`;
-    const idx = coordCounts.get(key) || 0;
-    coordCounts.set(key, idx + 1);
-    const angle = idx * 1.15;
-    const radius = idx === 0 ? 0 : 0.28 + idx * 0.08;
-    return {
-      ...a,
-      plotLat: a.lat! + Math.sin(angle) * radius * 0.65,
-      plotLon: a.lon! + Math.cos(angle) * radius,
-    };
-  });
-
   function showDetail(a: AncientSample) {
+    highlightedCode = a.code;
     const range =
       a.year_upper !== null && a.year_lower !== null
         ? `${fmtYear(a.year_upper)} – ${fmtYear(a.year_lower)}`
@@ -120,19 +137,14 @@ export function initAncientMapModule(
         <dd><a href="${a.discover_url}" target="_blank" rel="noopener">View on FTDNA Discover &nearr;</a></dd>
       </dl>
     `;
+    applyZoomStyling();
   }
 
-  // Default detail to earliest burial (Unterhautzenthal 28)
-  if (data.ancient.geocoded.length > 0) {
-    showDetail(data.ancient.geocoded[0]);
-  }
-
-  // Render geocoded table
   const geoBody = document.querySelector('#anc-geo-table tbody')!;
   geoBody.innerHTML = data.ancient.geocoded
     .map(
       (a, idx) => `
-      <tr class="clickable" data-idx="${idx}">
+      <tr class="clickable" data-idx="${idx}" data-code="${a.code}">
         <td><strong>${a.name}</strong><br/><code class="muted">${a.code}</code></td>
         <td>${fmtYear(a.year_mean)}</td>
         <td><span class="clade-tag"><span class="legend-dot" style="background:${a.color}"></span>${a.haplogroup}</span></td>
@@ -142,36 +154,20 @@ export function initAncientMapModule(
     )
     .join('');
 
-  geoBody.querySelectorAll('tr').forEach((tr) => {
-    tr.addEventListener('click', () => {
-      const idx = Number((tr as HTMLElement).dataset.idx);
-      showDetail(data.ancient.geocoded[idx]);
-    });
-  });
-
-  // Setup Map SVG once
   const mapEl = document.getElementById('anc-map')!;
-  const W = 760;
-  const H = 460;
+  mapEl.innerHTML = '';
   const svg = d3
     .select(mapEl)
     .append('svg')
     .attr('viewBox', `0 0 ${W} ${H}`)
     .style('width', '100%')
     .style('height', 'auto')
-    .style('display', 'block');
+    .style('display', 'block')
+    .style('cursor', 'grab');
 
-  const projection = d3
-    .geoMercator()
-    .center([6.5, 52.8])
-    .scale(920)
-    .translate([W / 2, H / 2]);
-
-  const path = d3.geoPath(projection);
-
-  // Ocean backdrop + land
   svg.append('rect').attr('width', W).attr('height', H).attr('fill', '#e8f1f8');
-  svg
+  const zoomRoot = svg.append('g');
+  const landPaths = zoomRoot
     .append('g')
     .selectAll('path')
     .data(world.features)
@@ -181,8 +177,102 @@ export function initAncientMapModule(
     .attr('stroke', '#cbd5e1')
     .attr('stroke-width', 0.8);
 
-  const pinsLayer = svg.append('g');
-  const labelsLayer = svg.append('g');
+  const pinsLayer = zoomRoot.append('g');
+  const labelsLayer = zoomRoot.append('g').style('pointer-events', 'none');
+
+  const zoomCtrl = document.createElement('div');
+  zoomCtrl.className = 'map-zoom-controls';
+  zoomCtrl.innerHTML = `
+    <button type="button" class="map-zoom-btn" data-zoom="in" aria-label="Zoom in" title="Zoom in">+</button>
+    <button type="button" class="map-zoom-btn" data-zoom="out" aria-label="Zoom out" title="Zoom out">&minus;</button>
+    <button type="button" class="map-zoom-btn" data-zoom="reset" aria-label="Reset view" title="Reset view">&#8634;</button>
+  `;
+  mapEl.appendChild(zoomCtrl);
+
+  const hintEl = document.createElement('div');
+  hintEl.className = 'map-zoom-hint';
+  mapEl.appendChild(hintEl);
+
+  function updateHint() {
+    const lbl = currentView === 'europe' ? 'North Sea & Europe' : currentView === 'atlantic' ? 'Full North Atlantic' : 'Custom zoom';
+    hintEl.textContent = `Scroll to zoom · Drag to pan · ${lbl} (${currentK.toFixed(1)}×)`;
+  }
+
+  function applyZoomStyling() {
+    landPaths.attr('stroke-width', 0.8 / currentK);
+    pinsLayer
+      .selectAll<SVGCircleElement, (typeof jittered)[number]>('circle')
+      .attr('r', (d) => (highlightedCode === d.code ? 8.2 : 6.6) / Math.pow(currentK, 0.58))
+      .attr('stroke-width', (d) => (highlightedCode === d.code ? 2.2 : d.uncertain_placement ? 1.4 : 1.1) / Math.pow(currentK, 0.65));
+    labelsLayer.selectAll<SVGTextElement, unknown>('text').attr('font-size', 10 / Math.pow(currentK, 0.62)).attr('stroke-width', 2.8 / Math.pow(currentK, 0.62));
+  }
+
+  let currentTransform = d3.zoomIdentity;
+  const zoom = d3
+    .zoom<SVGSVGElement, unknown>()
+    .scaleExtent([0.38, 8])
+    .on('start', () => svg.style('cursor', 'grabbing'))
+    .on('end', () => svg.style('cursor', 'grab'))
+    .on('zoom', (ev) => {
+      currentTransform = ev.transform;
+      zoomRoot.attr('transform', ev.transform.toString());
+      currentK = ev.transform.k;
+      if (ev.sourceEvent) setActiveViewButtons(null);
+      applyZoomStyling();
+      updateHint();
+    });
+
+  svg.call(zoom);
+
+  function zoomToRegion(view: S1194View, animate = true) {
+    setActiveViewButtons(view);
+    let target = d3.zoomIdentity;
+    if (view === 'atlantic') {
+      // Frame Greenland/Iceland all the way to Austria/Italy
+      const corners = [projection([-54, 68]), projection([22, 43])].filter((p): p is [number, number] => p !== null);
+      if (corners.length === 2) {
+        const dx = Math.abs(corners[1][0] - corners[0][0]);
+        const dy = Math.abs(corners[1][1] - corners[0][1]);
+        const k = Math.max(0.4, Math.min(1.0, (W - 40) / dx, (H - 40) / dy));
+        const cx = (corners[0][0] + corners[1][0]) / 2;
+        const cy = (corners[0][1] + corners[1][1]) / 2;
+        target = d3.zoomIdentity.translate(W / 2 - cx * k, H / 2 - cy * k).scale(k);
+      }
+    }
+    if (animate) svg.transition().duration(450).call(zoom.transform, target);
+    else svg.call(zoom.transform, target);
+  }
+
+  zoomCtrl.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const act = btn.dataset.zoom;
+      if (act === 'in') {
+        setActiveViewButtons(null);
+        svg.transition().duration(250).call(zoom.scaleBy, 1.5);
+      } else if (act === 'out') {
+        setActiveViewButtons(null);
+        svg.transition().duration(250).call(zoom.scaleBy, 1 / 1.5);
+      } else {
+        zoomToRegion('europe');
+      }
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-map-view]').forEach((btn) => {
+    btn.addEventListener('click', () => zoomToRegion(btn.dataset.mapView as S1194View));
+  });
+
+  geoBody.querySelectorAll<HTMLTableRowElement>('tr').forEach((tr) => {
+    tr.addEventListener('click', () => {
+      const s = byCode.get(tr.dataset.code || '');
+      if (s) {
+        showDetail(s);
+        const targetK = Math.max(currentK, 1.6);
+        setActiveViewButtons(null);
+        svg.transition().duration(420).call(zoom.transform, d3.zoomIdentity.translate(W / 2 - s.px * targetK, H / 2 - s.py * targetK).scale(targetK));
+      }
+    });
+  });
 
   function updateMap() {
     const maxYear = Number(sliderEl.value);
@@ -199,33 +289,25 @@ export function initAncientMapModule(
       ? `${visible.length} matching ${selectedBucket}`
       : `${visible.length} / ${jittered.length} geocoded`;
 
-    // Highlight matching rows in geocoded table
     const visCodes = new Set(visible.map((v) => v.code));
     geoBody.querySelectorAll<HTMLTableRowElement>('tr').forEach((tr) => {
-      const idx = Number(tr.dataset.idx);
-      const item = data.ancient.geocoded[idx];
-      tr.style.display = !selectedBucket || (item && visCodes.has(item.code)) ? '' : 'none';
+      const code = tr.dataset.code || '';
+      tr.style.display = !selectedBucket || visCodes.has(code) ? '' : 'none';
     });
 
     pinsLayer
       .selectAll<SVGCircleElement, (typeof jittered)[number]>('circle')
       .data(visible, (d) => d.code)
-      .join(
-        (enter) =>
-          enter
-            .append('circle')
-            .attr('cx', (d) => projection([d.plotLon, d.plotLat])?.[0] || -99)
-            .attr('cy', (d) => projection([d.plotLon, d.plotLat])?.[1] || -99)
-            .attr('r', 6.8)
-            .attr('fill', (d) => d.color)
-            .attr('fill-opacity', (d) => (d.uncertain_placement ? 0.65 : 0.92))
-            .attr('stroke', '#0f172a')
-            .attr('stroke-width', (d) => (d.uncertain_placement ? 1.4 : 1.1))
-            .attr('stroke-dasharray', (d) => (d.uncertain_placement ? '2,2' : null))
-            .style('cursor', 'pointer'),
-        (update) => update,
-        (exit) => exit.remove(),
-      )
+      .join('circle')
+      .attr('cx', (d) => d.px)
+      .attr('cy', (d) => d.py)
+      .attr('r', (d) => (highlightedCode === d.code ? 8.2 : 6.6) / Math.pow(currentK, 0.58))
+      .attr('fill', (d) => d.color)
+      .attr('fill-opacity', (d) => (d.uncertain_placement ? 0.65 : 0.92))
+      .attr('stroke', '#0f172a')
+      .attr('stroke-width', (d) => (highlightedCode === d.code ? 2.2 : d.uncertain_placement ? 1.4 : 1.1) / Math.pow(currentK, 0.65))
+      .attr('stroke-dasharray', (d) => (d.uncertain_placement ? '2,2' : null))
+      .style('cursor', 'pointer')
       .on('mousemove', (ev, d) => {
         showTip(
           ev,
@@ -239,15 +321,14 @@ export function initAncientMapModule(
     const anchors = new Set(['UZH028', 'KUC008', 'CGG022445', 'I7632', 'I21893', 'CGG107506', 'CGG107758', 'CL145', 'VK25', 'VK175']);
     const labelData = visible.filter((d) => {
       if (!anchors.has(d.code)) return false;
-      const pt = projection([d.plotLon, d.plotLat]);
-      return pt !== null && pt[0] >= 12 && pt[0] <= W - 12 && pt[1] >= 12 && pt[1] <= H - 12;
+      const sx = currentTransform.applyX(d.px);
+      const sy = currentTransform.applyY(d.py);
+      return sx >= 12 && sx <= W - 12 && sy >= 12 && sy <= H - 12;
     });
     labelsLayer.selectAll('*').remove();
     const placed: Array<{ x0: number; x1: number; y0: number; y1: number }> = [];
-    // Prefer left placement for British sites adjacent to the North Sea cluster
     const preferLeft = new Set(['VK175', 'I7632']);
     for (const d of labelData) {
-      const pt = projection([d.plotLon, d.plotLat])!;
       const txt = `${d.site || d.name} (${fmtYear(d.year_mean)})`;
       const tw = txt.length * 5.6 + 6;
       const th = 12;
@@ -264,8 +345,8 @@ export function initAncientMapModule(
             { dx: 10, dy: 15, anchor: 'start' },
           ];
       for (const c of cands) {
-        const tx = pt[0] + c.dx;
-        const ty = pt[1] + c.dy;
+        const tx = d.px + c.dx;
+        const ty = d.py + c.dy;
         const x0 = c.anchor === 'start' ? tx : tx - tw;
         const x1 = x0 + tw;
         const y0 = ty - th + 2;
@@ -278,11 +359,11 @@ export function initAncientMapModule(
           .attr('x', tx)
           .attr('y', ty)
           .attr('text-anchor', c.anchor)
-          .attr('font-size', 10)
+          .attr('font-size', 10 / Math.pow(currentK, 0.62))
           .attr('font-weight', 700)
           .attr('fill', '#1e293b')
           .attr('stroke', '#ffffff')
-          .attr('stroke-width', 2.8)
+          .attr('stroke-width', 2.8 / Math.pow(currentK, 0.62))
           .attr('paint-order', 'stroke')
           .text(txt);
         break;
@@ -298,36 +379,53 @@ export function initAncientMapModule(
       playBtn.textContent = '▶ Play Timeline';
       return;
     }
-    if (Number(sliderEl.value) >= 1650) sliderEl.value = '-2000';
+    if (Number(sliderEl.value) >= Number(sliderEl.max)) {
+      sliderEl.value = sliderEl.min;
+    }
     playBtn.textContent = '⏸ Pause';
     timer = window.setInterval(() => {
       const cur = Number(sliderEl.value);
-      if (cur >= 1650) {
+      const next = Math.min(Number(sliderEl.max), cur + 150);
+      sliderEl.value = String(next);
+      updateMap();
+      if (next >= Number(sliderEl.max)) {
         window.clearInterval(timer!);
         timer = null;
         playBtn.textContent = '▶ Play Timeline';
-        return;
       }
-      sliderEl.value = String(cur + 50);
-      updateMap();
-    }, 180);
+    }, 320);
   });
 
   sliderEl.addEventListener('input', updateMap);
   uncToggle.addEventListener('change', updateMap);
+
+  if (data.ancient.geocoded.length > 0) showDetail(data.ancient.geocoded[0]);
   updateMap();
+  zoomToRegion('europe', false);
 
   return {
     filterByClade(bucketKey: string | null) {
+      if (timer !== null) {
+        window.clearInterval(timer);
+        timer = null;
+        playBtn.textContent = '▶ Play Timeline';
+      }
       selectedBucket = bucketKey && bucketCounts.has(bucketKey) ? bucketKey : null;
-      sliderEl.value = '1650';
-      uncToggle.checked = true;
+      sliderEl.value = sliderEl.max;
       renderLegend();
       updateMap();
     },
-    selectSampleByCode(code: string) {
-      const found = data.ancient.geocoded.find((a) => a.code === code);
-      if (found) showDetail(found);
+    selectSampleByCode(sampleCode: string) {
+      const match = byCode.get(sampleCode);
+      if (match) {
+        showDetail(match);
+        const targetK = 1.8;
+        setActiveViewButtons(null);
+        svg
+          .transition()
+          .duration(420)
+          .call(zoom.transform, d3.zoomIdentity.translate(W / 2 - match.px * targetK, H / 2 - match.py * targetK).scale(targetK));
+      }
     },
   };
 }

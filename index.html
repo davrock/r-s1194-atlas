@@ -9,9 +9,32 @@
       name="description"
       content="Cross-clade Lineage-Through-Time diversification, SNP-colored European ancient DNA atlas, global FTDNA Discover normalized prevalence vs. project coverage, and STR palindrome triage for Y-DNA haplogroup R-S1194."
     />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://davrock.github.io/r-s1194-atlas/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Y-DNA Atlas Suite" />
+    <meta property="og:title" content="R-S1194 Global Phylogeny, Diversification &amp; Ancient DNA Atlas" />
+    <meta property="og:description" content="Tier-3 Deep Y-DNA Atlas for R1b-L151 &gt; R-S1194: 349 dated SNP subclades, 2,610 global Big Y testers, 40 ancient skeletons, normalized country hotspots, and STR palindrome triage." />
+    <meta property="og:url" content="https://davrock.github.io/r-s1194-atlas/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="R-S1194 Global Phylogeny &amp; Ancient DNA Atlas" />
+    <meta name="twitter:description" content="Complete leaf-level Y-DNA atlas for R-S1194: diversification waves, zoomable 349-branch tree, ancient DNA map, and STR triage." />
     <link rel="stylesheet" href="./src/styles.css" />
   </head>
   <body>
+    <nav class="tier-bar" aria-label="Y-DNA Atlas Suite navigation">
+      <div class="tier-bar-inner">
+        <div class="tier-crumbs">
+          <span class="tier-label">Y-DNA Atlas Suite:</span>
+          <a class="tier-link" href="https://davrock.github.io/ydna-world-atlas/">Tier 1 &middot; World Y-DNA (A-PR2921)</a>
+          <span class="tier-sep">&rsaquo;</span>
+          <a class="tier-link" href="https://davrock.github.io/r1b-macro-atlas/">Tier 2 &middot; Macro R1b (R-M343)</a>
+          <span class="tier-sep">&rsaquo;</span>
+          <span class="tier-current">Tier 3 &middot; Deep R-S1194</span>
+        </div>
+        <span class="tier-tagline">Zoom from humankind down to individual SNP subclades</span>
+      </div>
+    </nav>
     <header class="site-header">
       <div class="container header-inner">
         <div>
@@ -24,6 +47,7 @@
           </p>
         </div>
         <div class="header-actions">
+          <button type="button" class="btn-secondary" id="share-view-btn" title="Copy a direct link to the current tab &amp; clade">&#128279; Copy Share Link</button>
           <button type="button" class="btn-secondary" id="glossary-toggle-btn">? Plain-English Glossary</button>
           <a class="btn-secondary" href="./poster.html" target="_blank" rel="noopener">Print / 1-Page Poster</a>
           <a class="btn-ghost" href="https://discover.familytreedna.com/y-dna/R-S1194/story" target="_blank" rel="noopener">FTDNA Discover &nearr;</a>
@@ -430,11 +454,17 @@
 
           <div class="map-layout">
             <div class="card map-card">
-              <div class="map-legend" id="anc-legend"></div>
+              <div class="map-toolbar">
+                <div class="map-legend" id="anc-legend"></div>
+                <div class="map-view-strip" role="group" aria-label="R-S1194 map region presets">
+                  <button type="button" class="mini-view-btn active" data-map-view="europe">North Sea &amp; Europe</button>
+                  <button type="button" class="mini-view-btn" data-map-view="atlantic">Full North Atlantic (incl. Greenland)</button>
+                </div>
+              </div>
               <div id="anc-map" class="map-stage"></div>
               <p class="footnote">
                 <strong>Solid circle</strong> = deep confirmed SNP branch; <strong>dashed circle</strong> = lower-coverage ancient DNA
-                that could only be placed on a broader parent branch. Click any circle to inspect its dig site, date range, and Discover page.
+                that could only be placed on a broader parent branch. Scroll to zoom, drag to pan, or click any circle / table row to inspect its dig site.
               </p>
             </div>
             <div class="side-stack">

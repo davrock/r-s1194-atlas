@@ -1139,3 +1139,289 @@ code {
   font-size: 0.88rem;
   color: #334155;
 }
+
+
+/* ============================================================================
+   3-Tier Suite Bar, Interactive Map Controls, Export Actions & Mobile Polish
+   ============================================================================ */
+.tier-bar {
+  background: #0f172a;
+  color: #cbd5e1;
+  font-size: 0.76rem;
+  border-bottom: 1px solid #1e293b;
+}
+
+.tier-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  padding: 0.44rem 1.25rem;
+  max-width: 1340px;
+  margin-inline: auto;
+}
+
+.tier-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.tier-label {
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-right: 0.3rem;
+}
+
+.tier-tagline {
+  color: #94a3b8;
+}
+
+.tier-link {
+  color: #93c5fd;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.tier-link:hover {
+  background: rgba(147, 197, 253, 0.14);
+  color: #ffffff;
+}
+
+.tier-current {
+  background: #1d4ed8;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 0.16rem 0.58rem;
+  border-radius: 999px;
+}
+
+.tier-sep {
+  color: #475569;
+  font-weight: 700;
+}
+
+.map-stage {
+  position: relative;
+}
+
+.map-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 0.6rem;
+}
+
+.map-toolbar .map-legend {
+  margin-bottom: 0;
+}
+
+.map-view-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.mini-view-btn {
+  padding: 0.2rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.mini-view-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.mini-view-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.map-zoom-controls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 5;
+}
+
+.map-zoom-btn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+.map-zoom-btn:hover {
+  background: #ffffff;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.map-zoom-hint {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.export-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.2rem 0.52rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.export-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.atlas-toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1200;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.atlas-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 720px) {
+  .container {
+    padding-inline: 0.8rem;
+  }
+  .tier-bar-inner {
+    padding: 0.4rem 0.8rem;
+  }
+  .tier-tagline {
+    display: none;
+  }
+  .header-actions {
+    width: 100%;
+  }
+  .seg-control {
+    flex-wrap: wrap;
+  }
+  .detail-kv {
+    grid-template-columns: 112px 1fr;
+  }
+}
+
+/* Zero horizontal overflow on narrow mobile viewports */
+.panel-inner,
+.grid-2 > *,
+.map-layout > *,
+.phylo-layout > *,
+.side-stack,
+.card,
+.table-scroll,
+.heatmap-wrap,
+.chart-stage-lg,
+.chart-stage-md {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.heatmap-wrap {
+  overflow-x: auto;
+}
+
+@media (max-width: 720px) {
+  .grid-2,
+  .map-layout,
+  .phylo-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .select-input,
+  .text-input {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .slider-row {
+    flex-wrap: wrap;
+  }
+  .slider-wrap {
+    min-width: 0;
+    width: 100%;
+  }
+  .slider-readout {
+    align-items: flex-start;
+    min-width: 0;
+  }
+  .chart-title-row,
+  .card-head-row {
+    flex-wrap: wrap;
+  }
+  .badge-neutral,
+  .badge-accent,
+  .badge-warn {
+    white-space: normal;
+  }
+}
