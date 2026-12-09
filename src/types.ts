@@ -74,6 +74,12 @@ export interface AncientSample {
   uncertain_placement: boolean;
   discover_url: string;
   ancestors: string[];
+  pub?: string;
+  doi?: string;
+  mtdna?: string;
+  date_method?: string;
+  c14_date?: string;
+  cov?: number;
 }
 
 export interface ErrataEntry {
