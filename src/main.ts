@@ -11,6 +11,7 @@ import {
   wireKeyboardShortcuts,
   wireShareButton,
 } from './utils/atlasTools';
+import { resolveSnpAlias, yfullUrl } from './utils/editorialAtlas';
 
 function createTooltip() {
   const tip = document.getElementById('tooltip')!;
@@ -155,6 +156,7 @@ function hydrateLookup(
 
   let currentMatches: LookupClade[] = [];
   let activeIdx = 0;
+  let lastAliasNote: string | null = null;
 
   function findDeepestFeatured(ancestors: string[]): MajorClade {
     const chain = toRootFirst(ancestors);
@@ -193,16 +195,22 @@ function hydrateLookup(
       .map((s) => `<strong>${s.name}</strong> (${fmtYear(s.year_mean)}, ${s.country || 'coords pending'})`)
       .join(' · ');
 
+    const aliasBadge = lastAliasNote
+      ? `<span class="badge-neutral" style="margin-left:0.35rem;">Alias: ${lastAliasNote}</span>`
+      : '';
     const cardHtml = `
       <div class="lookup-card">
         <div class="card-head-row" style="margin:0;">
           <div>
-            <strong>SNP Clade <code>${c.clade}</code></strong>
+            <strong>Lineage Path · <code>${c.clade}</code></strong>${aliasBadge}
             <span class="muted">TMRCA ${fmtYear(c.tmrca_mean)}</span>
           </div>
-          <span class="badge-neutral">${c.testers.toLocaleString()} global Big Y testers (${((c.testers / data.meta.global_bigy_testers) * 100).toFixed(1)}% of R-S1194)</span>
+          <div style="display:flex;align-items:center;gap:0.45rem;">
+            <span class="badge-neutral">${c.testers.toLocaleString()} global Big Y (${((c.testers / data.meta.global_bigy_testers) * 100).toFixed(1)}% of R-S1194)</span>
+            <button type="button" class="btn-subtle" id="lookup-close-btn" style="padding:0.15rem 0.5rem;">&times;</button>
+          </div>
         </div>
-        <div class="lookup-path"><strong>Full Path:</strong> ${orderedPath.join(' › ')}</div>
+        <div class="lookup-path"><strong>Paternal Journey:</strong> A-PR2921 &rsaquo; R-M343 &rsaquo; R-L151 &rsaquo; ${orderedPath.join(' &rsaquo; ')}</div>
         <div class="lookup-metrics">
           <span><strong>Coverage Benchmark (${featured.clade}):</strong> ${featured.project_bigy_kits}/${featured.global_bigy_testers} in project (${featured.project_coverage_pct.toFixed(1)}%, ${featured.missing_bigy_estimate.toLocaleString()} unrecruited)</span>
         </div>
@@ -211,14 +219,20 @@ function hydrateLookup(
         </div>
         <div class="lookup-actions">
           <button type="button" class="btn-primary" data-act="phylo" data-val="${c.clade}">Zoom on Branch Wheel &rarr;</button>
-          <button type="button" class="btn-secondary" data-act="global" data-val="${featured.clade}">See ${featured.clade} Countries &amp; Missing Testers &rarr;</button>
-          <button type="button" class="btn-secondary" data-act="ancient" data-val="${c.major_clade}" data-sample="${nearest.samples[0]?.code || ''}">See Ancient Cousins on Map &rarr;</button>
-          <a class="btn-ghost" href="https://discover.familytreedna.com/y-dna/${c.clade}/story" target="_blank" rel="noopener">FTDNA Discover &nearr;</a>
+          <button type="button" class="btn-secondary" data-act="global" data-val="${featured.clade}">See ${featured.clade} Countries &rarr;</button>
+          <button type="button" class="btn-secondary" data-act="ancient" data-val="${c.major_clade}" data-sample="${nearest.samples[0]?.code || ''}">Ancient Cousins on Map &rarr;</button>
+          <a class="btn-subtle" href="${yfullUrl(c.clade)}" target="_blank" rel="noopener">YFull YTree &nearr;</a>
+          <a class="btn-subtle" href="https://discover.familytreedna.com/y-dna/${c.clade}/story" target="_blank" rel="noopener">FTDNA Discover &nearr;</a>
+          <a class="btn-subtle" href="https://davrock.github.io/r1b-macro-atlas/?clade=R-S1194">Macro R1b (Tier 2) &nearr;</a>
         </div>
       </div>
     `;
 
     resultsEl!.innerHTML = picksHtml + cardHtml;
+    document.getElementById('lookup-close-btn')?.addEventListener('click', () => {
+      resultsEl!.hidden = true;
+      input!.value = '';
+    });
 
     resultsEl!.querySelectorAll<HTMLButtonElement>('.lookup-pick-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -243,9 +257,13 @@ function hydrateLookup(
     if (!q) {
       resultsEl!.hidden = true;
       currentMatches = [];
+      lastAliasNote = null;
       return;
     }
-    const ql = q.toLowerCase();
+    const resolved = resolveSnpAlias(q);
+    lastAliasNote = resolved.aliasUsed && resolved.canonical ? `${resolved.aliasUsed} → ${resolved.canonical}` : null;
+    const effective = (resolved.canonical || q).toLowerCase();
+    const ql = effective;
     const normClade = ql.startsWith('r-') ? ql : `r-${ql}`;
 
     const matches: LookupClade[] = [];

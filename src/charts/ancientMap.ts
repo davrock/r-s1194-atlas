@@ -3,6 +3,7 @@ import { feature } from 'topojson-client';
 import countriesAtlas from 'world-atlas/countries-50m.json';
 import type { AncientSample, AtlasData } from '../types';
 import { fmtYear } from './ltt';
+import { getAncientCitation, ISO_NUM_TO_COUNTRY, normalizeCountryKey } from '../utils/editorialAtlas';
 
 type S1194View = 'europe' | 'atlantic';
 
@@ -119,6 +120,7 @@ export function initAncientMapModule(
       a.year_upper !== null && a.year_lower !== null
         ? `${fmtYear(a.year_upper)} – ${fmtYear(a.year_lower)}`
         : fmtYear(a.year_mean);
+    const cit = getAncientCitation(a);
     detailEl.innerHTML = `
       <h3>${a.name} <code>(${a.code})</code></h3>
       <dl class="detail-kv">
@@ -134,6 +136,8 @@ export function initAncientMapModule(
         <dd>${a.culture || '—'}</dd>
         <dt>Coordinates</dt>
         <dd><code>${a.lat?.toFixed(3)}, ${a.lon?.toFixed(3)}</code></dd>
+        <dt>Academic Source</dt>
+        <dd><a href="${cit.doiUrl}" target="_blank" rel="noopener">${cit.citation}</a> <span class="badge-neutral">${cit.dataset}</span></dd>
         <dt>Discover</dt>
         <dd><a href="${a.discover_url}" target="_blank" rel="noopener">View on FTDNA Discover &nearr;</a></dd>
       </dl>
@@ -275,10 +279,54 @@ export function initAncientMapModule(
     });
   });
 
+  const modernToggle = document.getElementById('anc-show-modern') as HTMLInputElement | null;
+
+  function applyModernHotspotOverlay() {
+    const enabled = !!modernToggle?.checked;
+    if (!enabled) {
+      landPaths.attr('fill', '#f8fafc').on('mousemove', null).on('mouseleave', null);
+      return;
+    }
+    const targetCladeKey = selectedBucket || 'R-S1194';
+    const mc = data.major_clades.find((c) => c.clade === targetCladeKey) || data.major_clades.find((c) => c.clade === 'R-S1194');
+    const prevByNorm = new Map<string, { country: string; pct: number; count: number }>();
+    let maxPct = 0.01;
+    for (const c of mc?.countries || []) {
+      if (c.prevalence_pct !== null && c.count >= 2) {
+        const k = normalizeCountryKey(c.country);
+        prevByNorm.set(k, { country: c.country, pct: c.prevalence_pct, count: c.count });
+        if (c.prevalence_pct > maxPct) maxPct = c.prevalence_pct;
+      }
+    }
+    const colorScale = d3.scaleSequential(d3.interpolateYlGnBu).domain([0, maxPct]);
+    landPaths
+      .attr('fill', (feat: any) => {
+        const iso = String(feat.id ?? '').padStart(3, '0');
+        const cname = ISO_NUM_TO_COUNTRY[iso];
+        if (!cname) return '#f8fafc';
+        const hit = prevByNorm.get(normalizeCountryKey(cname));
+        return hit ? colorScale(hit.pct) : '#f8fafc';
+      })
+      .on('mousemove', (ev: MouseEvent, feat: any) => {
+        const iso = String(feat.id ?? '').padStart(3, '0');
+        const cname = ISO_NUM_TO_COUNTRY[iso];
+        if (!cname) return;
+        const hit = prevByNorm.get(normalizeCountryKey(cname));
+        if (hit) {
+          showTip(
+            ev,
+            `<strong>${hit.country}</strong> (Modern ${mc?.clade || 'R-S1194'} hotspot)<br/>Adjusted share: <b>${hit.pct.toFixed(2)}%</b> of testers (${hit.count} kits)`,
+          );
+        }
+      })
+      .on('mouseleave', hideTip);
+  }
+
   function updateMap() {
     const maxYear = Number(sliderEl.value);
     const includeUnc = uncToggle.checked;
     yearLabelEl.textContent = fmtYear(maxYear);
+    applyModernHotspotOverlay();
 
     const visible = jittered.filter(
       (a) =>
@@ -399,6 +447,7 @@ export function initAncientMapModule(
 
   sliderEl.addEventListener('input', updateMap);
   uncToggle.addEventListener('change', updateMap);
+  modernToggle?.addEventListener('change', updateMap);
 
   if (data.ancient.geocoded.length > 0) showDetail(data.ancient.geocoded[0]);
   updateMap();

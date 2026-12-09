@@ -1,5 +1,6 @@
 import * as d3 from 'd3';
 import type { AtlasData, LttSeries } from '../types';
+import { PALEOCLIMATE_HORIZONS } from '../utils/editorialAtlas';
 
 export function fmtYear(y: number | null): string {
   if (y === null || y === undefined) return '—';
@@ -39,6 +40,7 @@ export function initLttModule(
   const pillsEl = document.getElementById('ltt-pills')!;
   const showRawEl = document.getElementById('ltt-show-raw') as HTMLInputElement;
   const showAncEl = document.getElementById('ltt-show-ancient') as HTMLInputElement;
+  const showClimateEl = document.getElementById('ltt-show-climate') as HTMLInputElement | null;
   const cap1500El = document.getElementById('ltt-cap-1500') as HTMLInputElement;
   const btnCi = document.getElementById('ltt-smooth-ci') as HTMLButtonElement | null;
   const btnLight = document.getElementById('ltt-smooth-light') as HTMLButtonElement | null;
@@ -175,29 +177,80 @@ export function initLttModule(
     yMax = Math.max(yMax * 1.16, metricMode === 'rate' ? 12 : 5);
     const y = d3.scaleLinear().domain([0, yMax]).nice().range([H - m.bottom, m.top]);
 
-    // Historical era bands
+    // Historical era bands (or Paleoclimate shock horizons when enabled)
     const gEras = svg.append('g');
-    for (const era of ERAS) {
-      const x0 = Math.max(m.left, x(era.start));
-      const x1 = Math.min(W - m.right, x(era.end));
-      if (x1 <= x0) continue;
-      gEras
-        .append('rect')
-        .attr('x', x0)
-        .attr('y', m.top)
-        .attr('width', x1 - x0)
-        .attr('height', H - m.top - m.bottom)
-        .attr('fill', era.fill);
-      if (x1 - x0 > 68) {
+    const showClimate = showClimateEl ? showClimateEl.checked : false;
+    if (showClimate) {
+      const horizons = PALEOCLIMATE_HORIZONS.filter((h) => !h.globalOnly);
+      let lastLabelX = -1e9;
+      for (const h of horizons) {
+        const x0 = Math.max(m.left, x(h.start));
+        const x1 = Math.min(W - m.right, x(h.end));
+        if (x1 <= x0 - 1) continue;
+        const bw = Math.max(3, x1 - x0);
         gEras
-          .append('text')
-          .attr('x', (x0 + x1) / 2)
-          .attr('y', m.top + 13)
-          .attr('text-anchor', 'middle')
-          .attr('font-size', 9.8)
-          .attr('font-weight', 600)
-          .attr('fill', '#64748b')
-          .text(era.label);
+          .append('rect')
+          .attr('x', x0)
+          .attr('y', m.top)
+          .attr('width', bw)
+          .attr('height', H - m.top - m.bottom)
+          .attr('fill', h.color)
+          .style('cursor', 'help')
+          .on('mousemove', (ev) =>
+            showTip(ev, `<strong>${h.label}</strong> (${fmtYear(h.start)}–${fmtYear(h.end)})<br/>${h.note}`),
+          )
+          .on('mouseleave', hideTip);
+        gEras
+          .append('line')
+          .attr('x1', x0)
+          .attr('x2', x0)
+          .attr('y1', m.top)
+          .attr('y2', H - m.bottom)
+          .attr('stroke', h.stroke)
+          .attr('stroke-width', 1)
+          .attr('stroke-opacity', 0.45)
+          .attr('stroke-dasharray', '3,3');
+        const lx = x0 + bw / 2;
+        if (lx - lastLabelX >= 76 && lx >= m.left + 32 && lx <= W - m.right - 32) {
+          lastLabelX = lx;
+          gEras
+            .append('text')
+            .attr('x', lx)
+            .attr('y', m.top + 12)
+            .attr('text-anchor', 'middle')
+            .attr('font-size', 9.2)
+            .attr('font-weight', 700)
+            .attr('fill', h.stroke)
+            .style('paint-order', 'stroke')
+            .attr('stroke', 'rgba(255,255,255,0.88)')
+            .attr('stroke-width', 2.4)
+            .style('pointer-events', 'none')
+            .text(h.shortLabel);
+        }
+      }
+    } else {
+      for (const era of ERAS) {
+        const x0 = Math.max(m.left, x(era.start));
+        const x1 = Math.min(W - m.right, x(era.end));
+        if (x1 <= x0) continue;
+        gEras
+          .append('rect')
+          .attr('x', x0)
+          .attr('y', m.top)
+          .attr('width', x1 - x0)
+          .attr('height', H - m.top - m.bottom)
+          .attr('fill', era.fill);
+        if (x1 - x0 > 68) {
+          gEras
+            .append('text')
+            .attr('x', (x0 + x1) / 2)
+            .attr('y', m.top + 13)
+            .attr('text-anchor', 'middle')
+            .attr('font-size', 9.8)
+            .attr('font-weight', 600)
+            .attr('fill', '#64748b')
+            .text(era.label);
+        }
       }
     }
 
@@ -456,6 +509,7 @@ export function initLttModule(
 
   showRawEl.addEventListener('change', render);
   showAncEl.addEventListener('change', render);
+  showClimateEl?.addEventListener('change', render);
   cap1500El.addEventListener('change', render);
   window.addEventListener('resize', render);
   updateHeaders();

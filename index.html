@@ -35,23 +35,36 @@
         <span class="tier-tagline">Zoom from humankind down to individual SNP subclades</span>
       </div>
     </nav>
-    <header class="site-header">
+    <header class="site-header editorial-header">
       <div class="container header-inner">
-        <div>
-          <p class="eyebrow">Y-DNA Haplogroup R1b-L151 &gt; R-S1194 &bull; Live FTDNA Discover + Project Companion</p>
-          <h1>R-S1194 Global Phylogeny, Diversification &amp; Ancient DNA Atlas</h1>
+        <div class="header-brand">
+          <p class="eyebrow">Y-DNA Haplogroup R1b-L151 &gt; R-S1194 &bull; Tier 3 Deep Companion</p>
+          <h1>R-S1194 Phylogeny &amp; Ancient DNA Atlas</h1>
           <p class="subtitle">
-            An interactive, plain-English guide to all <strong id="hdr-global-testers">2,610</strong> global
-            R-S1194 Big Y testers (Discover <span id="hdr-tree-ver">v2026.11.29</span>) alongside anonymized
-            R-S1194 project summaries — built to complement FTDNA Discover with five big-picture views.
+            <strong id="hdr-global-testers">2,610</strong> global Big Y testers (Discover <span id="hdr-tree-ver">v2026.11.29</span>) &amp; anonymized R-S1194 project summaries.
           </p>
         </div>
-        <div class="header-actions">
-          <button type="button" class="btn-secondary" id="share-view-btn" title="Copy a direct link to the current tab &amp; clade">&#128279; Copy Share Link</button>
-          <button type="button" class="btn-secondary" id="glossary-toggle-btn">? Plain-English Glossary</button>
-          <a class="btn-secondary" href="./poster.html" target="_blank" rel="noopener">Print / 1-Page Poster</a>
-          <a class="btn-ghost" href="https://discover.familytreedna.com/y-dna/R-S1194/story" target="_blank" rel="noopener">FTDNA Discover &nearr;</a>
+        <div class="header-right-stack">
+          <div class="header-search-wrap">
+            <label for="atlas-lookup-input" class="sr-only">Find SNP clade or alias</label>
+            <input
+              type="search"
+              id="atlas-lookup-input"
+              class="text-input header-search-input"
+              placeholder="Search SNP or alias (e.g. R-S11899, DF100, BY755) — press /"
+            />
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn-subtle" id="share-view-btn" title="Copy a direct link to the current tab &amp; clade">Share</button>
+            <button type="button" class="btn-subtle" id="glossary-toggle-btn">Glossary</button>
+            <a class="btn-subtle" href="./poster.html" target="_blank" rel="noopener">1-Page Poster</a>
+            <a class="btn-subtle" href="https://discover.familytreedna.com/y-dna/R-S1194/story" target="_blank" rel="noopener">Discover &nearr;</a>
+          </div>
         </div>
+      </div>
+
+      <div class="container">
+        <div id="atlas-lookup-results" class="lookup-results" hidden></div>
       </div>
 
       <div class="container" id="glossary-panel" hidden>
@@ -123,38 +136,27 @@
       </div>
 
       <div class="container">
-        <details class="overview-drawer" id="overview-drawer" open>
+        <details class="overview-drawer" id="overview-drawer">
           <summary class="overview-summary">
             <span>
-              <strong>At a Glance:</strong> How all <strong id="ov-total">2,610</strong> R-S1194 testers divide across the tree — and what each tab shows
+              <strong>Clade Overview</strong> &middot; How all <strong id="ov-total">2,610</strong> R-S1194 testers divide across major branches
             </span>
-            <span class="overview-toggle-hint">Click to collapse / expand</span>
+            <span class="overview-toggle-hint">Expand &darr;</span>
           </summary>
           <div class="overview-body">
-            <div class="lookup-block">
-              <div class="lookup-row">
-                <label for="atlas-lookup-input" class="lookup-label">Find My SNP / Subclade:</label>
-                <input
-                  type="search"
-                  id="atlas-lookup-input"
-                  class="text-input lookup-input"
-                  placeholder="Type any R-S1194 SNP clade (e.g. R-S11899, FGC71677, BY755, A8472, CTS4528)..."
-                />
-                <div class="lookup-examples" aria-label="Example SNP searches">
-                  <span class="muted" style="font-size:0.75rem;">Try:</span>
-                  <button type="button" class="example-chip" data-try="R-S11899">R-S11899</button>
-                  <button type="button" class="example-chip" data-try="R-FGC71677">R-FGC71677</button>
-                  <button type="button" class="example-chip" data-try="R-BY755">R-BY755</button>
-                  <button type="button" class="example-chip" data-try="R-A8472">R-A8472</button>
-                </div>
-              </div>
-              <div id="atlas-lookup-results" class="lookup-results" hidden></div>
+            <div class="lookup-examples" aria-label="Example SNP searches" style="margin-bottom:0.2rem;">
+              <span class="muted" style="font-size:0.75rem;">Quick lineage path lookup:</span>
+              <button type="button" class="example-chip" data-try="R-S11899">R-S11899</button>
+              <button type="button" class="example-chip" data-try="R-FGC71677">R-FGC71677</button>
+              <button type="button" class="example-chip" data-try="R-BY755">R-BY755</button>
+              <button type="button" class="example-chip" data-try="R-A8472">R-A8472</button>
+              <button type="button" class="example-chip" data-try="DF100">DF100 (alias)</button>
             </div>
 
             <div class="root-split-block">
               <div class="root-split-head">
                 <span class="mini-kicker">Primary Split of All 2,610 Global Testers (100%)</span>
-                <span class="muted" id="ov-origin-note">Hover any KPI card above for plain-English definitions &bull; Click any branch below to inspect its countries</span>
+                <span class="muted" id="ov-origin-note">Hover any metric above for methodology &bull; Click any branch below to inspect its countries</span>
               </div>
               <div class="root-split-bar" id="overview-root-bar" aria-label="Proportional split between R-CTS4528 and R-A8039"></div>
             </div>
@@ -162,41 +164,6 @@
             <div>
               <div class="mini-kicker" style="margin-bottom:0.4rem;">Major Branches Inside R-S1194 (% of all 2,610 global testers &bull; nested branches overlap parents)</div>
               <div class="branch-mini-grid" id="overview-branches"></div>
-            </div>
-
-            <div class="story-strip">
-              <strong>How the 5 tabs tie together:</strong> Start with <strong>when</strong> R-S1194 grew or shrank (Tab 1),
-              zoom into <strong>which branches</strong> boomed or barely survived (Tab 2), see <strong>where ancient burials</strong>
-              anchor those branches in Europe (Tab 3), compare <strong>where living testers concentrate</strong> today (Tab 4),
-              and use the optional <strong>Big Y Upgrade Helper</strong> to see why STRs alone can mislead (Tab 5).
-            </div>
-
-            <div class="guide-grid" aria-label="Quick guide to the five tabs">
-              <button type="button" class="guide-card" data-jump-tab="0">
-                <span class="guide-num">Tab 1 &middot; When</span>
-                <strong>Growth &amp; Bottlenecks</strong>
-                <span>When R-S1194 families boomed or stalled across 4,500 years</span>
-              </button>
-              <button type="button" class="guide-card" data-jump-tab="1">
-                <span class="guide-num">Tab 2 &middot; Structure</span>
-                <strong>Family Tree &amp; Branch Map</strong>
-                <span>Zoomable 349-branch wheel + founder starbursts &amp; sleeper lines</span>
-              </button>
-              <button type="button" class="guide-card" data-jump-tab="2">
-                <span class="guide-num">Tab 3 &middot; Ancient</span>
-                <strong>Ancient DNA Burials</strong>
-                <span>40 ancient R-S1194 skeletons across Europe + error log</span>
-              </button>
-              <button type="button" class="guide-card" data-jump-tab="3">
-                <span class="guide-num">Tab 4 &middot; Today</span>
-                <strong>Countries &amp; Missing Testers</strong>
-                <span>True European hotspots + 2,294 testers not yet in the project</span>
-              </button>
-              <button type="button" class="guide-card" data-jump-tab="4">
-                <span class="guide-num">Tab 5 &middot; Testing</span>
-                <strong>Big Y Upgrade Helper</strong>
-                <span>Why Y-37 STRs can trick you (convergence) + private self-check</span>
-              </button>
             </div>
           </div>
         </details>
@@ -239,32 +206,37 @@
             <div class="controls-inline">
               <div class="seg-control" role="group" aria-label="Chart measurement mode">
                 <button type="button" id="ltt-metric-splits" class="seg-btn active" title="Raw number of new surviving SNP branches formed each century">New Branches / Century</button>
-                <button type="button" id="ltt-metric-rate" class="seg-btn" title="Splits divided by active branches — strips out compounding to show true growth rate per family (λ)">Growth Rate per Branch (&lambda;)</button>
+                <button type="button" id="ltt-metric-rate" class="seg-btn" title="Splits divided by active branches — strips out compounding to show true growth rate per family (λ)">Growth Rate (&lambda;)</button>
               </div>
-              <div class="seg-control" role="group" aria-label="Curve smoothing level">
-                <button type="button" id="ltt-smooth-ci" class="seg-btn active" title="Spreads each branch across FTDNA's full 68% age uncertainty range">Smoothed (FTDNA Uncertainty)</button>
-                <button type="button" id="ltt-smooth-light" class="seg-btn" title="Light 100-year smoothing so shorter historical shifts like the Roman Climate Optimum stand out">Sharper Pulses (100-yr)</button>
-                <button type="button" id="ltt-smooth-raw" class="seg-btn" title="No smoothing — plots FTDNA's exact center age estimate per century">Exact Century Counts</button>
-              </div>
-              <label class="toggle-chip">
-                <input type="checkbox" id="ltt-show-raw" checked />
-                <span>Show grey century bars</span>
+              <label class="toggle-chip" title="Overlay public NOAA/NGRIP paleoclimate & historical shock horizons (4.2 ka drought, LBA collapse, 536 CE LALIA, Black Death)">
+                <input type="checkbox" id="ltt-show-climate" checked />
+                <span>Paleoclimate horizons</span>
               </label>
-              <label class="toggle-chip">
-                <input type="checkbox" id="ltt-show-ancient" checked />
-                <span>Show ancient burial pins</span>
-              </label>
-              <label class="toggle-chip">
-                <input type="checkbox" id="ltt-cap-1500" checked />
-                <span>Stop at 1500 CE (hide modern test surge)</span>
-              </label>
+              <details class="options-disclosure">
+                <summary>Display options</summary>
+                <div class="options-menu">
+                  <div class="options-group-label">Smoothing</div>
+                  <div class="seg-control seg-vertical" role="group" aria-label="Curve smoothing level">
+                    <button type="button" id="ltt-smooth-ci" class="seg-btn active" title="Spreads each branch across FTDNA's full 68% age uncertainty range">Smoothed (68% CI)</button>
+                    <button type="button" id="ltt-smooth-light" class="seg-btn" title="Light 100-year smoothing so shorter historical shifts like the Roman Climate Optimum stand out">Sharper Pulses (100-yr)</button>
+                    <button type="button" id="ltt-smooth-raw" class="seg-btn" title="No smoothing — plots FTDNA's exact center age estimate per century">Exact Century Counts</button>
+                  </div>
+                  <div class="options-group-label">Chart layers</div>
+                  <label class="toggle-row">
+                    <input type="checkbox" id="ltt-show-raw" checked />
+                    <span>Grey century bars</span>
+                  </label>
+                  <label class="toggle-row">
+                    <input type="checkbox" id="ltt-show-ancient" checked />
+                    <span>Ancient burial pins</span>
+                  </label>
+                  <label class="toggle-row">
+                    <input type="checkbox" id="ltt-cap-1500" checked />
+                    <span>Stop at 1500 CE</span>
+                  </label>
+                </div>
+              </details>
             </div>
-          </div>
-
-          <div class="how-to-read">
-            <strong>How to read this:</strong> Higher curve = more new male-line branches surviving from that century.
-            Use <strong>New Branches / Century</strong> to see total volume, or switch to <strong>Growth Rate per Branch (&lambda;)</strong>
-            to adjust for the growing pool of families over time. Colored dots along the top rail are verified ancient DNA burials — hover any dot or bar for details.
           </div>
 
           <div class="clade-pills" id="ltt-pills" aria-label="Filter timeline by major branch"></div>
@@ -423,9 +395,13 @@
               </p>
             </div>
             <div class="controls-inline">
+              <label class="toggle-chip" title="Shade countries by modern normalized R-S1194 prevalence behind the ancient dig pins to compare ancient origins vs. modern hotspots">
+                <input type="checkbox" id="anc-show-modern" />
+                <span>Overlay modern hotspots</span>
+              </label>
               <label class="toggle-chip" title="Low-coverage ancient skeletons that match a higher parent branch but lacked enough DNA reads for a deeper SNP">
                 <input type="checkbox" id="anc-show-uncertain" checked />
-                <span>Include lower-coverage / parent-level placements</span>
+                <span>Lower-coverage placements</span>
               </label>
             </div>
           </div>
