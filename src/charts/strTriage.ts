@@ -164,12 +164,17 @@ export function initStrTriageModule(
     }
 
     const strictCount = flags.filter((f) => f.marker === 'DYS459' || f.marker === 'DYS464' || f.marker === 'CDY').length;
-    const palBadge =
-      strictCount >= 3
-        ? '<span class="badge-accent">AZFc b2/b4 Triple-Locus Duplication Detected</span>'
-        : flags.length > 0
-          ? `<span class="badge-warn">${flags.length} copy-number anomaly (${flags.map((f) => `${f.marker}=${f.value}`).join(', ')})</span>`
-          : '<span class="badge-neutral">Normal copy counts across palindromic loci</span>';
+    const palBadgeElLocal = document.createElement('span');
+    if (strictCount >= 3) {
+      palBadgeElLocal.className = 'badge-accent';
+      palBadgeElLocal.textContent = 'AZFc b2/b4 Triple-Locus Duplication Detected';
+    } else if (flags.length > 0) {
+      palBadgeElLocal.className = 'badge-warn';
+      palBadgeElLocal.textContent = `${flags.length} copy-number anomaly (${flags.map((f) => `${f.marker}=${f.value}`).join(', ')})`;
+    } else {
+      palBadgeElLocal.className = 'badge-neutral';
+      palBadgeElLocal.textContent = 'Normal copy counts across palindromic loci';
+    }
 
     const scored = modals
       .map((m) => {
@@ -180,57 +185,132 @@ export function initStrTriageModule(
       .sort((a, b) => a.gdAdj - b.gdAdj || a.gdRaw - b.gdRaw);
 
     const best = scored[0];
-    const diffs: string[] = [];
+    const diffs: { mk: string; kv: string; mv: string }[] = [];
     if (best) {
       for (const mk of y37_markers) {
         const kv = parsed[mk];
         const mv = best.modal.modal_y37[mk];
-        if (kv && mv && kv !== mv) diffs.push(`<code>${mk}</code>: ${kv} vs ${mv}`);
+        if (kv && mv && kv !== mv) diffs.push({ mk, kv, mv });
       }
     }
 
+    const frag = document.createDocumentFragment();
+
+    const headRow = document.createElement('div');
+    headRow.className = 'card-head-row';
+    headRow.style.marginBottom = '0.45rem';
+    const headStrong = document.createElement('strong');
+    headStrong.textContent = label ? label : `Parsed ${nParsed} Y-37 marker slots`;
+    headRow.append(headStrong, palBadgeElLocal);
+    frag.appendChild(headRow);
+
     const inflation = best ? best.gdRaw - best.gdAdj : 0;
-    const inflationNote =
-      inflation > 0
-        ? `<p class="small-note" style="color:#991b1b;font-weight:600;margin-bottom:0.5rem;">Structural inflation alert: Copy-number expansions inflate raw FTDNA distance by <strong>+${inflation} steps</strong> against the closest clade modal (${best.modal.label}: raw GD ${best.gdRaw} &rarr; adjusted GD ${best.gdAdj}).</p>`
-        : '';
+    if (inflation > 0 && best) {
+      const inflationP = document.createElement('p');
+      inflationP.className = 'small-note';
+      inflationP.style.color = '#991b1b';
+      inflationP.style.fontWeight = '600';
+      inflationP.style.marginBottom = '0.5rem';
+      const stepsStrong = document.createElement('strong');
+      stepsStrong.textContent = `+${inflation} steps`;
+      inflationP.append(
+        document.createTextNode('Structural inflation alert: Copy-number expansions inflate raw FTDNA distance by '),
+        stepsStrong,
+        document.createTextNode(
+          ` against the closest clade modal (${best.modal.label}: raw GD ${best.gdRaw} \u2192 adjusted GD ${best.gdAdj}).`,
+        ),
+      );
+      frag.appendChild(inflationP);
+    }
 
-    const rowsHtml = scored
-      .map(
-        (s, idx) => `
-          <tr${idx === 0 ? ' style="background:#eff6ff;font-weight:600;"' : ''}>
-            <td><span class="clade-tag"><span class="legend-dot" style="background:${s.modal.color}"></span>${s.modal.label}</span></td>
-            <td><strong>${s.gdAdj}</strong></td>
-            <td>${s.gdRaw}${s.gdRaw !== s.gdAdj ? ` <span class="badge-warn">+${s.gdRaw - s.gdAdj}</span>` : ''}</td>
-            <td>${s.compared}</td>
-          </tr>
-        `,
-      )
-      .join('');
+    const table = document.createElement('table');
+    table.className = 'data-table';
+    table.style.marginBottom = '0.5rem';
 
-    pasteOutput.innerHTML = `
-      <div class="card-head-row" style="margin-bottom:0.45rem;">
-        <strong>${label ? label : `Parsed ${nParsed} Y-37 marker slots`}</strong>
-        ${palBadge}
-      </div>
-      ${inflationNote}
-      <table class="data-table" style="margin-bottom:0.5rem;">
-        <thead>
-          <tr>
-            <th scope="col">Placed Big Y Clade Modal</th>
-            <th scope="col">Adj. GD</th>
-            <th scope="col">Raw GD</th>
-            <th scope="col">Markers</th>
-          </tr>
-        </thead>
-        <tbody>${rowsHtml}</tbody>
-      </table>
-      <div class="small-note" style="margin:0;">
-        <strong>Reminder:</strong> STR modals give a rough pre-upgrade hint only — Big Y-700 SNP testing is required for definitive placement.<br/>
-        <strong>Differing markers vs. #1 modal (${best?.modal.label || '—'}):</strong>
-        ${diffs.length > 0 ? diffs.slice(0, 12).join(' &bull; ') + (diffs.length > 12 ? ` (+${diffs.length - 12} more)` : '') : 'Exact match on all compared markers!'}
-      </div>
-    `;
+    const thead = document.createElement('thead');
+    const headTr = document.createElement('tr');
+    for (const col of ['Placed Big Y Clade Modal', 'Adj. GD', 'Raw GD', 'Markers']) {
+      const th = document.createElement('th');
+      th.scope = 'col';
+      th.textContent = col;
+      headTr.appendChild(th);
+    }
+    thead.appendChild(headTr);
+    table.appendChild(thead);
+
+    const tbody = document.createElement('tbody');
+    scored.forEach((s, idx) => {
+      const tr = document.createElement('tr');
+      if (idx === 0) {
+        tr.style.background = '#eff6ff';
+        tr.style.fontWeight = '600';
+      }
+
+      const tdModal = document.createElement('td');
+      const cladeTag = document.createElement('span');
+      cladeTag.className = 'clade-tag';
+      const dot = document.createElement('span');
+      dot.className = 'legend-dot';
+      dot.style.background = s.modal.color;
+      cladeTag.append(dot, document.createTextNode(s.modal.label));
+      tdModal.appendChild(cladeTag);
+
+      const tdAdj = document.createElement('td');
+      const adjStrong = document.createElement('strong');
+      adjStrong.textContent = String(s.gdAdj);
+      tdAdj.appendChild(adjStrong);
+
+      const tdRaw = document.createElement('td');
+      tdRaw.appendChild(document.createTextNode(String(s.gdRaw)));
+      if (s.gdRaw !== s.gdAdj) {
+        tdRaw.appendChild(document.createTextNode(' '));
+        const warnSpan = document.createElement('span');
+        warnSpan.className = 'badge-warn';
+        warnSpan.textContent = `+${s.gdRaw - s.gdAdj}`;
+        tdRaw.appendChild(warnSpan);
+      }
+
+      const tdCompared = document.createElement('td');
+      tdCompared.textContent = String(s.compared);
+
+      tr.append(tdModal, tdAdj, tdRaw, tdCompared);
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    frag.appendChild(table);
+
+    const noteDiv = document.createElement('div');
+    noteDiv.className = 'small-note';
+    noteDiv.style.margin = '0';
+    const remStrong = document.createElement('strong');
+    remStrong.textContent = 'Reminder:';
+    const diffStrong = document.createElement('strong');
+    diffStrong.textContent = `Differing markers vs. #1 modal (${best?.modal.label || '\u2014'}):`;
+    noteDiv.append(
+      remStrong,
+      document.createTextNode(
+        ' STR modals give a rough pre-upgrade hint only \u2014 Big Y-700 SNP testing is required for definitive placement.',
+      ),
+      document.createElement('br'),
+      diffStrong,
+      document.createTextNode(' '),
+    );
+    if (diffs.length > 0) {
+      diffs.slice(0, 12).forEach((d, idx) => {
+        if (idx > 0) noteDiv.appendChild(document.createTextNode(' \u2022 '));
+        const code = document.createElement('code');
+        code.textContent = d.mk;
+        noteDiv.append(code, document.createTextNode(`: ${d.kv} vs ${d.mv}`));
+      });
+      if (diffs.length > 12) {
+        noteDiv.appendChild(document.createTextNode(` (+${diffs.length - 12} more)`));
+      }
+    } else {
+      noteDiv.appendChild(document.createTextNode('Exact match on all compared markers!'));
+    }
+    frag.appendChild(noteDiv);
+
+    pasteOutput.replaceChildren(frag);
   }
 
   pasteRunBtn.addEventListener('click', () => analyzeCustomPaste());
