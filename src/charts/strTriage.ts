@@ -336,7 +336,7 @@ export function initStrTriageModule(
 
     const clades = modals.map((m) => m.clade);
     const shortName = (c: string) => c.replace(/^R-/, '');
-    const W = Math.max(container.clientWidth || 620, 480);
+    const W = Math.max(container.clientWidth || 620, 280);
     const H = 290;
     const m = { top: 44, right: 18, bottom: 18, left: 108 };
 

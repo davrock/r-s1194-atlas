@@ -139,7 +139,7 @@ export function initGlobalGapModule(
     }
 
     const showWhiskers = mode === 'prev' || mode === 'pop';
-    const W = Math.max(container.clientWidth || 520, 340);
+    const W = Math.max(container.clientWidth || 520, 280);
     const rowH = 26;
     const m = { top: showWhiskers ? 24 : 10, right: 126, bottom: 32, left: 122 };
     const H = Math.max(rows.length * rowH + m.top + m.bottom, 220);
@@ -369,7 +369,7 @@ export function initGlobalGapModule(
       .filter((c): c is MajorClade => Boolean(c))
       .sort((a, b) => b.global_bigy_testers - a.global_bigy_testers);
 
-    const W = Math.max(container.clientWidth || 520, 340);
+    const W = Math.max(container.clientWidth || 520, 280);
     const rowH = 29;
     const m = { top: 28, right: 120, bottom: 32, left: 100 };
     const H = items.length * rowH + m.top + m.bottom;
@@ -576,6 +576,7 @@ export function initGlobalGapModule(
       .select(container)
       .append('svg')
       .attr('viewBox', `0 0 ${W} ${H}`)
+      .style('min-width', '680px')
       .style('width', '100%')
       .style('height', 'auto');
 

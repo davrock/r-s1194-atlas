@@ -165,7 +165,7 @@ export function initPhyloExplorerModule(
   function renderSunburst() {
     const container = document.getElementById('phylo-sunburst')!;
     container.innerHTML = '';
-    const size = Math.min(Math.max(container.clientWidth || 500, 360), 540);
+    const size = Math.min(Math.max(container.clientWidth || 500, 280), 540);
     const radius = size / 2;
     const maxVisibleRings = 5;
     const innerR = radius * 0.21;
@@ -299,7 +299,7 @@ export function initPhyloExplorerModule(
   function renderScatter() {
     const container = document.getElementById('phylo-scatter')!;
     container.innerHTML = '';
-    const W = Math.max(container.clientWidth || 560, 420);
+    const W = Math.max(container.clientWidth || 560, 280);
     const H = 350;
     const m = { top: 24, right: 24, bottom: 44, left: 54 };
 

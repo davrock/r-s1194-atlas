@@ -149,7 +149,7 @@ export function initLttModule(
   function renderMainChart(bins: number[], n: number, showRaw: boolean, showAnc: boolean) {
     const container = document.getElementById('ltt-chart')!;
     container.innerHTML = '';
-    const W = Math.max(container.clientWidth || 900, 620);
+    const W = Math.max(container.clientWidth || 900, 280);
     const H = 375;
     const m = { top: 44, right: 24, bottom: 42, left: 56 };
 
@@ -371,6 +371,7 @@ export function initLttModule(
           .attr('fill', '#dc2626')
           .attr('stroke', '#ffffff')
           .attr('stroke-width', 1.5);
+        if (W < 520) continue; // labels would overlap on phones; the dots stay
         gCall
           .append('text')
           .attr('x', cx + c.dx)
@@ -417,7 +418,7 @@ export function initLttModule(
         .attr('font-size', 10)
         .attr('fill', '#475569')
         .attr('font-weight', 600)
-        .text(`▲ Verified Ancient DNA Burials (${ancs.length} in window, colored by SNP clade — hover pins)`);
+        .text(W < 520 ? `▲ ${ancs.length} ancient burials` : `▲ Verified Ancient DNA Burials (${ancs.length} in window, colored by SNP clade — hover pins)`);
     }
 
     // Axes
@@ -427,7 +428,7 @@ export function initLttModule(
       .call(
         d3
           .axisBottom(x)
-          .ticks(10)
+          .ticks(W < 520 ? 4 : W < 900 ? 6 : 10)
           .tickFormat((d) => fmtYear(Number(d))),
       )
       .call((g) => g.selectAll('text').attr('font-size', 11).attr('fill', '#334155'));
@@ -458,7 +459,7 @@ export function initLttModule(
   function renderCumChart(bins: number[], n: number) {
     const container = document.getElementById('ltt-cum-chart')!;
     container.innerHTML = '';
-    const W = Math.max(container.clientWidth || 500, 380);
+    const W = Math.max(container.clientWidth || 500, 280);
     const H = 250;
     const m = { top: 18, right: 20, bottom: 34, left: 48 };
 
@@ -496,7 +497,7 @@ export function initLttModule(
       .call(
         d3
           .axisBottom(x)
-          .ticks(6)
+          .ticks(W < 420 ? 4 : 6)
           .tickFormat((d) => fmtYear(Number(d))),
       )
       .call((g) => g.selectAll('text').attr('font-size', 10));
