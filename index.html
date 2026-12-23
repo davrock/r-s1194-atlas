@@ -16,21 +16,25 @@
     <meta property="og:title" content="R-S1194 Global Phylogeny, Diversification &amp; Ancient DNA Atlas" />
     <meta property="og:description" content="Tier-3 Deep Y-DNA Atlas for R1b-L151 &gt; R-S1194: 349 dated SNP subclades, 2,610 global Big Y testers, 40 ancient skeletons, normalized country hotspots, and STR palindrome triage." />
     <meta property="og:url" content="https://davrock.github.io/r-s1194-atlas/" />
+    <meta property="og:image" content="https://davrock.github.io/r-s1194-atlas/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:image" content="https://davrock.github.io/r-s1194-atlas/og.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="R-S1194 Global Phylogeny &amp; Ancient DNA Atlas" />
     <meta name="twitter:description" content="Complete leaf-level Y-DNA atlas for R-S1194: diversification waves, zoomable 349-branch tree, ancient DNA map, and STR triage." />
     <link rel="stylesheet" href="./src/styles.css" />
+    <link rel="stylesheet" href="./src/suite.css" />
   </head>
   <body>
     <nav class="tier-bar" aria-label="Y-DNA Atlas Suite navigation">
       <div class="tier-bar-inner">
         <div class="tier-crumbs">
-          <span class="tier-label">Y-DNA Atlas Suite:</span>
-          <a class="tier-link" href="https://davrock.github.io/ydna-world-atlas/">Tier 1 &middot; World Y-DNA (A-PR2921)</a>
-          <span class="tier-sep">&rsaquo;</span>
-          <a class="tier-link" href="https://davrock.github.io/r1b-macro-atlas/">Tier 2 &middot; Macro R1b (R-M343)</a>
-          <span class="tier-sep">&rsaquo;</span>
-          <span class="tier-current">Tier 3 &middot; Deep R-S1194</span>
+          <span class="suite-label">Y-DNA Atlases</span>
+          <a class="tier-link" href="https://davrock.github.io/ydna-world-atlas/">World</a>
+          <a class="tier-link" href="https://davrock.github.io/r1b-macro-atlas/">R1b</a>
+          <a class="tier-link" href="https://davrock.github.io/ireland-ydna-atlas/">Ireland</a>
+          <span class="tier-current" aria-current="page">R-S1194</span>
         </div>
         <span class="tier-tagline">Zoom from humankind down to individual SNP subclades</span>
       </div>
@@ -45,15 +49,6 @@
           </p>
         </div>
         <div class="header-right-stack">
-          <div class="header-search-wrap">
-            <label for="atlas-lookup-input" class="sr-only">Find SNP clade or alias</label>
-            <input
-              type="search"
-              id="atlas-lookup-input"
-              class="text-input header-search-input"
-              placeholder="Search SNP or alias (e.g. R-S11899, DF100, BY755) — press /"
-            />
-          </div>
           <div class="header-actions">
             <button type="button" class="btn-subtle" id="theme-toggle-btn" title="Switch to Soft Dusk low-glare reading theme">&#9680; Dusk</button>
             <button type="button" class="btn-subtle" id="share-view-btn" title="Copy a direct link to the current tab &amp; clade">Share</button>
@@ -61,6 +56,18 @@
             <a class="btn-subtle" href="./poster.html" target="_blank" rel="noopener">1-Page Poster</a>
             <a class="btn-subtle" href="https://discover.familytreedna.com/y-dna/R-S1194/story" target="_blank" rel="noopener">Discover &nearr;</a>
           </div>
+        </div>
+      </div>
+
+      <div class="container suite-hero" role="search">
+        <label for="atlas-lookup-input">What does your haplogroup mean? Enter your SNP</label>
+        <input type="search" id="atlas-lookup-input" placeholder="R-S15363, DF100, BY755&hellip;" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search" />
+        <div class="suite-tries"><span>Try</span>
+          <button type="button" class="example-chip" data-try="R-S15363">R-S15363</button>
+          <button type="button" class="example-chip" data-try="R-BY755">R-BY755</button>
+          <button type="button" class="example-chip" data-try="R-A8472">R-A8472</button>
+          <button type="button" class="example-chip" data-try="DF100">DF100</button>
+          <button type="button" class="example-chip" id="surprise-btn">Surprise me</button>
         </div>
       </div>
 
@@ -145,14 +152,6 @@
             <span class="overview-toggle-hint">Expand &darr;</span>
           </summary>
           <div class="overview-body">
-            <div class="lookup-examples" aria-label="Example SNP searches" style="margin-bottom:0.2rem;">
-              <span class="muted" style="font-size:0.75rem;">Quick lineage path lookup:</span>
-              <button type="button" class="example-chip" data-try="R-S11899">R-S11899</button>
-              <button type="button" class="example-chip" data-try="R-FGC71677">R-FGC71677</button>
-              <button type="button" class="example-chip" data-try="R-BY755">R-BY755</button>
-              <button type="button" class="example-chip" data-try="R-A8472">R-A8472</button>
-              <button type="button" class="example-chip" data-try="DF100">DF100 (alias)</button>
-            </div>
 
             <div class="root-split-block">
               <div class="root-split-head">
@@ -339,7 +338,7 @@
                 <span class="badge-accent">Click any row to zoom</span>
               </div>
               <p class="small-note">Branches where one man's sons founded multiple surviving lineages at once (classic demographic booms).</p>
-              <div class="table-scroll">
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Data table">
                 <table class="data-table" id="phylo-starburst-table">
                   <thead>
                     <tr>
@@ -360,7 +359,7 @@
                 <span class="badge-warn">High-value targets for new splits</span>
               </div>
               <p class="small-note">Branches that ran for millennia as a single unbroken line — one new Big Y cousin or ancient burial can split these huge SNP blocks in half.</p>
-              <div class="table-scroll">
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Data table">
                 <table class="data-table" id="phylo-bottleneck-table">
                   <thead>
                     <tr>
@@ -441,7 +440,7 @@
               <div id="anc-map" class="map-stage"></div>
               <p class="footnote">
                 <strong>Solid circle</strong> = deep confirmed SNP branch; <strong>dashed circle</strong> = lower-coverage ancient DNA
-                that could only be placed on a broader parent branch. Scroll to zoom, drag to pan, or click any circle / table row to inspect its dig site.
+                that could only be placed on a broader parent branch. Scroll to zoom and drag to pan (two fingers on a phone), or click any circle / table row to inspect its dig site.
               </p>
             </div>
             <div class="side-stack">
@@ -465,7 +464,7 @@
           <div class="grid-2">
             <div class="card">
               <h3>Mapped Ancient Burials (<span id="anc-geo-count">29</span> with dig coordinates)</h3>
-              <div class="table-scroll">
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Data table">
                 <table class="data-table" id="anc-geo-table">
                   <thead>
                     <tr>
@@ -490,7 +489,7 @@
                 <code>R-FTD73181</code> and <code>I45279</code> on <code>R-FTA95427</code>) have confirmed radiocarbon dates and DNA
                 branches, but their exact dig coordinates are not yet published. Rather than guessing pins on the map, we list them transparently here.
               </p>
-              <div class="table-scroll">
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Data table">
                 <table class="data-table" id="anc-pend-table">
                   <thead>
                     <tr>
@@ -594,13 +593,13 @@
               (for example, <code>R-FGC71677</code> stands out strongly in Switzerland and Germany, while <code>R-A8039</code> leans toward France, Belgium, and Ireland).
               Click any square to load that branch's bar chart above.
             </p>
-            <div id="geo-heatmap" class="chart-stage-md"></div>
+            <div id="geo-heatmap" class="chart-stage-md scroll-x" tabindex="0" role="region" aria-label="Country by branch grid"></div>
           </div>
 
           <div class="card">
             <h3>All 19 Major Branches — Ages, Project Coverage &amp; Top Countries</h3>
             <p class="small-note">Click any row to inspect that branch's full country chart above, or click a branch name to open it in FTDNA Discover.</p>
-            <div class="table-scroll">
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Data table">
               <table class="data-table" id="global-matrix-table">
                 <thead>
                   <tr>
@@ -681,7 +680,7 @@
                 In the R-S1194 project, 131 members currently sit in "holding" groups with Y-37+ STR tests but no Big Y yet. This
                 summary groups them anonymously by their nearest Big Y branch modal as a rough upgrade hint only (Big Y is required to confirm).
               </p>
-              <div class="table-scroll">
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Data table">
                 <table class="data-table compact-table" id="str-holding-summary-table">
                   <thead>
                     <tr>
@@ -720,7 +719,7 @@
                 Across all 464 in-clade R-S1194 project kits, exactly <strong>3 independent lineages (0.6%)</strong> on three
                 unrelated SNP branches carry this triple-locus expansion (listed by confirmed SNP branch only — zero kit IDs or surnames):
               </p>
-              <div class="table-scroll">
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Data table">
                 <table class="data-table" id="pal-table">
                   <thead>
                     <tr>
@@ -760,6 +759,8 @@
           <span id="ftr-date">2026-12-04</span>) alongside anonymized R-S1194 project summaries. Zero member kit numbers or surnames are stored or displayed (EU GDPR-clean). Any removal or modification request from FamilyTreeDNA will be honored immediately.
         </p>
         <p class="muted footer-right">
+          <a href="https://davrock.github.io/ireland-ydna-atlas/">Ireland Y-DNA</a>
+          <span>&middot;</span>
           <a href="https://davrock.github.io/ydna-world-atlas/">Tier 1 · World Y-DNA</a> &middot;
           <a href="https://davrock.github.io/r1b-macro-atlas/">Tier 2 · Macro R1b</a> &middot;
           <a href="https://www.familytreedna.com/groups/r-s1194/activity-feed" target="_blank" rel="noopener">R-S1194 Feed</a> &middot;

@@ -36,8 +36,10 @@ export function initAncientMapModule(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const world = feature(countriesAtlas as any, (countriesAtlas as any).objects.countries) as any;
 
-  const W = 760;
-  const H = 460;
+  // Phones get a smaller canvas so dots and labels stay readable instead of shrinking with the map.
+  const phone = window.innerWidth <= 720;
+  const W = phone ? 440 : 760;
+  const H = phone ? 380 : 460;
   const projection = d3
     .geoMercator()
     .center([6.5, 52.8])
@@ -215,7 +217,7 @@ export function initAncientMapModule(
 
   function updateHint() {
     const lbl = currentView === 'europe' ? 'North Sea & Europe' : currentView === 'atlantic' ? 'Full North Atlantic' : 'Custom zoom';
-    hintEl.textContent = `Scroll to zoom · Drag to pan · ${lbl} (${currentK.toFixed(1)}×)`;
+    hintEl.textContent = `${phone ? 'Two fingers to zoom and move' : 'Scroll to zoom · Drag to pan'} · ${lbl} (${currentK.toFixed(1)}×)`;
   }
 
   function applyZoomStyling() {
@@ -230,6 +232,8 @@ export function initAncientMapModule(
   let currentTransform = d3.zoomIdentity;
   const zoom = d3
     .zoom<SVGSVGElement, unknown>()
+    // One finger scrolls the page; two fingers (or the buttons) move the map.
+    .filter((ev) => (ev.type.startsWith('touch') ? ev.touches.length > 1 : (!ev.ctrlKey || ev.type === 'wheel') && !ev.button))
     .scaleExtent([0.38, 8])
     .on('start', () => svg.style('cursor', 'grabbing'))
     .on('end', () => svg.style('cursor', 'grab'))
