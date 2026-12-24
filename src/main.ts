@@ -349,11 +349,44 @@ async function boot() {
   let ancientPromise: Promise<AncientModule | null> | null = null;
   function loadAncientMap(): Promise<AncientModule | null> {
     if (ancientPromise) return ancientPromise;
-    ancientPromise = import('./charts/ancientMap')
-      .then(async (mod) => {
+    ancientPromise = Promise.all([import('./charts/ancientMap'), import('./utils/ancientInsights')])
+      .then(async ([mod, insMod]) => {
         const m = await mod.initAncientMapModule(data, showTip, hideTip, (code) => {
           activeSample = code;
           syncUrlState('ancient', activeClade, { sample: code });
+        });
+        const allSamples = [...data.ancient.geocoded, ...data.ancient.pending_coords].map((s) => ({
+          code: s.code,
+          name: s.name,
+          haplogroup: s.haplogroup,
+          groupKey: s.major_clade,
+          groupLabel: s.major_clade_label,
+          color: s.color,
+          year_mean: s.year_mean,
+          country: s.country,
+          site: s.site,
+          culture: s.culture,
+          mtdna: s.mtdna,
+          lat: s.lat,
+          lon: s.lon,
+          ancestors: s.ancestors,
+        }));
+        insMod.mountAncientInsights({
+          atlasId: 'r-s1194',
+          samples: allSamples,
+          availableClades: new Set(data.lookup.clades.map((c) => c.clade)),
+          sliderId: 'anc-slider',
+          onFocusSample: (code) => m.focusSample(code),
+          onComparePair: (a, b) => {
+            tabCtrl.activate(tabNames.indexOf('compare'));
+            mrcaCtrl?.setPair(a, b, true);
+            document.getElementById('panel-compare')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          },
+          onCompareSingle: (a) => {
+            tabCtrl.activate(tabNames.indexOf('compare'));
+            mrcaCtrl?.setPair(a, '', true);
+            document.getElementById('panel-compare')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          },
         });
         document.body.dataset.ancientReady = 'true';
         return m;
