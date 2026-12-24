@@ -12,7 +12,7 @@ import {
   wireShareButton,
 } from './utils/atlasTools';
 import { initThemeToggle } from './utils/editorialAtlas';
-import { findNearestBurials, orientRootFirst, type UrlState } from './utils/lineage';
+import { findNearestBurials, orientRootFirst, type UniversalSearchCountry, type UrlState } from './utils/lineage';
 import { initMrcaCalculator, type MrcaCompareController } from './utils/mrcaCompare';
 import { initCladeSearch, mountSuiteNav, setSuiteClade, type CladeCardModel, type CladeSearch } from './utils/suite';
 
@@ -112,6 +112,29 @@ function createLookup(
 ): CladeSearch {
   const major = new Map<string, MajorClade>(data.major_clades.map((c) => [c.clade, c]));
   const paths = new Map(data.lookup.clades.map((c) => [c.clade, orientRootFirst(c.ancestors, c.clade)]));
+  const countryMap = new Map<string, { testers: number; topClade: string; topCount: number }>();
+  for (const mc of data.major_clades) {
+    for (const r of mc.countries) {
+      if (r.count <= 0) continue;
+      const cur = countryMap.get(r.country);
+      if (!cur) {
+        countryMap.set(r.country, { testers: r.count, topClade: mc.clade, topCount: r.count });
+      } else {
+        if (mc.clade === 'R-S1194' && r.count > cur.testers) cur.testers = r.count;
+        if (mc.clade !== 'R-S1194' && r.count > cur.topCount) {
+          cur.topCount = r.count;
+          cur.topClade = mc.clade;
+        }
+      }
+    }
+  }
+  const searchCountries: Array<UniversalSearchCountry & { topClade?: string }> = [...countryMap.entries()]
+    .sort((a, b) => b[1].testers - a[1].testers)
+    .map(([country, info]) => ({
+      country,
+      testers: info.testers,
+      topClade: info.topClade,
+    }));
 
   function featuredFor(path: string[]): MajorClade {
     for (let i = path.length - 1; i >= 0; i--) {
@@ -159,6 +182,13 @@ function createLookup(
     scope: 'It covers only R-S1194 and the branches below it.',
     examples: ['R-S15363', 'R-BY755', 'R-A8472', 'DF100'],
     surprise: ['R-S15363', 'R-BY755', 'R-A8472', 'R-A8039', 'R-S6868', 'R-FGC71677', 'R-Y126578', 'R-S1211'],
+    getBurials: () => [...data.ancient.geocoded, ...data.ancient.pending_coords],
+    getCountries: () => searchCountries,
+    onSelectBurial: (code) => actions.jumpAncientClade(null, code),
+    onSelectCountry: (c) => {
+      const topClade = (c as UniversalSearchCountry & { topClade?: string }).topClade || 'R-S1194';
+      actions.jumpGlobalClade(topClade);
+    },
   });
 }
 
@@ -313,9 +343,14 @@ async function boot() {
   const phyloApi = initPhyloExplorerModule(data, showTip, hideTip);
   const globalApi = initGlobalGapModule(data, showTip, hideTip);
   const strApi = initStrTriageModule(data, showTip, hideTip);
+  let activeClade: string | null = null;
+  let activeSample: string | null = null;
   const ancientReady: Promise<AncientModule | null> = mapPromise
     .then((mod) => {
-      const m = mod.initAncientMapModule(data, showTip, hideTip);
+      const m = mod.initAncientMapModule(data, showTip, hideTip, (code) => {
+        activeSample = code;
+        syncUrlState('ancient', activeClade, { sample: code });
+      });
       document.body.dataset.ancientReady = 'true';
       return m;
     })
@@ -327,7 +362,6 @@ async function boot() {
     });
 
   const tabNames = ['ltt', 'phylo', 'ancient', 'global', 'str', 'compare'];
-  let activeClade: string | null = null;
   const lookupPaths = new Map(data.lookup.clades.map((c) => [c.clade, orientRootFirst(c.ancestors, c.clade)]));
   const phyloByClade = new Map(data.phylogeny.nodes.map((n) => [n.clade, n]));
   const majorByClade = new Map(data.major_clades.map((c) => [c.clade, c]));
@@ -343,8 +377,11 @@ async function boot() {
   const tabCtrl = initTabs((panelId) => {
     hideTip();
     const tabName = panelId.replace('panel-', '');
+    if (tabName !== 'ancient') activeSample = null;
     if (tabName === 'compare' && mrcaCtrl) {
       syncUrlState('compare', null, mrcaCtrl.getPair());
+    } else if (tabName === 'ancient') {
+      syncUrlState('ancient', activeClade, { sample: activeSample });
     } else {
       syncUrlState(tabName, activeClade);
     }
@@ -366,14 +403,15 @@ async function boot() {
       else if (tab === 'global' && clade) globalApi.selectClade(clade);
       else if (tab === 'ancient') {
         void ancientReady.then((m) => {
-          m?.filterByClade(clade);
-          if (sampleCode) m?.selectSampleByCode(sampleCode);
+          if (clade) m?.filterByClade(clade);
+          if (sampleCode) m?.focusSample(sampleCode);
         });
       }
     });
   };
   const jump = (tab: string, clade: string | null, sampleCode?: string) => {
     activeClade = clade;
+    activeSample = tab === 'ancient' ? sampleCode ?? null : null;
     tabCtrl.activate(tabNames.indexOf(tab));
     showClade(tab, clade, sampleCode);
     document.getElementById(`panel-${tab}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -440,7 +478,7 @@ async function boot() {
 
   const applyUrl = (st: UrlState) => {
     const mapped = st.tab === 'geo' ? 'global' : st.tab;
-    const tab = mapped || (st.a || st.b ? 'compare' : null);
+    const tab = mapped || (st.a || st.b ? 'compare' : st.sample ? 'ancient' : null);
     const tabIdx = tab ? tabNames.indexOf(tab) : -1;
     if (tabIdx < 0 && st.clade) {
       // A link to a clade with no tab opens its card.
@@ -454,11 +492,12 @@ async function boot() {
       mrcaCtrl.setPair(st.a || cur.a, st.b || cur.b, false);
     }
     activeClade = st.clade;
+    activeSample = tab === 'ancient' ? st.sample ?? null : null;
     tabCtrl.activate(Math.max(0, tabIdx));
-    if (tabIdx >= 0 && st.clade) showClade(tab!, st.clade);
+    if (tabIdx >= 0 && (st.clade || st.sample)) showClade(tab!, st.clade, st.sample ?? undefined);
   };
   const initialUrl = readUrlState();
-  if (initialUrl.tab || initialUrl.clade || initialUrl.a || initialUrl.b) applyUrl(initialUrl);
+  if (initialUrl.tab || initialUrl.clade || initialUrl.a || initialUrl.b || initialUrl.sample) applyUrl(initialUrl);
   enableHistory(applyUrl);
   document.body.dataset.atlasReady = 'true';
 }
