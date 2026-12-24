@@ -108,6 +108,7 @@ function createLookup(
     jumpPhyloClade: (cladeKey: string) => void;
     jumpGlobalClade: (cladeKey: string) => void;
     jumpAncientClade: (bucketKey: string | null, sampleCode?: string) => void;
+    jumpCompare: (cladeKey: string) => void;
   },
 ): CladeSearch {
   const major = new Map<string, MajorClade>(data.major_clades.map((c) => [c.clade, c]));
@@ -189,6 +190,7 @@ function createLookup(
       const topClade = (c as UniversalSearchCountry & { topClade?: string }).topClade || 'R-S1194';
       actions.jumpGlobalClade(topClade);
     },
+    onCompare: (clade) => actions.jumpCompare(clade),
   });
 }
 
@@ -474,6 +476,11 @@ async function boot() {
     jumpPhyloClade: (k) => jump('phylo', k),
     jumpGlobalClade: (k) => jump('global', k),
     jumpAncientClade: (b, s) => jump('ancient', b, s),
+    jumpCompare: (clade) => {
+      tabCtrl.activate(tabNames.indexOf('compare'));
+      mrcaCtrl?.setPair(clade, '', true);
+      document.getElementById('panel-compare')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
   });
 
   mountCiteButton(
@@ -495,7 +502,7 @@ async function boot() {
     search.close();
     if (tab === 'compare' && (st.a || st.b) && mrcaCtrl) {
       const cur = mrcaCtrl.getPair();
-      mrcaCtrl.setPair(st.a || cur.a, st.b || cur.b, false);
+      mrcaCtrl.setPair(st.a || cur.a, st.b ?? '', false);
     }
     activeClade = st.clade;
     activeSample = tab === 'ancient' ? st.sample ?? null : null;
