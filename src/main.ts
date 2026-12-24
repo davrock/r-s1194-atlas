@@ -14,6 +14,7 @@ import {
 import { initThemeToggle } from './utils/editorialAtlas';
 import { findNearestBurials, orientRootFirst, type UniversalSearchCountry, type UrlState } from './utils/lineage';
 import { initMrcaCalculator, type MrcaCompareController } from './utils/mrcaCompare';
+import { downloadCsv, downloadJson, exportSvgWithCitation, mountResearchExportBar } from './utils/researchExport';
 import { initCladeSearch, mountSuiteNav, setSuiteClade, type CladeCardModel, type CladeSearch } from './utils/suite';
 
 function createTooltip() {
@@ -486,6 +487,68 @@ async function boot() {
   mountCiteButton(
     `R-S1194 Global Phylogeny, Diversification & Ancient DNA Atlas. Aggregate visualization of FTDNA Discover v${data.meta.discover_tree_version} (snapshot ${data.meta.generated_at_utc.slice(0, 10)}) alongside anonymized R-S1194 project summaries. https://davrock.github.io/r-s1194-atlas/`,
   );
+
+  const snapDay = data.meta.generated_at_utc.slice(0, 10);
+  const expCaption = `R-S1194 Global Atlas · FTDNA Discover v${data.meta.discover_tree_version} (${snapDay}) · https://davrock.github.io/r-s1194-atlas/ · Zero PII`;
+  const provMeta = (scope: string) => ({
+    atlas: 'r-s1194-atlas',
+    discoverVersion: data.meta.discover_tree_version,
+    snapshotDate: snapDay,
+    url: 'https://davrock.github.io/r-s1194-atlas/',
+    scope,
+  });
+  mountResearchExportBar(document.getElementById('ltt-chart'), 'export-bar-ltt', [
+    { label: 'Download SVG', run: () => exportSvgWithCitation(document.querySelector('#ltt-chart svg'), 's1194-ltt-timeline', 'svg', expCaption) },
+    { label: 'Download PNG', run: () => exportSvgWithCitation(document.querySelector('#ltt-chart svg'), 's1194-ltt-timeline', 'png', expCaption) },
+    {
+      label: 'Export LTT CSV',
+      run: () => {
+        const seriesList = Object.values(data.ltt.series);
+        const rows = data.ltt.bins.flatMap((yr, i) =>
+          seriesList.map((s) => [yr, s.key, s.label, s.raw_per_century[i] ?? 0, s.ci_smoothed_per_century[i] ?? 0, s.cumulative_clades[i] ?? 0]),
+        );
+        downloadCsv('s1194-ltt-series.csv', ['year', 'series_key', 'label', 'raw_splits', 'smoothed_68ci', 'cumulative_clades'], rows, 'Exported s1194-ltt-series.csv');
+      },
+    },
+  ]);
+  mountResearchExportBar(document.getElementById('phylo-sunburst'), 'export-bar-phylo', [
+    { label: 'Download SVG', run: () => exportSvgWithCitation(document.querySelector('#phylo-sunburst svg'), 's1194-phylogeny-sunburst', 'svg', expCaption) },
+    { label: 'Download PNG', run: () => exportSvgWithCitation(document.querySelector('#phylo-sunburst svg'), 's1194-phylogeny-sunburst', 'png', expCaption) },
+    {
+      label: 'Export Clades CSV',
+      run: () => {
+        const rows = data.phylogeny.nodes.map((n) => [n.clade, n.parent ?? '', n.major_clade, n.depth, n.testers, n.formed_mean ?? '', n.tmrca_mean ?? '', n.bottleneck_yrs ?? '', n.variants_count, n.child_count]);
+        downloadCsv('s1194-clades-aggregate.csv', ['clade', 'parent', 'major_clade', 'depth', 'bigy_testers', 'formed_mean', 'tmrca_mean', 'bottleneck_yrs', 'variants_count', 'child_count'], rows, 'Exported s1194-clades-aggregate.csv');
+      },
+    },
+  ]);
+  mountResearchExportBar(document.getElementById('anc-map'), 'export-bar-ancient', [
+    { label: 'Map SVG', run: () => exportSvgWithCitation(document.querySelector('#anc-map svg'), 's1194-ancient-dna-map', 'svg', expCaption) },
+    { label: 'Map PNG', run: () => exportSvgWithCitation(document.querySelector('#anc-map svg'), 's1194-ancient-dna-map', 'png', expCaption) },
+    {
+      label: 'Export Ancient DNA CSV',
+      run: () => {
+        const all = [...data.ancient.geocoded, ...data.ancient.pending_coords];
+        const rows = all.map((a) => [a.code, a.name, a.haplogroup, a.major_clade, a.year_mean ?? '', a.country ?? '', a.site ?? '', a.culture ?? '', a.lat ?? '', a.lon ?? '', a.mtdna ?? '', a.date_method ?? '', a.c14_date ?? '', a.cov ?? '', a.doi ?? '']);
+        downloadCsv('s1194-ancient-dna.csv', ['code', 'name', 'haplogroup', 'major_clade', 'year_mean', 'country', 'site', 'culture', 'lat', 'lon', 'mtdna', 'date_method', 'c14_date', 'cov', 'doi'], rows, 'Exported s1194-ancient-dna.csv');
+      },
+    },
+  ]);
+  mountResearchExportBar(document.getElementById('global-matrix-table'), 'export-bar-global', [
+    {
+      label: 'Export Countries CSV',
+      run: () => {
+        const rows = data.major_clades.flatMap((mc) =>
+          mc.countries.map((r) => [mc.clade, r.country, r.count, r.ftdna_denominator ?? '', r.prevalence_pct ?? '', r.enrichment_vs_s1194 ?? '', r.est_living_men ?? '']),
+        );
+        downloadCsv('s1194-countries.csv', ['clade', 'country', 'count', 'denominator', 'prevalence_pct', 'enrichment_vs_s1194', 'est_living_men'], rows, 'Exported s1194-countries.csv');
+      },
+    },
+    {
+      label: 'Export Major Clades JSON',
+      run: () => downloadJson('s1194-major-clades.json', provMeta('Aggregate R-S1194 major branches & project coverage'), data.major_clades, 'Exported s1194-major-clades.json'),
+    },
+  ]);
   wireShareButton('share-view-btn');
   wireKeyboardShortcuts();
 
