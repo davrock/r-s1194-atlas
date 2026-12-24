@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://davrock.github.io/r-s1194-atlas/sitemap.xml

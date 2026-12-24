@@ -324,13 +324,11 @@ function initTabs(onPanelShown: (panelId: string) => void) {
   return { activate };
 }
 
-type AncientModule = ReturnType<typeof import('./charts/ancientMap').initAncientMapModule>;
+type AncientModule = Awaited<ReturnType<typeof import('./charts/ancientMap').initAncientMapModule>>;
 
 async function boot() {
   initThemeToggle();
   mountSuiteNav('s1194');
-  const mapPromise = import('./charts/ancientMap');
-  mapPromise.catch(() => {});
   const res = await fetch('./data/s1194-atlas.json');
   if (!res.ok) throw new Error(`Failed to load atlas data: HTTP ${res.status}`);
   const data = (await res.json()) as AtlasData;
@@ -345,21 +343,27 @@ async function boot() {
   const strApi = initStrTriageModule(data, showTip, hideTip);
   let activeClade: string | null = null;
   let activeSample: string | null = null;
-  const ancientReady: Promise<AncientModule | null> = mapPromise
-    .then((mod) => {
-      const m = mod.initAncientMapModule(data, showTip, hideTip, (code) => {
-        activeSample = code;
-        syncUrlState('ancient', activeClade, { sample: code });
+  let ancientPromise: Promise<AncientModule | null> | null = null;
+  function loadAncientMap(): Promise<AncientModule | null> {
+    if (ancientPromise) return ancientPromise;
+    ancientPromise = import('./charts/ancientMap')
+      .then(async (mod) => {
+        const m = await mod.initAncientMapModule(data, showTip, hideTip, (code) => {
+          activeSample = code;
+          syncUrlState('ancient', activeClade, { sample: code });
+        });
+        document.body.dataset.ancientReady = 'true';
+        return m;
+      })
+      .catch((err) => {
+        console.error(err);
+        ancientPromise = null;
+        const stage = document.getElementById('anc-map');
+        if (stage) stage.textContent = 'The burial map could not be loaded. Please reload the page to try again.';
+        return null;
       });
-      document.body.dataset.ancientReady = 'true';
-      return m;
-    })
-    .catch((err) => {
-      console.error(err);
-      const stage = document.getElementById('anc-map');
-      if (stage) stage.textContent = 'The burial map could not be loaded. Please reload the page to try again.';
-      return null;
-    });
+    return ancientPromise;
+  }
 
   const tabNames = ['ltt', 'phylo', 'ancient', 'global', 'str', 'compare'];
   const lookupPaths = new Map(data.lookup.clades.map((c) => [c.clade, orientRootFirst(c.ancestors, c.clade)]));
@@ -394,6 +398,8 @@ async function boot() {
       requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
     } else if (panelId === 'panel-str') {
       requestAnimationFrame(() => strApi.renderConvergence());
+    } else if (panelId === 'panel-ancient') {
+      void loadAncientMap();
     }
   });
 
@@ -402,7 +408,7 @@ async function boot() {
       if (tab === 'phylo' && clade) phyloApi.zoomToClade(clade, clade);
       else if (tab === 'global' && clade) globalApi.selectClade(clade);
       else if (tab === 'ancient') {
-        void ancientReady.then((m) => {
+        void loadAncientMap().then((m) => {
           if (clade) m?.filterByClade(clade);
           if (sampleCode) m?.focusSample(sampleCode);
         });

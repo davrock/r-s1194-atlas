@@ -202,6 +202,7 @@ def main():
                 print("DEBUG readyState:", app.eval("document.readyState"))
             assert ok, "Main app LTT chart did not render"
             time.sleep(0.25)
+            assert not app.eval("performance.getEntriesByType('resource').some(r => r.name.includes('countries-50m'))"), "countries-50m loaded eagerly on boot!"
 
             tabs = [
                 ("tab-ltt", "01-desktop-ltt.png"),
@@ -213,6 +214,9 @@ def main():
             ]
             for tab_id, fname in tabs:
                 app.eval(f"document.getElementById('{tab_id}').click(); window.scrollTo(0, 0);")
+                if tab_id == "tab-ancient":
+                    assert wait_for(app, "document.body.dataset.ancientReady === 'true'", timeout=12.0), "Ancient map did not become ready"
+                    assert app.eval("performance.getEntriesByType('resource').some(r => r.name.includes('countries-50m'))"), "countries-50m did not load on ancient tab!"
                 time.sleep(0.3)
                 if tab_id == "tab-compare":
                     assert app.eval("document.querySelectorAll('#mrca-output .mrca-clade-card').length === 2"), "MRCA Compare failed"
@@ -247,7 +251,9 @@ def main():
             (VERIFY_DIR / "06c-phylo-sunburst-scatter.png").write_bytes(base64.b64decode(shot["data"]))
 
             # B. Tab 2 clickable clade filter
-            app.eval("document.getElementById('tab-ancient').click(); document.querySelector('.legend-btn[data-bucket=\"R-A8472\"]').click(); document.getElementById('anc-map').scrollIntoView({block:'center'});")
+            app.eval("document.getElementById('tab-ancient').click();")
+            assert wait_for(app, "document.body.dataset.ancientReady === 'true'", timeout=12.0), "Ancient map did not become ready"
+            app.eval("document.querySelector('.legend-btn[data-bucket=\"R-A8472\"]').click(); document.getElementById('anc-map').scrollIntoView({block:'center'});")
             time.sleep(0.3)
             anc_cnt = app.eval("document.getElementById('anc-count-label').textContent")
             assert "R-A8472" in anc_cnt, f"Map filter failed: {anc_cnt}"

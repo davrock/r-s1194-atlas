@@ -1,6 +1,6 @@
 import * as d3 from 'd3';
 import { feature } from 'topojson-client';
-import countriesAtlas from 'world-atlas/countries-50m.json';
+import countriesUrl from 'world-atlas/countries-50m.json?url';
 import type { AtlasData, CountryStat, MajorClade } from './types';
 import { fmtYear } from './charts/ltt';
 
@@ -198,7 +198,7 @@ function renderLttPanel(data: AtlasData) {
     .call((g) => g.selectAll('text').attr('font-size', 9.5).attr('fill', '#475569'));
 }
 
-function renderAncientMapPanel(data: AtlasData) {
+function renderAncientMapPanel(data: AtlasData, countriesAtlas: unknown) {
   const legendEl = document.getElementById('p-map-legend')!;
   const present = new Set(data.ancient.geocoded.map((a) => a.major_clade));
   legendEl.innerHTML = data.ancient.buckets
@@ -510,8 +510,10 @@ function renderStrPanel(data: AtlasData) {
 }
 
 async function bootPoster() {
-  const res = await fetch('./data/s1194-atlas.json');
-  const data = (await res.json()) as AtlasData;
+  const [res, topoRes] = await Promise.all([fetch('./data/s1194-atlas.json'), fetch(countriesUrl)]);
+  if (!res.ok) throw new Error(`Failed to load atlas data: HTTP ${res.status}`);
+  if (!topoRes.ok) throw new Error(`Failed to load world map geometry: HTTP ${topoRes.status}`);
+  const [data, countriesAtlas] = (await Promise.all([res.json(), topoRes.json()])) as [AtlasData, unknown];
   const { meta } = data;
   const cov = ((meta.project_bigy_kits / Math.max(1, meta.global_bigy_testers)) * 100).toFixed(1);
 
@@ -527,7 +529,7 @@ async function bootPoster() {
   document.getElementById('pf-date')!.textContent = meta.generated_at_utc.slice(0, 10);
 
   renderLttPanel(data);
-  renderAncientMapPanel(data);
+  renderAncientMapPanel(data, countriesAtlas);
   renderGlobalPanel(data);
   renderStrPanel(data);
 
