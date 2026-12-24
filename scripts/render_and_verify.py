@@ -209,23 +209,26 @@ def main():
                 ("tab-ancient", "03-desktop-ancient.png"),
                 ("tab-global", "04-desktop-global.png"),
                 ("tab-str", "05-desktop-str.png"),
+                ("tab-compare", "05b-desktop-compare.png"),
             ]
             for tab_id, fname in tabs:
                 app.eval(f"document.getElementById('{tab_id}').click(); window.scrollTo(0, 0);")
                 time.sleep(0.3)
+                if tab_id == "tab-compare":
+                    assert app.eval("document.querySelectorAll('#mrca-output .mrca-clade-card').length === 2"), "MRCA Compare failed"
                 shot = app.send("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False})
                 out = VERIFY_DIR / fname
                 out.write_bytes(base64.b64decode(shot["data"]))
                 print(f"Captured {out}")
 
             # Verify interactive controls
-            # A. SNP Clade Lookup (R-S11899) + LTT Light 100-yr Pulse toggle
-            app.eval("document.getElementById('tab-ltt').click(); window.scrollTo(0, 0); document.querySelector('.example-chip[data-try=\"R-S11899\"]').click();")
+            # A. SNP Clade Lookup (R-S15363) + LTT Light 100-yr Pulse toggle
+            app.eval("document.getElementById('tab-ltt').click(); window.scrollTo(0, 0); document.querySelector('.example-chip[data-try=\"R-S15363\"]').click();")
             time.sleep(0.3)
             lookup_txt = app.eval("document.getElementById('atlas-lookup-results').innerText")
-            assert "R-S11899" in lookup_txt and "Closest Ancient DNA Cousins" in lookup_txt, f"Lookup failed: {lookup_txt}"
+            assert "R-S15363" in lookup_txt and "ancient burials" in lookup_txt.lower(), f"Lookup failed: {lookup_txt}"
             shot = app.send("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False})
-            (VERIFY_DIR / "06-lookup-s11899.png").write_bytes(base64.b64decode(shot["data"]))
+            (VERIFY_DIR / "06-lookup-s15363.png").write_bytes(base64.b64decode(shot["data"]))
 
             app.eval("document.getElementById('ltt-smooth-light').click(); document.getElementById('ltt-metric-rate').click(); document.getElementById('ltt-chart').scrollIntoView({block:'center'});")
             time.sleep(0.25)

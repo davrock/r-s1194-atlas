@@ -186,6 +186,9 @@
           <button type="button" role="tab" id="tab-str" aria-selected="false" data-panel="panel-str">
             5. Big Y Upgrade Helper
           </button>
+          <button type="button" role="tab" id="tab-compare" aria-selected="false" data-panel="panel-compare">
+            6. MRCA &amp; Compare
+          </button>
         </div>
       </div>
     </header>
@@ -747,6 +750,24 @@
               <a class="btn-ghost" href="https://www.mdpi.com/2313-5778/10/5/223" target="_blank" rel="noopener">Spencer (Genealogy 2026) Starburst Paper &nearr;</a>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- PANEL 6: TWO-CLADE MRCA & DIVERGENCE CALCULATOR -->
+      <section role="tabpanel" id="panel-compare" aria-labelledby="tab-compare" tabindex="0" hidden>
+        <div class="panel-inner">
+          <div class="section-head">
+            <div>
+              <h2>Two-Clade MRCA &amp; Divergence Calculator</h2>
+              <p class="lead">
+                Enter any two R-S1194 SNPs or aliases (e.g. <code>DF100</code> + <code>A8039</code>, <code>R-S15363</code> + <code>R-BY755</code>)
+                across all 349 R-S1194 subclades to compute their deepest shared ancestor, divergence date, parallel lineage paths,
+                shared ancient DNA burials, and country prevalence.
+              </p>
+            </div>
+          </div>
+
+          <div id="mrca-root"></div>
         </div>
       </section>
     </main>

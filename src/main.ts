@@ -13,6 +13,7 @@ import {
 } from './utils/atlasTools';
 import { initThemeToggle } from './utils/editorialAtlas';
 import { findNearestBurials, orientRootFirst, type UrlState } from './utils/lineage';
+import { initMrcaCalculator, type MrcaCompareController } from './utils/mrcaCompare';
 import { initCladeSearch, mountSuiteNav, setSuiteClade, type CladeCardModel, type CladeSearch } from './utils/suite';
 
 function createTooltip() {
@@ -325,13 +326,28 @@ async function boot() {
       return null;
     });
 
-  const tabNames = ['ltt', 'phylo', 'ancient', 'global', 'str'];
+  const tabNames = ['ltt', 'phylo', 'ancient', 'global', 'str', 'compare'];
   let activeClade: string | null = null;
   const lookupPaths = new Map(data.lookup.clades.map((c) => [c.clade, orientRootFirst(c.ancestors, c.clade)]));
+  const phyloByClade = new Map(data.phylogeny.nodes.map((n) => [n.clade, n]));
+  const majorByClade = new Map(data.major_clades.map((c) => [c.clade, c]));
+  const featuredForPath = (path: string[]): MajorClade => {
+    for (let i = path.length - 1; i >= 0; i--) {
+      const f = majorByClade.get(path[i]);
+      if (f && f.global_bigy_testers >= 5) return f;
+    }
+    return majorByClade.get('R-S1194')!;
+  };
 
+  let mrcaCtrl: MrcaCompareController | null = null;
   const tabCtrl = initTabs((panelId) => {
     hideTip();
-    syncUrlState(panelId.replace('panel-', ''), activeClade);
+    const tabName = panelId.replace('panel-', '');
+    if (tabName === 'compare' && mrcaCtrl) {
+      syncUrlState('compare', null, mrcaCtrl.getPair());
+    } else {
+      syncUrlState(tabName, activeClade);
+    }
     setSuiteClade(activeClade, activeClade ? (lookupPaths.get(activeClade) ?? []) : []);
     if (panelId === 'panel-phylo') {
       requestAnimationFrame(() => phyloApi.render());
@@ -363,6 +379,52 @@ async function boot() {
     document.getElementById(`panel-${tab}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  mrcaCtrl = initMrcaCalculator({
+    atlasId: 's1194',
+    rootClade: 'R-S1194',
+    testersLabel: 'Global Big Y testers',
+    defaultA: 'R-CTS4528',
+    defaultB: 'R-A8039',
+    refYear: Number(data.meta.generated_at_utc.slice(0, 4)) || 2026,
+    presets: [
+      { a: 'DF100', b: 'A8039', label: 'DF100 + A8039' },
+      { a: 'R-S15363', b: 'R-BY755', label: 'R-S15363 vs R-BY755' },
+      { a: 'R-S14328', b: 'R-A8472', label: 'R-S14328 vs R-A8472' },
+      { a: 'R-S1211', b: 'R-FGC71677', label: 'R-S1211 vs R-FGC71677' },
+    ],
+    getClades: () =>
+      data.lookup.clades.map((c) => {
+        const pn = phyloByClade.get(c.clade);
+        const mc = majorByClade.get(c.clade);
+        return {
+          clade: c.clade,
+          label: mc && mc.bucket && mc.bucket !== c.clade ? mc.bucket : undefined,
+          testers: c.testers,
+          tmrcaMean: c.tmrca_mean ?? pn?.tmrca_mean ?? null,
+          formedMean: pn?.formed_mean ?? null,
+          color: pn?.color || mc?.color,
+          ancestors: c.ancestors,
+          discoverUrl: pn?.discover_url,
+        };
+      }),
+    getBurials: () => [...data.ancient.geocoded, ...data.ancient.pending_coords],
+    getCountriesForPath: (path, clade) => {
+      const f = featuredForPath(path);
+      return {
+        ofClade: f.clade,
+        isInherited: f.clade !== clade,
+        rows: f.countries.map((r) => ({
+          country: r.country,
+          count: r.count,
+          prevalencePct: r.prevalence_pct,
+          isDiaspora: r.is_diaspora,
+        })),
+      };
+    },
+    onOpenClade: (clade) => jump('phylo', clade),
+    onOpenBurial: (code) => jump('ancient', null, code),
+  });
+
   hydrateOverview(data, (k) => jump('global', k), (tabIdx) => tabCtrl.activate(tabIdx));
   const search = createLookup(data, () => true, {
     jumpPhyloClade: (k) => jump('phylo', k),
@@ -377,7 +439,8 @@ async function boot() {
   wireKeyboardShortcuts();
 
   const applyUrl = (st: UrlState) => {
-    const tab = st.tab === 'geo' ? 'global' : st.tab;
+    const mapped = st.tab === 'geo' ? 'global' : st.tab;
+    const tab = mapped || (st.a || st.b ? 'compare' : null);
     const tabIdx = tab ? tabNames.indexOf(tab) : -1;
     if (tabIdx < 0 && st.clade) {
       // A link to a clade with no tab opens its card.
@@ -386,12 +449,16 @@ async function boot() {
       return;
     }
     search.close();
+    if (tab === 'compare' && (st.a || st.b) && mrcaCtrl) {
+      const cur = mrcaCtrl.getPair();
+      mrcaCtrl.setPair(st.a || cur.a, st.b || cur.b, false);
+    }
     activeClade = st.clade;
     tabCtrl.activate(Math.max(0, tabIdx));
     if (tabIdx >= 0 && st.clade) showClade(tab!, st.clade);
   };
   const initialUrl = readUrlState();
-  if (initialUrl.tab || initialUrl.clade) applyUrl(initialUrl);
+  if (initialUrl.tab || initialUrl.clade || initialUrl.a || initialUrl.b) applyUrl(initialUrl);
   enableHistory(applyUrl);
   document.body.dataset.atlasReady = 'true';
 }
