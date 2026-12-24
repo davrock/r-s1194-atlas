@@ -125,11 +125,11 @@ export async function initAncientMapModule(
     .map(
       (a) => `
       <tr data-code="${esc(a.code)}" style="cursor:pointer;">
-        <td><code>${esc(a.code)}</code></td>
+        <td><code>${esc(a.code)}</code>${a.mtdna ? `<br/><code class="muted" style="font-size:0.72rem;white-space:nowrap;" title="Preliminary mtDNA">mt ${esc(a.mtdna)}</code>` : ''}</td>
         <td>${fmtYear(a.year_mean)}</td>
         <td><a href="${esc(a.discover_url)}" target="_blank" rel="noopener"><code>${esc(a.haplogroup)}</code></a></td>
         <td><span class="clade-tag"><span class="legend-dot" style="background:${esc(a.color)}"></span>${esc(a.major_clade)}</span></td>
-        <td>${esc(a.region || '—')}</td>
+        <td title="${esc(a.akbari_prelim || '')}">${esc(a.region || '—')}${a.akbari_tier ? `<br/><span class="muted" style="font-size:0.72rem;white-space:nowrap;">${esc(a.akbari_tier.replace(/\s*\([^)]*\)/g, '').trim())}</span>` : ''}</td>
         <td>${a.uncertain_placement ? 'Basal / uncertain' : 'Confirmed SNP'}</td>
       </tr>`,
     )
@@ -161,6 +161,9 @@ export async function initAncientMapModule(
     const c14Row = a.c14_date
       ? `<dt>Radiocarbon Lab</dt><dd><code style="font-size:0.76rem;">${esc(a.c14_date)}</code></dd>`
       : '';
+    const akbariRow = a.akbari_prelim
+      ? `<dt>Akbari 2026 (Prelim.)</dt><dd>${esc(a.akbari_prelim)}<br/><span class="badge-neutral">${esc(a.akbari_tier || 'Preliminary')}</span> <a href="${esc(a.akbari_url || 'https://casperhub.dev/Akbari2026/')}" target="_blank" rel="noopener">CasperHub Akbari 2026 &nearr;</a></dd>`
+      : '';
     const coordsHtml =
       a.lat !== null && a.lon !== null
         ? `<code>${a.lat.toFixed(3)}, ${a.lon.toFixed(3)}</code>`
@@ -185,6 +188,7 @@ export async function initAncientMapModule(
         <dd>${esc(a.culture || '—')}</dd>
         <dt>Coordinates</dt>
         <dd>${coordsHtml}</dd>
+        ${akbariRow}
         <dt>Academic Source</dt>
         <dd><a href="${esc(cit.doiUrl)}" target="_blank" rel="noopener">${esc(cit.citation)}</a> <span class="badge-neutral">${esc(cit.dataset)}</span></dd>
         <dt>Discover</dt>
