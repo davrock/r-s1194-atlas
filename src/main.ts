@@ -341,8 +341,13 @@ async function boot() {
   hydrateKpiTips(showTip, showTipAtEl, hideTip);
 
   initLttModule(data, showTip, hideTip);
-  const phyloApi = initPhyloExplorerModule(data, showTip, hideTip);
-  const globalApi = initGlobalGapModule(data, showTip, hideTip);
+  const jumpCompare = (clade: string) => {
+    tabCtrl.activate(tabNames.indexOf('compare'));
+    mrcaCtrl?.setPair(clade, '', true);
+    document.getElementById('panel-compare')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  const phyloApi = initPhyloExplorerModule(data, showTip, hideTip, jumpCompare);
+  const globalApi = initGlobalGapModule(data, showTip, hideTip, jumpCompare);
   const strApi = initStrTriageModule(data, showTip, hideTip);
   let activeClade: string | null = null;
   let activeSample: string | null = null;

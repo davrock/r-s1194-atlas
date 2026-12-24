@@ -6,7 +6,9 @@ export function initGlobalGapModule(
   data: AtlasData,
   showTip: (ev: MouseEvent, html: string) => void,
   hideTip: () => void,
+  onCompare?: (clade: string) => void,
 ) {
+  const lookupSet = new Set(data.lookup.clades.map((c) => c.clade));
   const selectEl = document.getElementById('geo-clade-select') as HTMLSelectElement;
   const btnPrev = document.getElementById('mode-prev') as HTMLButtonElement;
   const btnPop = document.getElementById('mode-pop') as HTMLButtonElement;
@@ -511,6 +513,7 @@ export function initGlobalGapModule(
           <tr class="clickable" data-clade="${c.clade}">
             <td>
               ${indent}<span class="clade-tag"><span class="legend-dot" style="background:${c.color}"></span><a href="${c.discover_url}" target="_blank" rel="noopener">${c.clade}</a></span>
+              <div class="muted" style="margin-top:2px;font-size:0.74rem;">${lookupSet.has(c.clade) ? `<a href="./clade/${encodeURIComponent(c.clade)}/">Clade page</a>` : ''}${lookupSet.has(c.clade) && onCompare ? ' &middot; ' : ''}${onCompare ? `<button type="button" class="clade-link-btn" data-compare="${c.clade}" style="font-size:0.74rem;">Compare</button>` : ''}</div>
             </td>
             <td><strong>${fmtYear(c.tmrca_mean)}</strong> ${ciStr}</td>
             <td><strong>${c.global_bigy_testers.toLocaleString()}</strong></td>
@@ -525,7 +528,7 @@ export function initGlobalGapModule(
 
     tableBody.querySelectorAll('tr.clickable').forEach((tr) => {
       tr.addEventListener('click', (ev) => {
-        if ((ev.target as HTMLElement).closest('a')) return;
+        if ((ev.target as HTMLElement).closest('a, button')) return;
         const cladeKey = (tr as HTMLElement).dataset.clade;
         if (!cladeKey) return;
         selectedCladeKey = cladeKey;
@@ -533,6 +536,9 @@ export function initGlobalGapModule(
         renderGeoChart();
         document.getElementById('geo-bar-chart')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
+    });
+    tableBody.querySelectorAll<HTMLButtonElement>('button[data-compare]').forEach((btn) => {
+      btn.addEventListener('click', () => onCompare?.(btn.dataset.compare!));
     });
   }
 
