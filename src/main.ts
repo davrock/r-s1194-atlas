@@ -182,7 +182,7 @@ function createLookup(
     testersOf: (c) => c.testers,
     model,
     scope: 'It covers only R-S1194 and the branches below it.',
-    examples: ['R-S15363', 'R-BY755', 'R-A8472', 'DF100'],
+    examples: ['R-S15363', 'R-BY755', 'R-A8472', 'R-CTS4528'],
     surprise: ['R-S15363', 'R-BY755', 'R-A8472', 'R-A8039', 'R-S6868', 'R-FGC71677', 'R-Y126578', 'R-S1211'],
     getBurials: () => [...data.ancient.geocoded, ...data.ancient.pending_coords],
     getCountries: () => searchCountries,
@@ -211,7 +211,7 @@ function hydrateOverview(
     const a80Pct = (a80.global_bigy_testers / total) * 100;
     rootBar.innerHTML = `
       <button type="button" class="root-seg" data-clade="R-CTS4528" style="flex:1 1 auto;background:#1e3a8a;">
-        <span>R-CTS4528 / DF100 — ${cts.global_bigy_testers.toLocaleString()} testers</span>
+        <span>R-CTS4528 — ${cts.global_bigy_testers.toLocaleString()} testers</span>
         <span>${ctsPct.toFixed(1)}%</span>
       </button>
       <button type="button" class="root-seg" data-clade="R-A8039" style="flex:0 0 auto;min-width:175px;background:#6d28d9;" title="R-A8039: ${a80.global_bigy_testers} testers (${a80Pct.toFixed(1)}%)">
@@ -467,7 +467,7 @@ async function boot() {
     defaultB: 'R-A8039',
     refYear: Number(data.meta.generated_at_utc.slice(0, 4)) || 2026,
     presets: [
-      { a: 'DF100', b: 'A8039', label: 'DF100 + A8039' },
+      { a: 'R-CTS4528', b: 'R-A8039', label: 'R-CTS4528 + R-A8039' },
       { a: 'R-S15363', b: 'R-BY755', label: 'R-S15363 vs R-BY755' },
       { a: 'R-S14328', b: 'R-A8472', label: 'R-S14328 vs R-A8472' },
       { a: 'R-S1211', b: 'R-FGC71677', label: 'R-S1211 vs R-FGC71677' },

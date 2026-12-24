@@ -80,6 +80,9 @@ export interface AncientSample {
   date_method?: string;
   c14_date?: string;
   cov?: number;
+  akbari_prelim?: string;
+  akbari_tier?: string;
+  akbari_url?: string;
 }
 
 export interface ErrataEntry {
