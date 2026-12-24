@@ -110,6 +110,7 @@ const models: CladePageModel[] = data.lookup.clades.map((c) => {
       rows: countries,
     },
     extraKpis,
+    projectCoveragePct: exactMajor ? exactMajor.project_coverage_pct : null,
     extraAction: {
       label: 'STR Triage',
       href: `../../?tab=str&clade=${encodeURIComponent(c.clade)}`,
