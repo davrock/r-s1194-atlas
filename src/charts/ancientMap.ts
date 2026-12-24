@@ -3,7 +3,9 @@ import { feature } from 'topojson-client';
 import countriesAtlas from 'world-atlas/countries-50m.json';
 import type { AncientSample, AtlasData } from '../types';
 import { fmtYear } from './ltt';
+import { copyText } from '../utils/atlasTools';
 import { getAncientCitation, ISO_NUM_TO_COUNTRY, normalizeCountryKey } from '../utils/editorialAtlas';
+import { esc } from '../utils/suite';
 
 type S1194View = 'europe' | 'atlantic';
 
@@ -11,6 +13,7 @@ export function initAncientMapModule(
   data: AtlasData,
   showTip: (ev: MouseEvent, html: string) => void,
   hideTip: () => void,
+  onSelectSample?: (code: string | null) => void,
 ) {
   const sliderEl = document.getElementById('anc-slider') as HTMLInputElement;
   const yearLabelEl = document.getElementById('anc-year-label')!;
@@ -59,7 +62,6 @@ export function initAncientMapModule(
     const pt = projection([plotLon, plotLat]) || [-999, -999];
     return { ...a, plotLat, plotLon, px: pt[0], py: pt[1] };
   });
-  const byCode = new Map(jittered.map((a) => [a.code, a]));
 
   function setActiveViewButtons(view: S1194View | null) {
     currentView = view;
@@ -105,16 +107,22 @@ export function initAncientMapModule(
   pendBody.innerHTML = data.ancient.pending_coords
     .map(
       (a) => `
-      <tr>
-        <td><code>${a.code}</code></td>
+      <tr data-code="${esc(a.code)}" style="cursor:pointer;">
+        <td><code>${esc(a.code)}</code></td>
         <td>${fmtYear(a.year_mean)}</td>
-        <td><a href="${a.discover_url}" target="_blank" rel="noopener"><code>${a.haplogroup}</code></a></td>
-        <td><span class="clade-tag"><span class="legend-dot" style="background:${a.color}"></span>${a.major_clade}</span></td>
-        <td>${a.region || '—'}</td>
+        <td><a href="${esc(a.discover_url)}" target="_blank" rel="noopener"><code>${esc(a.haplogroup)}</code></a></td>
+        <td><span class="clade-tag"><span class="legend-dot" style="background:${esc(a.color)}"></span>${esc(a.major_clade)}</span></td>
+        <td>${esc(a.region || '—')}</td>
         <td>${a.uncertain_placement ? 'Basal / uncertain' : 'Confirmed SNP'}</td>
       </tr>`,
     )
     .join('');
+
+  const byCodeLower = new Map(jittered.map((a) => [a.code.toLowerCase(), a]));
+  const allByCodeLower = new Map<string, AncientSample>([
+    ...jittered,
+    ...data.ancient.pending_coords,
+  ].map((a) => [a.code.toLowerCase(), a]));
 
   function showDetail(a: AncientSample) {
     highlightedCode = a.code;
@@ -124,7 +132,7 @@ export function initAncientMapModule(
         : fmtYear(a.year_mean);
     const cit = getAncientCitation(a);
     const mtHtml = a.mtdna
-      ? `<dt>Maternal mtDNA</dt><dd><span class="badge-neutral" style="background:#f3e8ff;color:#6b21a8;border-color:#d8b4fe;font-family:var(--font-mono);font-weight:700;">${a.mtdna}</span></dd>`
+      ? `<dt>Maternal mtDNA</dt><dd><span class="badge-neutral" style="background:#f3e8ff;color:#6b21a8;border-color:#d8b4fe;font-family:var(--font-mono);font-weight:700;">${esc(a.mtdna)}</span></dd>`
       : '';
     const dateBadge =
       a.date_method === 'Direct 14C'
@@ -134,31 +142,61 @@ export function initAncientMapModule(
           : '';
     const covHtml = a.cov !== undefined ? ` <span class="badge-neutral">${a.cov}&times; cov</span>` : '';
     const c14Row = a.c14_date
-      ? `<dt>Radiocarbon Lab</dt><dd><code style="font-size:0.76rem;">${a.c14_date}</code></dd>`
+      ? `<dt>Radiocarbon Lab</dt><dd><code style="font-size:0.76rem;">${esc(a.c14_date)}</code></dd>`
       : '';
+    const coordsHtml =
+      a.lat !== null && a.lon !== null
+        ? `<code>${a.lat.toFixed(3)}, ${a.lon.toFixed(3)}</code>`
+        : '<span class="badge-neutral">Pending dig coordinates</span>';
     detailEl.innerHTML = `
-      <h3>${a.name} <code>(${a.code})</code></h3>
+      <div class="card-head-row" style="margin-bottom:0.35rem;">
+        <h3 style="margin:0;">${esc(a.name)} <code>(${esc(a.code)})</code></h3>
+        <button type="button" class="btn-secondary anc-copy-link" id="anc-copy-link-btn">Copy burial link</button>
+      </div>
       <dl class="detail-kv">
         <dt>Terminal SNP</dt>
-        <dd><span class="clade-tag"><span class="legend-dot" style="background:${a.color}"></span>${a.haplogroup}</span> ${a.uncertain_placement ? '<span class="badge-warn">uncertain/basal</span>' : '<span class="badge-neutral">confirmed</span>'}${covHtml}</dd>
+        <dd><span class="clade-tag"><span class="legend-dot" style="background:${esc(a.color)}"></span>${esc(a.haplogroup)}</span> ${a.uncertain_placement ? '<span class="badge-warn">uncertain/basal</span>' : '<span class="badge-neutral">confirmed</span>'}${covHtml}</dd>
         <dt>Major Clade</dt>
-        <dd>${a.major_clade_label}</dd>
+        <dd>${esc(a.major_clade_label)}</dd>
         ${mtHtml}
         <dt>Date Range</dt>
         <dd><strong>${fmtYear(a.year_mean)}</strong> (${range}) ${dateBadge}</dd>
         ${c14Row}
         <dt>Site / Country</dt>
-        <dd>${a.site || '—'}, ${a.country || '—'}</dd>
+        <dd>${esc(a.site || a.region || '—')}, ${esc(a.country || '—')}</dd>
         <dt>Culture</dt>
-        <dd>${a.culture || '—'}</dd>
+        <dd>${esc(a.culture || '—')}</dd>
         <dt>Coordinates</dt>
-        <dd><code>${a.lat?.toFixed(3)}, ${a.lon?.toFixed(3)}</code></dd>
+        <dd>${coordsHtml}</dd>
         <dt>Academic Source</dt>
-        <dd><a href="${cit.doiUrl}" target="_blank" rel="noopener">${cit.citation}</a> <span class="badge-neutral">${cit.dataset}</span></dd>
+        <dd><a href="${esc(cit.doiUrl)}" target="_blank" rel="noopener">${esc(cit.citation)}</a> <span class="badge-neutral">${esc(cit.dataset)}</span></dd>
         <dt>Discover</dt>
-        <dd><a href="${a.discover_url}" target="_blank" rel="noopener">View on FTDNA Discover &nearr;</a></dd>
+        <dd><a href="${esc(a.discover_url)}" target="_blank" rel="noopener">View on FTDNA Discover &nearr;</a></dd>
       </dl>
     `;
+    const copyBtn = detailEl.querySelector<HTMLButtonElement>('#anc-copy-link-btn');
+    copyBtn?.addEventListener('click', () => {
+      const url = new URL(window.location.href);
+      url.searchParams.set('tab', 'ancient');
+      url.searchParams.set('sample', a.code);
+      void copyText(url.toString(), 'Copied burial link')
+        .then(() => {
+          copyBtn.textContent = 'Copied link';
+          window.setTimeout(() => {
+            copyBtn.textContent = 'Copy burial link';
+          }, 1800);
+        })
+        .catch(() => {
+          copyBtn.textContent = 'Copy failed';
+        });
+    });
+    const codeLower = a.code.toLowerCase();
+    geoBody.querySelectorAll<HTMLTableRowElement>('tr').forEach((tr) => {
+      tr.classList.toggle('selected', (tr.dataset.code || '').toLowerCase() === codeLower);
+    });
+    pendBody.querySelectorAll<HTMLTableRowElement>('tr').forEach((tr) => {
+      tr.classList.toggle('selected', (tr.dataset.code || '').toLowerCase() === codeLower);
+    });
     applyZoomStyling();
   }
 
@@ -166,12 +204,12 @@ export function initAncientMapModule(
   geoBody.innerHTML = data.ancient.geocoded
     .map(
       (a, idx) => `
-      <tr class="clickable" data-idx="${idx}" data-code="${a.code}">
-        <td><strong>${a.name}</strong><br/><code class="muted">${a.code}</code></td>
+      <tr class="clickable" data-idx="${idx}" data-code="${esc(a.code)}">
+        <td><strong>${esc(a.name)}</strong><br/><code class="muted">${esc(a.code)}</code></td>
         <td>${fmtYear(a.year_mean)}</td>
-        <td><span class="clade-tag"><span class="legend-dot" style="background:${a.color}"></span>${a.haplogroup}</span></td>
-        <td>${a.site || '—'}, ${a.country || ''}</td>
-        <td>${a.culture || '—'}</td>
+        <td><span class="clade-tag"><span class="legend-dot" style="background:${esc(a.color)}"></span>${esc(a.haplogroup)}</span></td>
+        <td>${esc(a.site || '—')}, ${esc(a.country || '')}</td>
+        <td>${esc(a.culture || '—')}</td>
       </tr>`,
     )
     .join('');
@@ -286,15 +324,81 @@ export function initAncientMapModule(
     btn.addEventListener('click', () => zoomToRegion(btn.dataset.mapView as S1194View));
   });
 
+  const dateFilterEl = document.getElementById('anc-filter-date') as HTMLSelectElement | null;
+  const covFilterEl = document.getElementById('anc-filter-cov') as HTMLSelectElement | null;
+  const mtdnaFilterEl = document.getElementById('anc-filter-mtdna') as HTMLSelectElement | null;
+  const resetFilterBtn = document.getElementById('anc-filter-reset') as HTMLButtonElement | null;
+  let dateFilter = 'all';
+  let covFilter = 'all';
+  let mtdnaFilter = 'all';
+
+  function matchesMtdna(mt: string | undefined, filter: string): boolean {
+    if (filter === 'all') return true;
+    const val = (mt || '').trim().toUpperCase();
+    if (!val) return false;
+    if (filter === 'IWX') return val.startsWith('I') || val.startsWith('W') || val.startsWith('X');
+    if (filter === 'H') return val.startsWith('H') && !val.startsWith('HV');
+    return val.startsWith(filter.toUpperCase());
+  }
+
+  function matchesResearchFilters(a: AncientSample): boolean {
+    if (dateFilter === 'direct' && a.date_method !== 'Direct 14C') return false;
+    if (dateFilter === 'context' && a.date_method !== 'Context') return false;
+    if (covFilter !== 'all') {
+      const minCov = Number(covFilter);
+      if (a.cov === undefined || a.cov === null || a.cov < minCov) return false;
+    }
+    if (!matchesMtdna(a.mtdna, mtdnaFilter)) return false;
+    return true;
+  }
+
+  function focusSample(sampleCode: string, pushUrl = false) {
+    const key = sampleCode.trim().toLowerCase();
+    const geoMatch = byCodeLower.get(key);
+    const anyMatch = geoMatch || allByCodeLower.get(key);
+    if (!anyMatch) return;
+    if (selectedBucket !== null && anyMatch.major_clade !== selectedBucket) {
+      selectedBucket = null;
+      renderLegend();
+    }
+    if (anyMatch.uncertain_placement && !uncToggle.checked) {
+      uncToggle.checked = true;
+    }
+    if (anyMatch.year_mean !== null && Number(sliderEl.value) < anyMatch.year_mean) {
+      sliderEl.value = sliderEl.max;
+    }
+    if (!matchesResearchFilters(anyMatch)) {
+      dateFilter = 'all';
+      covFilter = 'all';
+      mtdnaFilter = 'all';
+      if (dateFilterEl) dateFilterEl.value = 'all';
+      if (covFilterEl) covFilterEl.value = 'all';
+      if (mtdnaFilterEl) mtdnaFilterEl.value = 'all';
+    }
+    updateMap();
+    showDetail(anyMatch);
+    if (geoMatch) {
+      const targetK = Math.max(currentK, 1.8);
+      setActiveViewButtons(null);
+      svg
+        .transition()
+        .duration(420)
+        .call(zoom.transform, d3.zoomIdentity.translate(W / 2 - geoMatch.px * targetK, H / 2 - geoMatch.py * targetK).scale(targetK));
+    }
+    if (pushUrl) onSelectSample?.(anyMatch.code);
+  }
+
   geoBody.querySelectorAll<HTMLTableRowElement>('tr').forEach((tr) => {
     tr.addEventListener('click', () => {
-      const s = byCode.get(tr.dataset.code || '');
-      if (s) {
-        showDetail(s);
-        const targetK = Math.max(currentK, 1.6);
-        setActiveViewButtons(null);
-        svg.transition().duration(420).call(zoom.transform, d3.zoomIdentity.translate(W / 2 - s.px * targetK, H / 2 - s.py * targetK).scale(targetK));
-      }
+      const code = tr.dataset.code || '';
+      if (code) focusSample(code, true);
+    });
+  });
+  pendBody.querySelectorAll<HTMLTableRowElement>('tr').forEach((tr) => {
+    tr.addEventListener('click', (ev) => {
+      if ((ev.target as HTMLElement).closest('a')) return;
+      const code = tr.dataset.code || '';
+      if (code) focusSample(code, true);
     });
   });
 
@@ -346,12 +450,15 @@ export function initAncientMapModule(
     const includeUnc = uncToggle.checked;
     yearLabelEl.textContent = fmtYear(maxYear);
     applyModernHotspotOverlay();
+    const hasFilters = dateFilter !== 'all' || covFilter !== 'all' || mtdnaFilter !== 'all';
+    if (resetFilterBtn) resetFilterBtn.hidden = !hasFilters;
 
     const visible = jittered.filter(
       (a) =>
         (a.year_mean === null || a.year_mean <= maxYear) &&
         (includeUnc || !a.uncertain_placement) &&
-        (selectedBucket === null || a.major_clade === selectedBucket),
+        (selectedBucket === null || a.major_clade === selectedBucket) &&
+        matchesResearchFilters(a),
     );
     countLabelEl.textContent = selectedBucket
       ? `${visible.length} matching ${selectedBucket}`
@@ -360,7 +467,16 @@ export function initAncientMapModule(
     const visCodes = new Set(visible.map((v) => v.code));
     geoBody.querySelectorAll<HTMLTableRowElement>('tr').forEach((tr) => {
       const code = tr.dataset.code || '';
-      tr.style.display = !selectedBucket || visCodes.has(code) ? '' : 'none';
+      tr.style.display = visCodes.has(code) ? '' : 'none';
+    });
+    const visPendCodes = new Set(
+      data.ancient.pending_coords
+        .filter((a) => (selectedBucket === null || a.major_clade === selectedBucket) && matchesResearchFilters(a))
+        .map((a) => a.code),
+    );
+    pendBody.querySelectorAll<HTMLTableRowElement>('tr').forEach((tr) => {
+      const code = tr.dataset.code || '';
+      tr.style.display = visPendCodes.has(code) ? '' : 'none';
     });
 
     pinsLayer
@@ -379,11 +495,11 @@ export function initAncientMapModule(
       .on('mousemove', (ev, d) => {
         showTip(
           ev,
-          `<strong>${d.name}</strong> (${d.code})<br/>Date: <b>${fmtYear(d.year_mean)}</b><br/>Clade: <code>${d.haplogroup}</code> (${d.major_clade_label})<br/>${d.site || ''}, ${d.country || ''}${d.uncertain_placement ? '<br/><em>Uncertain/basal SNP placement</em>' : ''}`,
+          `<strong>${esc(d.name)}</strong> (${esc(d.code)})<br/>Date: <b>${fmtYear(d.year_mean)}</b><br/>Clade: <code>${esc(d.haplogroup)}</code> (${esc(d.major_clade_label)})<br/>${esc(d.site || '')}, ${esc(d.country || '')}${d.uncertain_placement ? '<br/><em>Uncertain/basal SNP placement</em>' : ''}`,
         );
       })
       .on('mouseleave', hideTip)
-      .on('click', (_, d) => showDetail(d));
+      .on('click', (_, d) => focusSample(d.code, true));
 
     // Landmark labels for key anchor sites with viewport clipping guard & collision avoidance
     const anchors = new Set(['UZH028', 'KUC008', 'CGG022445', 'I7632', 'I21893', 'CGG107506', 'CGG107758', 'CL145', 'VK25', 'VK175']);
@@ -467,6 +583,27 @@ export function initAncientMapModule(
   sliderEl.addEventListener('input', updateMap);
   uncToggle.addEventListener('change', updateMap);
   modernToggle?.addEventListener('change', updateMap);
+  dateFilterEl?.addEventListener('change', () => {
+    dateFilter = dateFilterEl.value;
+    updateMap();
+  });
+  covFilterEl?.addEventListener('change', () => {
+    covFilter = covFilterEl.value;
+    updateMap();
+  });
+  mtdnaFilterEl?.addEventListener('change', () => {
+    mtdnaFilter = mtdnaFilterEl.value;
+    updateMap();
+  });
+  resetFilterBtn?.addEventListener('click', () => {
+    dateFilter = 'all';
+    covFilter = 'all';
+    mtdnaFilter = 'all';
+    if (dateFilterEl) dateFilterEl.value = 'all';
+    if (covFilterEl) covFilterEl.value = 'all';
+    if (mtdnaFilterEl) mtdnaFilterEl.value = 'all';
+    updateMap();
+  });
 
   if (data.ancient.geocoded.length > 0) showDetail(data.ancient.geocoded[0]);
   updateMap();
@@ -484,17 +621,11 @@ export function initAncientMapModule(
       renderLegend();
       updateMap();
     },
+    focusSample(sampleCode: string) {
+      focusSample(sampleCode, false);
+    },
     selectSampleByCode(sampleCode: string) {
-      const match = byCode.get(sampleCode);
-      if (match) {
-        showDetail(match);
-        const targetK = 1.8;
-        setActiveViewButtons(null);
-        svg
-          .transition()
-          .duration(420)
-          .call(zoom.transform, d3.zoomIdentity.translate(W / 2 - match.px * targetK, H / 2 - match.py * targetK).scale(targetK));
-      }
+      focusSample(sampleCode, false);
     },
   };
 }
